@@ -33,8 +33,8 @@
 
 | Layer | Responsibility |
 | --- | --- |
-| `services/` | `apiRequest`, `projectsApi`, `beyondApi`, `contactApi`, `healthApi` |
-| `hooks/` | `useProjects`, `useFeaturedProjects`, `useResolvedProjectList`, `useBeyondContent`, … |
+| `services/` | `apiRequest`, `projectsApi`, `beyondApi`, `profileApi`, `contactApi`, `healthApi` |
+| `hooks/` | `useProjects`, `useFeaturedProjects`, `useResolvedProjectList`, `useBeyondContent`, `useProfileConnections`, … |
 | `sections/` / `pages/` | Hooks + mappers; no direct `fetch` in presentational children |
 
 ### Projects (implemented)
@@ -49,10 +49,13 @@
 
 `staleTime`: 60s for projects/beyond.
 
-### Beyond & contact
+### Beyond, profile, and contact
 
-- `GET /api/v1/beyond` — Beyond section
+- `GET /api/v1/beyond` — Beyond Professional Work section
+- `GET /api/v1/profile` — profile **connections** (resume, social links, contact CTA) and **availability** (consumed by Contact & Connection; not rendered in Profile Overview)
 - `POST /api/v1/contact/messages` — contact form
+
+`useProfileConnections` + `resolveProfileConnections` — same preview/fallback pattern as projects (`profileConnections.fixture` on API error).
 
 ### Pending
 
@@ -62,11 +65,13 @@
 
 ## Portfolio page
 
-**Order:** Hero → Profile → Journey → Work → Beyond.
+**Order:** Hero → Profile → Journey → Work → Beyond → Contact & Connection.
 
-Anchors: `#hero`, `#profile`, `#journey`, `#work`, `#beyond`.
+Anchors: `#hero`, `#profile`, `#journey`, `#work`, `#beyond`, `#contact`.
 
-Mix of API hooks (projects, beyond), fixtures (hero copy, journey, achievements), and env (profile images/links).
+Mix of API hooks (projects, beyond, profile connections for contact block), fixtures (hero copy, journey, achievements, profile identity/intro/activity), and env (hero + profile **images** only).
+
+Hero **Get in Touch** calls `scrollToSection("contact")` (not `mailto:`). Header **Contact** nav uses the same anchor with `scroll-padding-top` / `scroll-margin-top` on `#contact`.
 
 Dev-only: API health strip at bottom (`import.meta.env.DEV`).
 

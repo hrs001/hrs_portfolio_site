@@ -6,7 +6,7 @@
 
 | Route | Component | Purpose |
 | --- | --- | --- |
-| `/` | `PortfolioPage` | Scrolling portfolio (five sections) |
+| `/` | `PortfolioPage` | Scrolling portfolio (six sections) |
 | `/projects` | `ProjectArchivePage` | Project explorer + Quick Overview |
 
 No `/projects/:id` route. Full project context on Archive is the **text-only Quick Overview** (eight approved field groups).
@@ -25,7 +25,8 @@ Sections in **this order**:
 | 2 | `#profile` | Profile Overview |
 | 3 | `#journey` | Professional & Academic Journey |
 | 4 | `#work` | Featured Work & Impact |
-| 5 | `#beyond` | Beyond Professional Work (includes contact + terminal closing) |
+| 5 | `#beyond` | Beyond Professional Work (philosophy, reading, interests) |
+| 6 | `#contact` | Contact & Connection (form, direct/social links from Beyond API, availability from Profile API, terminal closing) |
 
 ### Featured Work
 
@@ -42,7 +43,14 @@ Sections in **this order**:
 ### Beyond
 
 - **`GET /api/v1/beyond`** snapshot (with fixture placeholder on load/error).
+
+### Contact & Connection
+
+- Section id **`contact`** (`ContactPortfolioSection`).
 - Contact form → **`POST /api/v1/contact/messages`**.
+- Direct contact methods, “Find me online” social links, resume library → **`GET /api/v1/beyond`** (`contact`, `social_links`, `personal_resources`).
+- Professional availability → **`GET /api/v1/profile`** (`components.availability`), shared with profile snapshot / future Sheets cache.
+- Hero **Get in Touch** and header **Contact** smooth-scroll to `#contact`.
 
 ---
 
@@ -76,6 +84,7 @@ Eight approved groups (title, short summary, overview, objectives, tech stack, k
 | Journey | `/#journey` |
 | Work | `/#work` |
 | Beyond | `/#beyond` |
+| Contact | `/#contact` |
 | Projects | `/projects` |
 
 Fixed header; `scroll-padding-top` / `scroll-margin-top` for anchors. Hash navigation from `/projects` scrolls after route change (`useScrollToHashOnNavigate`).

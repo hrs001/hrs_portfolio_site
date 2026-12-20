@@ -41,7 +41,9 @@ Vite entry (`main.tsx`, `index.html`) will be added during scaffolding **without
 
 ### Planned subsection (implementation time only)
 
-`frontend/src/sections/portfolio/` — one file per Portfolio section (Hero, Profile, Work, Journey, Beyond). **Not created until Phase 5**; generic `sections/.gitkeep` remains for now.
+`frontend/src/sections/portfolio/` — one module per Portfolio section (Hero, Profile, Journey, Work, Beyond, Contact). Implemented.
+
+**Local QA screenshots:** `docs/screenshots-responsive-qa/` (and `docs/screenshots*`) are **gitignored**—keep captures locally only.
 
 **Do not add** `pages/ProjectDetailPage/` or `sections/projects/:id` routes.
 
@@ -111,6 +113,6 @@ Single source of truth; update in place—no duplicate architecture files.
 | Item | Convention |
 | --- | --- |
 | React components | `PascalCase.tsx` |
-| Section anchors | lowercase `hero`, `profile`, `work`, `journey`, `beyond` |
+| Section anchors | lowercase `hero`, `profile`, `journey`, `work`, `beyond`, `contact` |
 | `project_id` | stable string in Sheets and API |
 | API paths | `/api/v1/projects`, `/api/v1/navigation`, … |

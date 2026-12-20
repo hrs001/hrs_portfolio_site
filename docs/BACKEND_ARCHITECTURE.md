@@ -2,7 +2,7 @@
 
 **Stack (intended):** Python 3.11+, FastAPI, Pydantic v2, Google Sheets client, **APScheduler**.
 
-**Status (v0):** FastAPI app with CORS, health, snapshot-backed **`GET /projects`**, **`GET /beyond`**, **`POST /contact/messages`**. Google Sheets scheduled cache refresh and aggregate portfolio APIs are **not implemented** (Phase 8).
+**Status (v0):** FastAPI app with CORS, health, snapshot-backed **`GET /projects`**, **`GET /beyond`**, **`GET /profile`**, **`POST /contact/messages`**. Google Sheets scheduled cache refresh and aggregate portfolio APIs are **not implemented** (Phase 8).
 
 ## Role
 

@@ -12,7 +12,7 @@ Ordinary updates should not require frontend code changes. **New visual componen
 
 | Route | Page | Experience |
 | --- | --- | --- |
-| `/` | **Portfolio** | Vertical scroll: Hero → Profile → Journey → Work & Impact → Beyond |
+| `/` | **Portfolio** | Vertical scroll: Hero → Profile → Journey → Work & Impact → Beyond → Contact & Connection |
 | `/projects` | **Project Archive** | Explorer + **Quick Overview** (eight field groups; no detail route or archive modal) |
 
 No third primary route. See [`WEBSITE_STRUCTURE.md`](./WEBSITE_STRUCTURE.md).

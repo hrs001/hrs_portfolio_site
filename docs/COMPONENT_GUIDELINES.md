@@ -44,9 +44,10 @@ Reusable portfolio patterns—**implement once**:
 | `SectionHeading` | Section titles |
 | `TimelineItem` | Journey lists |
 | `TechnologyTag` | Skills and project stacks |
-| `SocialLink` / `SocialLinks` | Profile |
+| `SocialLink` / `SocialLinks` | Contact & Connection (planned inventory; Beyond uses `ProfileLinkIcon` + link rows) |
 | `MetricDisplay` | Impact metrics |
-| `ResumeButton` | Profile |
+| `ResumeButton` | Contact resume library / profile API resume URL (planned) |
+| `ConnectionStrip` | **Implemented** in `sections/portfolio/profile/` but **not mounted** on Profile Overview; reserved for reuse |
 | `TerminalWindow` | Beyond closing block |
 | `Modal` | Project full detail host |
 | `ImageGallery` | Project screenshots |
@@ -69,13 +70,14 @@ Reusable portfolio patterns—**implement once**:
 
 ### 4. Sections (`sections/portfolio/`)
 
-| Section | Hook examples (planned) |
+| Section | Data source (implemented / planned) |
 | --- | --- |
-| `HeroSection` | `useHero()` |
-| `ProfileOverviewSection` | `useProfile()` |
-| `FeaturedWorkSection` | `buildFeaturedWorkData()` → future `useFeaturedProjects()`, achievements/PoR/certs endpoints |
-| `JourneySection` (Professional, Academic, Technical Expertise) | `buildJourneyContent()` → future `useJourney()` |
-| `BeyondWorkSection` | `useBeyond()` |
+| `HeroSection` | `heroContentDevFixture` + env image; scroll to `#contact` |
+| `ProfileOverviewSection` | `buildProfileOverviewData()` fixtures + env images |
+| `FeaturedWorkSection` | `useResolvedProjectList("featured")` + `buildFeaturedWorkContent()` fixtures |
+| `JourneySection` | `buildJourneyContent()` + published projects for previews |
+| `BeyondProfessionalWorkSection` | `useBeyondContent()` |
+| `ContactPortfolioSection` | `useBeyondContent()` + `useProfileConnections()` (availability) |
 
 Sections orchestrate layout unique to that scroll region. Keep one-off markup here when it will not repeat.
 

@@ -98,7 +98,7 @@ Used inside Profile columns, featured project cards, reading cards, interest til
 | Utility Cream panel | Cream | Deep Charcoal | `--color-bg-surface`, `--surface-panel` | Non-major containers |
 | Elevated / input | Warm White | Dark Surface | `--color-bg-elevated` | Inputs, tabs, icon buttons |
 | Profile identity / intro / activity | Ink (light) / Dark Surface (dark) | same | `--surface-identity` → `--surface-major-card` | Identical treatment |
-| Connection strip | Transparent + border | same | `--color-border-subtle` | |
+| Connection strip (optional module) | Transparent + border | same | `--color-border-subtle` | `ConnectionStrip.module.css`; not mounted on Profile Overview |
 | Social buttons | Elevated square | same | `--color-bg-elevated` | |
 | Timeline rail / marker | Orange | Orange | `--color-timeline-rail`, `--color-timeline-marker` | |
 | Coursework tags | Transparent + border | same | `--color-border-subtle` | |
@@ -198,7 +198,7 @@ If a future token change fails contrast, adjust via approved mixes (e.g. Darker 
 
 Keep existing utility mappings (`--tag-*`, `--input-*`, `--color-bg-elevated`, transparent timelines, etc.):
 
-Buttons, badges, coursework tags, filter chips, inputs, textareas, header/navigation, timeline rails/markers, connection strip, terminal window, philosophy blocks (no card shell), project archive list rows, filters, mobile tabs, skeletons, empty states.
+Buttons, badges, coursework tags, filter chips, inputs, textareas, header/navigation, timeline rails/markers, connection strip module (if used), terminal window, philosophy blocks (no card shell), project archive list rows, filters, mobile tabs, skeletons, empty states.
 
 **Note:** Technical Expertise uses a major Ink/Dark Surface container; only those skill tags use `--tag-on-major-card-*`.
 
