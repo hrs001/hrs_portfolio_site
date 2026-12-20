@@ -1,6 +1,10 @@
 .page {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: var(--gutter);
+  box-sizing: border-box;
 }
 
 .scrollAnchor {

@@ -1,14 +1,4 @@
 .container {
-  --archive-card-fill: var(--primitive-ink);
-  --archive-card-border: color-mix(
-    in srgb,
-    var(--primitive-lighter-charcoal) 55%,
-    var(--primitive-ink)
-  );
-  --archive-on-card: var(--primitive-cream);
-  --archive-on-card-muted: var(--primitive-darker-cream);
-  --archive-link: var(--primitive-lighter-orange);
-
   display: flex;
   flex-direction: column;
   gap: var(--gap-related);
@@ -16,49 +6,49 @@
   min-width: 0;
   padding: var(--gap-related);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--archive-card-border);
-  background: var(--archive-card-fill);
-  color: var(--archive-on-card);
+  border: 1px solid var(--border-major-card);
+  background: var(--surface-major-card);
+  color: var(--color-on-major-card);
   box-sizing: border-box;
 
-  --color-text-primary: var(--archive-on-card);
-  --color-text-secondary: var(--archive-on-card-muted);
-  --color-text-muted: var(--archive-on-card-muted);
-  --color-text-description: var(--archive-on-card-muted);
-  --color-text-eyebrow: var(--archive-on-card);
-  --color-text-link: var(--archive-link);
-  --color-text-accent: var(--archive-link);
-  --color-link: var(--archive-link);
-  --color-link-hover: var(--archive-link);
+  --color-text-primary: var(--color-on-major-card);
+  --color-text-secondary: var(--color-on-major-card-muted);
+  --color-text-muted: var(--color-on-major-card-muted);
+  --color-text-description: var(--color-on-major-card-muted);
+  --color-text-eyebrow: var(--color-on-major-card);
+  --color-text-link: var(--color-link-on-major-card);
+  --color-text-accent: var(--color-link-on-major-card);
+  --color-link: var(--color-link-on-major-card);
+  --color-link-hover: var(--color-link-on-major-card);
 
-  --badge-bg: color-mix(in srgb, var(--primitive-cream) 10%, var(--primitive-ink));
-  --badge-fg: var(--archive-on-card);
-  --badge-border: var(--archive-card-border);
+  --badge-bg: var(--tag-on-major-card-bg);
+  --badge-fg: var(--tag-on-major-card-fg);
+  --badge-border: var(--tag-on-major-card-border);
 }
 
 .container :global(.type-heading),
 .container :global(.type-label),
 .container :global(.type-body) {
-  color: var(--archive-on-card);
+  color: var(--color-on-major-card);
 }
 
 .container :global(.type-link) {
-  color: var(--archive-link);
+  color: var(--color-link-on-major-card);
 }
 
 .container :global(.type-link:hover) {
-  color: var(--archive-link);
+  color: var(--color-link-on-major-card);
 }
 
 .titleBlock {
   margin: 0;
   padding-bottom: var(--space-1);
-  border-bottom: 1px solid var(--archive-card-border);
+  border-bottom: 1px solid var(--border-major-card);
 }
 
 .title {
   margin: 0;
-  color: var(--archive-on-card);
+  color: var(--color-on-major-card);
 }
 
 .section {
@@ -71,12 +61,12 @@
 
 .sectionLabel {
   margin: 0;
-  color: var(--archive-on-card);
+  color: var(--color-on-major-card);
 }
 
 .bodyText:global(.type-body) {
   margin: 0;
-  color: var(--archive-on-card-muted);
+  color: var(--color-on-major-card-muted);
 }
 
 .list:global(.type-body) {
@@ -85,7 +75,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  color: var(--archive-on-card-muted);
+  color: var(--color-on-major-card-muted);
 }
 
 .techList {
@@ -118,7 +108,7 @@
 
 .comingSoon:global(.type-body) {
   margin: 0;
-  color: var(--archive-on-card-muted);
+  color: var(--color-on-major-card-muted);
   font-style: italic;
 }
 

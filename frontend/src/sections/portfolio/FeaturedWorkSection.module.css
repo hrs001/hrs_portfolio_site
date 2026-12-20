@@ -1,7 +1,6 @@
 .section {
   padding-block: var(--section-padding-y);
   margin-inline: calc(-1 * var(--gutter));
-  width: calc(100% + 2 * var(--gutter));
   background: var(--color-bg-page);
   border-top: 1px solid var(--color-border-subtle);
 }
@@ -13,7 +12,7 @@
 }
 
 .inner {
-  padding-inline: var(--gutter);
+  min-width: 0;
   overflow-x: clip;
 }
 

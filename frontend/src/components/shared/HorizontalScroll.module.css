@@ -21,7 +21,7 @@
 
 .stripFlexible > * {
   flex: 1 1 280px;
-  min-width: min(280px, 88vw);
+  min-width: min(280px, 100%);
   max-width: 440px;
   scroll-snap-align: start;
 }

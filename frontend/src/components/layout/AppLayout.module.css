@@ -2,9 +2,13 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .main {
   flex: 1;
+  min-width: 0;
+  max-width: 100%;
   padding-top: calc(var(--header-height) + var(--space-5));
 }

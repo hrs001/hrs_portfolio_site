@@ -1,6 +1,5 @@
 .section {
   margin-inline: calc(-1 * var(--gutter));
-  width: calc(100% + 2 * var(--gutter));
   background: var(--surface-beyond-contact);
   color: var(--color-on-beyond-contact);
   padding-block: var(--section-padding-y);
