@@ -1,8 +1,8 @@
 import { Container } from "@/components/layout/Container";
 import { CONTACT_SECTION_ID } from "@/config/contactSection";
-import { buildProfileOverviewData } from "@/config/profile";
 import { beyondContentFixture } from "@/fixtures/beyondContent.fixture";
 import { useBeyondContent } from "@/hooks/useBeyondContent";
+import { resolveProfileConnections, useProfileConnections } from "@/hooks/useProfileConnections";
 import { BeyondContactHealth } from "./beyond/BeyondContactHealth";
 import { ContactConnectionSection } from "./beyond/ContactConnectionSection";
 import { TerminalClosing } from "./beyond/TerminalClosing";
@@ -11,7 +11,8 @@ import styles from "./ContactPortfolioSection.module.css";
 export function ContactPortfolioSection() {
   const beyond = useBeyondContent();
   const data = beyond.data ?? beyondContentFixture;
-  const profileAvailability = buildProfileOverviewData().availability;
+  const profileQuery = useProfileConnections();
+  const profileAvailability = resolveProfileConnections(profileQuery).availability;
 
   return (
     <section

@@ -5,7 +5,6 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
-  margin-top: var(--gap-desc-content);
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border-subtle);
   background: color-mix(in srgb, var(--color-bg-surface) 70%, transparent);
@@ -46,6 +45,44 @@
 
 .contact a {
   text-decoration: none;
+}
+
+.availability {
+  flex: 1 1 12rem;
+  min-width: min(100%, 12rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.availabilityLabel {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.availabilityStatus {
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-primary);
+}
+
+.availabilityDetail {
+  margin: 0;
+  font-size: var(--type-label);
+  line-height: var(--leading-label);
+  color: var(--color-text-secondary);
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--gap-desc-content);
+}
+
+.strip {
+  margin-top: 0;
 }
 
 @media (max-width: 767px) {

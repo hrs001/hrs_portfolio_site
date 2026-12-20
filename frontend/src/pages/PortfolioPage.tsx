@@ -1,7 +1,7 @@
 import { buildFeaturedWorkContent } from "@/config/featuredWork";
 import { buildJourneyContent } from "@/config/journey";
 import { buildProfileOverviewData } from "@/config/profile";
-import { FEATURED_WORK_SECTION_ID, getContactHref, getHeroImageConfig } from "@/config/hero";
+import { FEATURED_WORK_SECTION_ID, getHeroImageConfig } from "@/config/hero";
 import { heroContentDevFixture } from "@/fixtures/heroContent.fixture";
 import { FeaturedWorkSection } from "@/sections/portfolio/FeaturedWorkSection";
 import { HeroSection } from "@/sections/portfolio/HeroSection";
@@ -21,7 +21,6 @@ export function PortfolioPage() {
       <HeroSection
         content={heroContentDevFixture}
         image={getHeroImageConfig()}
-        contactHref={getContactHref()}
         featuredWorkSectionId={FEATURED_WORK_SECTION_ID}
       />
 

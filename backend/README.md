@@ -58,6 +58,7 @@ Implemented: app factory, settings, CORS, `/api/v1/health`.
 Implemented (snapshot-backed until Phase 8 cache):
 
 - `GET /api/v1/beyond`
+- `GET /api/v1/profile` (connections / availability components)
 - `POST /api/v1/contact/messages`
 - `GET /api/v1/projects` (optional `?featured=true`)
 - `GET /api/v1/projects/{project_id}`

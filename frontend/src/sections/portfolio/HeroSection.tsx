@@ -1,26 +1,26 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
-import buttonStyles from "@/components/ui/Button.module.css";
+import { CONTACT_SECTION_ID } from "@/config/contactSection";
 import { FEATURED_WORK_SECTION_ID } from "@/config/hero";
 import type { HeroContent, HeroImageConfig } from "@/types/hero";
-import { cn } from "@/utils/cn";
 import { scrollToSection } from "@/utils/scrollToSection";
 import styles from "./HeroSection.module.css";
 
 export type HeroSectionProps = {
   content: HeroContent;
   image: HeroImageConfig;
-  contactHref: string | null;
   featuredWorkSectionId?: string;
+  contactSectionId?: string;
 };
 
 export function HeroSection({
   content,
   image,
-  contactHref,
   featuredWorkSectionId = FEATURED_WORK_SECTION_ID,
+  contactSectionId = CONTACT_SECTION_ID,
 }: HeroSectionProps) {
   const handleExplore = () => scrollToSection(featuredWorkSectionId);
+  const handleContact = () => scrollToSection(contactSectionId);
 
   return (
     <section id="hero" className={styles.hero} aria-labelledby="hero-name">
@@ -59,22 +59,9 @@ export function HeroSection({
             <Button type="button" variant="primary" onClick={handleExplore}>
               {content.exploreCtaLabel}
             </Button>
-            {contactHref ? (
-              <a
-                className={cn(buttonStyles.button, buttonStyles.secondary)}
-                href={contactHref}
-              >
-                {content.contactCtaLabel}
-              </a>
-            ) : (
-              <Button
-                variant="secondary"
-                disabled
-                title="Set VITE_CONTACT_HREF in .env to enable this action"
-              >
-                {content.contactCtaLabel}
-              </Button>
-            )}
+            <Button type="button" variant="secondary" onClick={handleContact}>
+              {content.contactCtaLabel}
+            </Button>
           </div>
 
           {!image.src ? (

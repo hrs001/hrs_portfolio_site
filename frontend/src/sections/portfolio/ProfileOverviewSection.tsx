@@ -2,7 +2,6 @@ import { Container } from "@/components/layout/Container";
 import { PROFILE_SECTION_ID } from "@/config/profile";
 import type { ProfileOverviewData } from "@/types/profile";
 import { ActivityPanel } from "./profile/ActivityPanel";
-import { ConnectionStrip } from "./profile/ConnectionStrip";
 import { ProfessionalIntroduction } from "./profile/ProfessionalIntroduction";
 import { ProfileIdentity } from "./profile/ProfileIdentity";
 import styles from "./ProfileOverviewSection.module.css";
@@ -45,8 +44,6 @@ export function ProfileOverviewSection({ data }: ProfileOverviewSectionProps) {
               <ActivityPanel title="Upcoming Projects" items={data.activity.upcomingProjects} />
             </div>
           </div>
-
-          <ConnectionStrip connections={data.connections} />
         </Container>
       </div>
     </section>

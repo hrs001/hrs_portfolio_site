@@ -1,81 +1,98 @@
+import type { MouseEvent } from "react";
 import buttonStyles from "@/components/ui/Button.module.css";
-import type { ProfileConnectionsConfig } from "@/types/profile";
+import { ProfileLinkIcon } from "@/sections/portfolio/beyond/ProfileLinkIcon";
+import type { ProfileConnectionsContent } from "@/types/profile";
 import { cn } from "@/utils/cn";
-import { SocialBrandIcon } from "./SocialBrandIcon";
-import { getSocialLabel } from "./socialLabels";
+import { inPageSectionIdFromHref } from "@/utils/inPageSectionLink";
+import { scrollToSection } from "@/utils/scrollToSection";
 import styles from "./ConnectionStrip.module.css";
 
 type ConnectionStripProps = {
-  connections: ProfileConnectionsConfig;
+  connections: ProfileConnectionsContent;
 };
 
-const socialEntries: Array<{
-  key: keyof Pick<
-    ProfileConnectionsConfig,
-    "linkedinUrl" | "githubUrl" | "kaggleUrl" | "huggingfaceUrl"
-  >;
-  platform: "linkedin" | "github" | "kaggle" | "huggingface";
-}> = [
-  { key: "linkedinUrl", platform: "linkedin" },
-  { key: "githubUrl", platform: "github" },
-  { key: "kaggleUrl", platform: "kaggle" },
-  { key: "huggingfaceUrl", platform: "huggingface" },
-];
-
 export function ConnectionStrip({ connections }: ConnectionStripProps) {
-  const visibleSocial = socialEntries.filter((entry) => connections[entry.key]);
-  const hasResume = Boolean(connections.resumeUrl);
-  const hasContact = Boolean(connections.contactHref);
+  const hasResume = Boolean(connections.resume?.fileUrl);
+  const visibleSocial = connections.socialLinks;
+  const hasContact = Boolean(connections.contactCta?.href);
+  const availability = connections.availability;
 
-  if (!hasResume && visibleSocial.length === 0 && !hasContact) {
+  if (!hasResume && visibleSocial.length === 0 && !hasContact && !availability) {
     return null;
   }
 
-  return (
-    <div className={styles.strip} aria-label="Connect">
-      <div className={styles.resume}>
-        {hasResume && connections.resumeUrl ? (
-          <a
-            className={cn(buttonStyles.button, buttonStyles.primary)}
-            href={connections.resumeUrl}
-            download
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Download Resume
-          </a>
-        ) : null}
-      </div>
+  const handleInPageNav =
+    (href: string) => (event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
+      const sectionId = inPageSectionIdFromHref(href);
+      if (!sectionId) return;
+      event.preventDefault();
+      scrollToSection(sectionId);
+    };
 
-      {visibleSocial.length > 0 ? (
-        <div className={styles.social}>
-          {visibleSocial.map(({ key, platform }) => {
-            const href = connections[key]!;
-            return (
+  return (
+    <div className={styles.wrap}>
+      <div className={styles.strip} aria-label="Connect">
+        <div className={styles.resume}>
+          {hasResume && connections.resume ? (
+            <a
+              className={cn(buttonStyles.button, buttonStyles.primary)}
+              href={connections.resume.fileUrl}
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {connections.resume.label}
+            </a>
+          ) : null}
+        </div>
+
+        {visibleSocial.length > 0 ? (
+          <div className={styles.social}>
+            {visibleSocial.map((link) => (
               <a
-                key={key}
+                key={link.id}
                 className={styles.socialLink}
-                href={href}
+                href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={getSocialLabel(platform)}
+                aria-label={link.label}
               >
-                <SocialBrandIcon platform={platform} />
+                <ProfileLinkIcon platform={link.platform} size={22} />
               </a>
-            );
-          })}
-        </div>
-      ) : null}
-
-      <div className={styles.contact}>
-        {hasContact && connections.contactHref ? (
-          <a
-            className={cn(buttonStyles.button, buttonStyles.secondary)}
-            href={connections.contactHref}
-          >
-            {connections.contactLabel}
-          </a>
+            ))}
+          </div>
         ) : null}
+
+        {availability ? (
+          <div className={styles.availability} aria-label="Availability">
+            <p className={`type-label ${styles.availabilityLabel}`}>Availability</p>
+            <p className={styles.availabilityStatus}>{availability.status}</p>
+            {availability.detail ? (
+              <p className={styles.availabilityDetail}>{availability.detail}</p>
+            ) : null}
+          </div>
+        ) : null}
+
+        <div className={styles.contact}>
+          {hasContact && connections.contactCta ? (
+            inPageSectionIdFromHref(connections.contactCta.href) ? (
+              <button
+                type="button"
+                className={cn(buttonStyles.button, buttonStyles.secondary)}
+                onClick={handleInPageNav(connections.contactCta.href)}
+              >
+                {connections.contactCta.label}
+              </button>
+            ) : (
+              <a
+                className={cn(buttonStyles.button, buttonStyles.secondary)}
+                href={connections.contactCta.href}
+              >
+                {connections.contactCta.label}
+              </a>
+            )
+          ) : null}
+        </div>
       </div>
     </div>
   );

@@ -1,0 +1,52 @@
+{
+  "components": {
+    "resume": {
+      "label": "Download Resume",
+      "file_url": "/files/resume-placeholder.pdf"
+    },
+    "social_links": {
+      "items": [
+        {
+          "id": "social-linkedin",
+          "platform": "linkedin",
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/example",
+          "icon": null,
+          "sort_order": 1
+        },
+        {
+          "id": "social-github",
+          "platform": "github",
+          "label": "GitHub",
+          "url": "https://github.com/example",
+          "icon": null,
+          "sort_order": 2
+        },
+        {
+          "id": "social-kaggle",
+          "platform": "kaggle",
+          "label": "Kaggle",
+          "url": "https://www.kaggle.com/example",
+          "icon": null,
+          "sort_order": 3
+        },
+        {
+          "id": "social-huggingface",
+          "platform": "huggingface",
+          "label": "Hugging Face",
+          "url": "https://huggingface.co/example",
+          "icon": null,
+          "sort_order": 4
+        }
+      ]
+    },
+    "contact_cta": {
+      "label": "Get in Touch",
+      "href": "#contact"
+    },
+    "availability": {
+      "status": "{{ availability status — replace via Google Sheets }}",
+      "detail": "{{ optional availability detail }}"
+    }
+  }
+}

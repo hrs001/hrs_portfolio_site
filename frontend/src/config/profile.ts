@@ -1,16 +1,9 @@
-import { getContactHref } from "@/config/hero";
 import {
   profileActivityFixture,
-  profileAvailabilityFixture,
   profileIdentityFixture,
   profileIntroductionFixture,
 } from "@/fixtures/profileContent.fixture";
-import type {
-  ProfileConnectionsConfig,
-  ProfileImageConfig,
-  ProfileLogoConfig,
-  ProfileOverviewData,
-} from "@/types/profile";
+import type { ProfileImageConfig, ProfileLogoConfig, ProfileOverviewData } from "@/types/profile";
 
 function readEnv(key: keyof ImportMetaEnv): string | null {
   const raw = import.meta.env[key];
@@ -35,18 +28,6 @@ export function getProfileLogoConfig(): ProfileLogoConfig {
   };
 }
 
-export function getProfileConnectionsConfig(): ProfileConnectionsConfig {
-  return {
-    resumeUrl: readEnv("VITE_RESUME_URL"),
-    linkedinUrl: readEnv("VITE_LINKEDIN_URL"),
-    githubUrl: readEnv("VITE_GITHUB_URL"),
-    kaggleUrl: readEnv("VITE_KAGGLE_URL"),
-    huggingfaceUrl: readEnv("VITE_HUGGINGFACE_URL"),
-    contactHref: readEnv("VITE_PROFILE_CONTACT_HREF") ?? getContactHref(),
-    contactLabel: readEnv("VITE_PROFILE_CONTACT_LABEL") ?? "Contact",
-  };
-}
-
 export const PROFILE_SECTION_ID = "profile";
 
 /** Development assembly — later replace with API hook + mapper. */
@@ -55,9 +36,7 @@ export function buildProfileOverviewData(): ProfileOverviewData {
     identity: profileIdentityFixture,
     introduction: profileIntroductionFixture,
     activity: profileActivityFixture,
-    connections: getProfileConnectionsConfig(),
     image: getProfileImageConfig(),
     logo: getProfileLogoConfig(),
-    availability: profileAvailabilityFixture,
   };
 }

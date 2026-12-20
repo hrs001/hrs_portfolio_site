@@ -40,14 +40,20 @@ export type ProfileActivityContent = {
 
 export type SocialPlatform = "linkedin" | "github" | "kaggle" | "huggingface";
 
-export type ProfileConnectionsConfig = {
-  resumeUrl: string | null;
-  linkedinUrl: string | null;
-  githubUrl: string | null;
-  kaggleUrl: string | null;
-  huggingfaceUrl: string | null;
-  contactHref: string | null;
-  contactLabel: string;
+export type ProfileSocialLink = {
+  id: string;
+  platform: string;
+  label: string;
+  url: string;
+  icon: string | null;
+  sort_order: number;
+};
+
+export type ProfileConnectionsContent = {
+  resume: { label: string; fileUrl: string } | null;
+  socialLinks: ProfileSocialLink[];
+  contactCta: { label: string; href: string } | null;
+  availability: ProfileAvailabilityContent | null;
 };
 
 /** Matches planned profile `components.availability` — single source for Profile + Contact. */
@@ -60,8 +66,6 @@ export type ProfileOverviewData = {
   identity: ProfileIdentityContent;
   introduction: ProfileIntroductionContent;
   activity: ProfileActivityContent;
-  connections: ProfileConnectionsConfig;
   image: ProfileImageConfig;
   logo: ProfileLogoConfig;
-  availability: ProfileAvailabilityContent | null;
 };

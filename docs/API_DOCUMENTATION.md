@@ -88,6 +88,8 @@ Returns **`404`** when `hero` section Level 1 is not `SHOW`. Returns **`503`** i
 
 **Purpose:** Profile Overview (§02). Includes **only published Level 2 components** and their data.
 
+**Implementation (v0):** Serves validated rows from `backend/data/profile_snapshot.json` until the Phase 8 Sheets cache is live. Response shape: `ProfileResponse` in `backend/schemas/profile.py`.
+
 ```json
 {
   "summary": {
@@ -112,10 +114,17 @@ Returns **`404`** when `hero` section Level 1 is not `SHOW`. Returns **`503`** i
       "visible": true,
       "status": "string",
       "detail": "string | null"
+    },
+    "contact_cta": {
+      "visible": true,
+      "label": "string",
+      "href": "string"
     }
   }
 }
 ```
+
+`social_links.items[]` includes `platform` (icon mapping) and `sort_order`. Empty URLs are omitted server-side.
 
 Shape may gain additional keyed components (`avatar`, etc.) matching `profile_components` sheet types. Keys with Level 2 not `SHOW` are **absent** from `components`, not `visible: false`.
 

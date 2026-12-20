@@ -104,12 +104,14 @@ Typically one primary row; multiple rows allowed with `sort_order` if design nee
 
 | Column | Required | Notes |
 | --- | --- | --- |
-| `component_id` | yes | Stable key, e.g. `resume`, `social_links` |
+| `component_id` | yes | Stable key, e.g. `resume`, `social_links`, `contact_cta`, `availability` |
 | `section_id` | yes | Must be `profile` |
 | `component_type` | yes | Maps to React: `ResumeButton`, `SocialLinks`, `AvailabilityIndicator`, … |
 | `visibility_status` | yes | |
 | `display_order` | yes | |
-| `config_json` | no | e.g. resume label |
+| `config_json` | no | e.g. resume `label`; contact CTA `label` + `href` (`#contact` for in-page scroll) |
+
+**`availability` (Level 2):** `config_json` holds `status` (required) and optional `detail`.
 
 Profile **field copy** (summary, specialisation, …) can live on tab `profile_fields` (Level 3):
 
@@ -128,6 +130,7 @@ Profile **field copy** (summary, specialisation, …) can live on tab `profile_f
 | --- | --- |
 | `id` | yes |
 | `component_id` | yes | `social_links` |
+| `platform` | yes | Drives icon mapping, e.g. `linkedin`, `github`, `kaggle`, `huggingface` |
 | `label`, `url` | yes |
 | `icon` | no | Lucide name |
 | `visibility_status` | yes |

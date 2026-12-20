@@ -1,6 +1,5 @@
 import type {
   ProfileActivityContent,
-  ProfileAvailabilityContent,
   ProfileIdentityContent,
   ProfileIntroductionContent,
 } from "@/types/profile";
@@ -20,9 +19,6 @@ export const profileIntroductionFixture: ProfileIntroductionContent = {
   professionalSummary: "{{ professional summary paragraph }}",
   aboutMe: "{{ detailed about me — longer form placeholder for API content. }}",
 };
-
-/** When null, Contact hides availability (configure via future profile API). */
-export const profileAvailabilityFixture: ProfileAvailabilityContent | null = null;
 
 export const profileActivityFixture: ProfileActivityContent = {
   currentlyWorkingOn: [{ id: "c1", title: "{{ current focus }}", detail: "{{ detail }}" }],
