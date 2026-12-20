@@ -1,0 +1,6 @@
+.intro {
+  margin-bottom: var(--gap-desc-content);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-heading-desc);
+}

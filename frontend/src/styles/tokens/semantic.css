@@ -1,0 +1,300 @@
+/**
+ * Charcoal + Orange semantic colour roles.
+ * Human-readable mapping: docs/design-system/colour-system.md
+ */
+
+:root {
+  color-scheme: light;
+
+  --color-canvas: var(--primitive-ivory);
+  --color-bg-page: var(--color-canvas);
+  --color-bg-surface: var(--palette-surface-fill-light);
+  --color-bg-elevated: var(--primitive-warm-white);
+  --color-bg-subtle: var(--palette-surface-fill-light);
+  --color-bg-highlight: color-mix(
+    in srgb,
+    var(--primitive-orange) 14%,
+    var(--palette-surface-fill-light)
+  );
+  --color-bg-accent: var(--primitive-orange);
+  --color-bg-action: var(--primitive-orange);
+  --color-bg-muted: var(--palette-surface-fill-light);
+  --color-bg-surface-deep: var(--primitive-deep-charcoal);
+
+  --color-text-primary: var(--primitive-charcoal);
+  --color-text-secondary: var(--primitive-lighter-charcoal);
+  --color-text-muted: var(--primitive-lighter-charcoal);
+  --color-text-description: var(--primitive-lighter-charcoal);
+  --color-text-link: var(--primitive-darker-orange);
+  --color-text-accent: var(--primitive-darker-orange);
+  --color-text-metric: var(--primitive-darker-orange);
+  --color-text-emphasis: var(--primitive-darker-orange);
+  --color-text-on-accent: var(--primitive-charcoal);
+  --color-text-inverse: var(--primitive-cream);
+  --color-text-interactive: var(--primitive-charcoal);
+  --color-text-technical: var(--primitive-charcoal);
+  --color-text-eyebrow: var(--primitive-charcoal);
+
+  --color-border-subtle: var(--primitive-soft-border);
+  --color-border-default: var(--primitive-soft-border);
+  --color-border-strong: var(--primitive-lighter-charcoal);
+
+  --color-interactive-primary: var(--primitive-orange);
+  --color-interactive-hover: var(--primitive-darker-orange);
+  --color-interactive-active: var(--primitive-orange);
+  --color-focus-ring: var(--primitive-orange);
+
+  --color-link: var(--color-text-link);
+  --color-link-hover: var(--primitive-orange);
+  --color-focus: var(--color-focus-ring);
+  --color-accent: var(--primitive-orange);
+
+  --color-state-error-text: var(--primitive-darker-orange);
+  --color-state-error-border: var(--primitive-darker-orange);
+  --color-state-error-bg: color-mix(
+    in srgb,
+    var(--primitive-darker-orange) 10%,
+    var(--palette-surface-fill-light)
+  );
+  --color-state-success-text: var(--primitive-charcoal);
+  --color-state-success-border: var(--primitive-orange);
+  --color-state-success-bg: color-mix(
+    in srgb,
+    var(--primitive-orange) 12%,
+    var(--palette-surface-fill-light)
+  );
+
+  --tag-bg: var(--primitive-warm-white);
+  --tag-bg-selected: color-mix(in srgb, var(--primitive-orange) 18%, var(--primitive-warm-white));
+  --tag-fg: var(--primitive-charcoal);
+  --tag-border: var(--primitive-soft-border);
+
+  /* Skill tags on major cards (Technical Expertise) */
+  --tag-on-major-card-bg: color-mix(in srgb, var(--primitive-cream) 10%, var(--surface-major-card));
+  --tag-on-major-card-fg: var(--color-on-major-card);
+  --tag-on-major-card-border: var(--border-major-card);
+  --tag-on-major-card-hover-bg: var(--primitive-orange);
+  --tag-on-major-card-hover-fg: var(--primitive-cream);
+  --tag-on-major-card-hover-border: var(--primitive-orange);
+
+  --color-timeline-rail: var(--primitive-orange);
+  --color-timeline-marker: var(--primitive-orange);
+  --color-timeline-metadata: var(--primitive-darker-orange);
+
+  /* Major standalone content cards (Profile columns, featured cards, etc.) */
+  --surface-major-card: var(--palette-major-card-fill-light);
+  --border-major-card: var(--palette-border-on-major-card-light);
+  --color-on-major-card: var(--palette-text-on-major-card-light);
+  --color-on-major-card-muted: var(--palette-text-on-major-card-muted-light);
+  --color-link-on-major-card: var(--palette-link-on-major-card-light);
+  --color-link-hover-on-major-card: var(--primitive-orange);
+  --color-emphasis-on-major-card: var(--palette-emphasis-on-major-card-light);
+
+  /* Standard Cream utility panels */
+  --surface-panel: var(--color-bg-surface);
+  --surface-panel-border: var(--color-border-default);
+  --color-on-panel: var(--palette-text-on-surface-light);
+  --color-on-panel-muted: var(--palette-text-on-surface-muted-light);
+
+  /* Profile + major cards share major surface */
+  --surface-identity: var(--surface-major-card);
+  --surface-academic: var(--surface-major-card);
+  --surface-professional: var(--surface-major-card);
+  --surface-profile: var(--surface-major-card);
+  --surface-profile-soft: var(--surface-major-card);
+  --surface-projects: var(--surface-major-card);
+  --surface-projects-alt: var(--surface-major-card);
+  --surface-technical: transparent;
+  --surface-highlight: transparent;
+  --surface-achievements: transparent;
+  --surface-forest: var(--primitive-orange);
+  --surface-neutral: transparent;
+
+  --color-on-identity: var(--color-on-major-card);
+  --color-on-identity-muted: var(--color-on-major-card-muted);
+  --color-on-academic: var(--color-on-major-card);
+  --color-on-academic-muted: var(--color-on-major-card-muted);
+  --color-on-professional: var(--color-on-major-card);
+  --color-on-professional-muted: var(--color-on-major-card-muted);
+  --color-on-forest: var(--color-text-on-accent);
+  --color-on-technical: var(--color-text-primary);
+  --color-on-highlight: var(--color-text-primary);
+
+  --border-on-identity: var(--border-major-card);
+  --border-on-academic: var(--border-major-card);
+  --border-on-professional: var(--border-major-card);
+  --border-on-technical: var(--color-border-subtle);
+  --border-on-highlight: var(--color-border-subtle);
+
+  --surface-border-profile: var(--border-major-card);
+  --surface-border-projects: var(--color-border-default);
+  --surface-border-projects-alt: var(--color-border-default);
+  --surface-border-achievements: var(--color-border-subtle);
+  --surface-border-technical: var(--color-border-subtle);
+
+  /* Deprecated section accents — map to global accent tokens only */
+  --color-section-forest: var(--color-text-accent);
+  --color-section-identity: var(--color-text-accent);
+  --color-section-professional: var(--color-text-accent);
+  --color-section-academic: var(--color-text-accent);
+  --color-section-profile: var(--color-text-accent);
+  --color-section-projects: var(--color-accent);
+  --color-section-projects-alt: var(--color-accent);
+  --color-section-achievements: var(--color-text-accent);
+  --color-section-technical: var(--color-text-accent);
+  --color-section-highlight: var(--color-text-accent);
+  --color-section-technical-alt: var(--color-text-accent);
+
+  --header-height: 64px;
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  --color-canvas: var(--primitive-charcoal);
+  --color-bg-page: var(--color-canvas);
+  --color-bg-surface: var(--palette-surface-fill-dark);
+  --color-bg-elevated: var(--primitive-dark-surface);
+  --color-bg-subtle: var(--palette-surface-fill-dark);
+  --color-bg-highlight: color-mix(
+    in srgb,
+    var(--primitive-orange) 16%,
+    var(--palette-surface-fill-dark)
+  );
+  --color-bg-accent: var(--primitive-orange);
+  --color-bg-action: var(--primitive-orange);
+  --color-bg-muted: var(--palette-surface-fill-dark);
+  --color-bg-surface-deep: var(--primitive-deep-charcoal);
+
+  --color-text-primary: var(--primitive-cream);
+  --color-text-secondary: var(--primitive-darker-cream);
+  --color-text-muted: var(--primitive-darker-cream);
+  --color-text-description: var(--primitive-darker-cream);
+  --color-text-link: var(--primitive-lighter-orange);
+  --color-text-accent: var(--primitive-lighter-orange);
+  --color-text-metric: var(--primitive-lighter-orange);
+  --color-text-emphasis: var(--primitive-lighter-orange);
+  --color-text-on-accent: var(--primitive-charcoal);
+  --color-text-inverse: var(--primitive-charcoal);
+  --color-text-interactive: var(--primitive-cream);
+  --color-text-technical: var(--primitive-cream);
+  --color-text-eyebrow: var(--primitive-cream);
+
+  --color-border-subtle: var(--primitive-lighter-charcoal);
+  --color-border-default: var(--primitive-lighter-charcoal);
+  --color-border-strong: color-mix(
+    in srgb,
+    var(--primitive-lighter-charcoal) 65%,
+    var(--primitive-cream)
+  );
+
+  --color-interactive-primary: var(--primitive-orange);
+  --color-interactive-hover: var(--primitive-lighter-orange);
+  --color-interactive-active: var(--primitive-orange);
+  --color-focus-ring: var(--primitive-orange);
+
+  --color-link: var(--color-text-link);
+  --color-link-hover: var(--primitive-orange);
+  --color-focus: var(--color-focus-ring);
+  --color-accent: var(--primitive-orange);
+
+  --color-state-error-text: var(--primitive-lighter-orange);
+  --color-state-error-border: var(--primitive-lighter-orange);
+  --color-state-error-bg: color-mix(in srgb, var(--primitive-darker-orange) 22%, var(--primitive-deep-charcoal));
+  --color-state-success-text: var(--primitive-cream);
+  --color-state-success-border: var(--primitive-orange);
+  --color-state-success-bg: color-mix(in srgb, var(--primitive-orange) 14%, var(--primitive-deep-charcoal));
+
+  --tag-bg: var(--primitive-dark-surface);
+  --tag-bg-selected: color-mix(in srgb, var(--primitive-orange) 24%, var(--primitive-dark-surface));
+  --tag-fg: var(--primitive-cream);
+  --tag-border: var(--primitive-lighter-charcoal);
+
+  --tag-on-major-card-bg: color-mix(in srgb, var(--primitive-cream) 8%, var(--surface-major-card));
+  --tag-on-major-card-fg: var(--color-on-major-card);
+  --tag-on-major-card-border: var(--border-major-card);
+  --tag-on-major-card-hover-bg: var(--primitive-orange);
+  --tag-on-major-card-hover-fg: var(--primitive-cream);
+  --tag-on-major-card-hover-border: var(--primitive-orange);
+
+  --color-timeline-rail: var(--primitive-orange);
+  --color-timeline-marker: var(--primitive-orange);
+  --color-timeline-metadata: var(--primitive-lighter-orange);
+
+  --surface-major-card: var(--palette-major-card-fill-dark);
+  --border-major-card: var(--palette-border-on-major-card-dark);
+  --color-on-major-card: var(--palette-text-on-major-card-dark);
+  --color-on-major-card-muted: var(--palette-text-on-major-card-muted-dark);
+  --color-link-on-major-card: var(--palette-link-on-major-card-dark);
+  --color-link-hover-on-major-card: var(--primitive-orange);
+  --color-emphasis-on-major-card: var(--palette-emphasis-on-major-card-dark);
+
+  --surface-panel: var(--color-bg-surface);
+  --surface-panel-border: var(--color-border-default);
+  --color-on-panel: var(--palette-text-on-surface-dark);
+  --color-on-panel-muted: var(--palette-text-on-surface-muted-dark);
+
+  --surface-identity: var(--surface-major-card);
+  --surface-academic: var(--surface-major-card);
+  --surface-professional: var(--surface-major-card);
+  --surface-profile: var(--surface-major-card);
+  --surface-profile-soft: var(--surface-major-card);
+  --surface-projects: var(--surface-major-card);
+  --surface-projects-alt: var(--surface-major-card);
+  --surface-technical: transparent;
+  --surface-highlight: transparent;
+  --surface-achievements: transparent;
+  --surface-forest: var(--primitive-orange);
+  --surface-neutral: transparent;
+
+  --color-on-identity: var(--color-on-major-card);
+  --color-on-identity-muted: var(--color-on-major-card-muted);
+  --color-on-academic: var(--color-on-major-card);
+  --color-on-academic-muted: var(--color-on-major-card-muted);
+  --color-on-professional: var(--color-on-major-card);
+  --color-on-professional-muted: var(--color-on-major-card-muted);
+  --color-on-forest: var(--color-text-on-accent);
+  --color-on-technical: var(--color-text-primary);
+  --color-on-highlight: var(--color-text-primary);
+
+  --border-on-identity: var(--border-major-card);
+  --border-on-academic: var(--border-major-card);
+  --border-on-professional: var(--border-major-card);
+  --border-on-technical: var(--color-border-subtle);
+  --border-on-highlight: var(--color-border-subtle);
+
+  --surface-border-profile: var(--border-major-card);
+  --surface-border-projects: var(--color-border-default);
+  --surface-border-projects-alt: var(--color-border-default);
+  --surface-border-achievements: var(--color-border-subtle);
+  --surface-border-technical: var(--color-border-subtle);
+
+  --color-section-forest: var(--color-text-accent);
+  --color-section-identity: var(--color-text-accent);
+  --color-section-professional: var(--color-text-accent);
+  --color-section-academic: var(--color-text-accent);
+  --color-section-profile: var(--color-text-accent);
+  --color-section-projects: var(--color-accent);
+  --color-section-projects-alt: var(--color-accent);
+  --color-section-achievements: var(--color-text-accent);
+  --color-section-technical: var(--color-text-accent);
+  --color-section-highlight: var(--color-text-accent);
+  --color-section-technical-alt: var(--color-text-accent);
+
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--primitive-charcoal) 45%, transparent);
+  --shadow-md: 0 4px 16px color-mix(in srgb, var(--primitive-charcoal) 55%, transparent);
+}
+
+/* Beyond contact (Area B) — fixed dark surface; independent of Light/Dark theme */
+:root,
+:root.dark {
+  --surface-beyond-contact: var(--primitive-deep-charcoal);
+  --border-beyond-contact: var(--primitive-lighter-charcoal);
+  --color-on-beyond-contact: var(--primitive-cream);
+  --color-on-beyond-contact-muted: var(--primitive-darker-cream);
+  --color-link-beyond-contact: var(--primitive-lighter-orange);
+  --color-link-hover-beyond-contact: var(--primitive-lighter-orange);
+  --color-accent-beyond-contact: var(--primitive-orange);
+  --terminal-titlebar-bg: var(--primitive-orange);
+  --terminal-titlebar-fg: var(--primitive-charcoal);
+}

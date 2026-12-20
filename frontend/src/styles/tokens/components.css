@@ -1,0 +1,34 @@
+:root {
+  --button-primary-bg: var(--color-bg-action);
+  --button-primary-fg: var(--color-text-on-accent);
+  --button-primary-bg-hover: var(--color-interactive-hover);
+  --button-secondary-bg: transparent;
+  --button-secondary-fg: var(--color-text-primary);
+  --button-secondary-border: var(--color-border-default);
+  --button-tertiary-fg: var(--color-text-link);
+
+  --card-bg: var(--surface-major-card);
+  --card-border: var(--border-major-card);
+
+  --input-bg: var(--color-bg-elevated);
+  --input-text: var(--color-text-primary);
+  --input-border: var(--color-border-default);
+  --input-border-focus: var(--color-focus-ring);
+  --input-border-invalid: var(--color-state-error-border);
+
+  --badge-bg: var(--tag-bg);
+  --badge-fg: var(--tag-fg);
+  --badge-border: var(--tag-border);
+
+  --skeleton-base: var(--color-bg-muted);
+  --skeleton-highlight: var(--color-bg-elevated);
+
+  --modal-overlay: color-mix(in srgb, var(--primitive-charcoal) 45%, transparent);
+}
+
+:root.dark {
+  --button-primary-bg: var(--color-bg-action);
+  --button-primary-fg: var(--color-text-on-accent);
+  --button-primary-bg-hover: var(--color-interactive-hover);
+  --modal-overlay: color-mix(in srgb, var(--primitive-deep-charcoal) 75%, transparent);
+}

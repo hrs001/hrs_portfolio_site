@@ -1,0 +1,27 @@
+.strip {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: var(--space-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .strip {
+    scroll-behavior: smooth;
+  }
+}
+
+.strip > * {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.stripFlexible > * {
+  flex: 1 1 280px;
+  min-width: min(280px, 88vw);
+  max-width: 440px;
+  scroll-snap-align: start;
+}

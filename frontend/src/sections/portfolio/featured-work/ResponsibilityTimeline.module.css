@@ -1,0 +1,9 @@
+.section {
+  margin: 0;
+  min-width: 0;
+}
+
+.sectionHeading {
+  margin: 0 0 var(--gap-related);
+  color: var(--color-text-primary);
+}

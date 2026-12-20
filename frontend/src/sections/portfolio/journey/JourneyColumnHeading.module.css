@@ -1,0 +1,8 @@
+.header {
+  margin: 0 0 var(--gap-related);
+}
+
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}

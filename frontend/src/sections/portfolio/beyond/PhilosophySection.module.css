@@ -1,0 +1,102 @@
+.section {
+  margin: 0;
+}
+
+.section > .type-heading {
+  margin: 0 0 var(--gap-desc-content);
+  color: var(--color-text-primary);
+}
+
+.quoteList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-major);
+}
+
+.quoteItem {
+  min-width: 0;
+}
+
+.quoteBlock {
+  margin: 0;
+  padding: 0 0 0 var(--space-3);
+  border: none;
+  border-left: 2px solid var(--color-accent);
+  background: transparent;
+}
+
+.quoteText {
+  max-width: var(--width-reading);
+  color: var(--color-text-primary);
+}
+
+.emphasis {
+  font-style: normal;
+  color: var(--color-text-emphasis);
+}
+
+.principlesGrid {
+  margin: var(--gap-major) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--gap-related);
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.principlesGrid[data-count="1"] {
+  max-width: 36rem;
+}
+
+@media (min-width: 768px) {
+  .principlesGrid[data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .principlesGrid[data-count="1"] {
+    max-width: 28rem;
+  }
+
+  .principlesGrid:not([data-count="1"]):not([data-count="2"]) {
+    grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  }
+}
+
+.principle {
+  min-width: 0;
+}
+
+.principleHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--gap-heading-desc);
+}
+
+.iconWrap {
+  display: inline-flex;
+  color: var(--color-text-emphasis);
+}
+
+.principleTitle {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.principleBody {
+  margin: 0;
+  line-height: var(--leading-body);
+  font-size: var(--type-body);
+  color: var(--color-text-secondary);
+}
+
+.supportImage {
+  margin-top: var(--gap-heading-desc);
+  max-width: 220px;
+  width: 100%;
+  border-radius: var(--radius-md);
+}

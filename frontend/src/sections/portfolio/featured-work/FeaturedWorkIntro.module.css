@@ -1,0 +1,4 @@
+.intro {
+  margin-bottom: var(--gap-desc-content);
+  max-width: var(--width-reading);
+}

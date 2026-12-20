@@ -1,0 +1,29 @@
+.healthBlock {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.line {
+  margin: 0;
+  color: var(--color-on-beyond-contact-muted);
+}
+
+.prompt {
+  color: var(--color-link-beyond-contact);
+}
+
+.muted {
+  color: var(--color-on-beyond-contact-muted);
+}
+
+.ok {
+  color: var(--color-link-beyond-contact);
+}
+
+.warn {
+  color: var(--color-link-beyond-contact);
+}

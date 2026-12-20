@@ -1,0 +1,207 @@
+.section {
+  margin: 0;
+}
+
+.sectionIntro {
+  margin-bottom: 0;
+}
+
+.heading {
+  margin: 0;
+  color: var(--color-on-beyond-contact);
+}
+
+.intro:global(.type-body) {
+  margin: var(--gap-heading-desc) 0 var(--gap-desc-content);
+  max-width: var(--width-reading);
+  color: var(--color-on-beyond-contact-muted);
+}
+
+.layout {
+  display: grid;
+  gap: var(--gap-major);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-5);
+    row-gap: var(--gap-major);
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-major);
+  min-width: 0;
+}
+
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.group {
+  padding-bottom: var(--gap-related);
+  border-bottom: 1px solid var(--border-beyond-contact);
+}
+
+.group:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.groupTitle {
+  margin: 0 0 var(--gap-heading-desc);
+  color: var(--color-on-beyond-contact-muted);
+}
+
+.methodList,
+.resumeList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.methodLink {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-on-beyond-contact);
+  text-decoration: none;
+  font-size: var(--type-interactive);
+}
+
+.methodLink:hover .methodValue {
+  color: var(--color-link-hover-beyond-contact);
+}
+
+.methodCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.methodLabel {
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+  color: var(--color-on-beyond-contact-muted);
+}
+
+.methodValue {
+  color: var(--color-link-beyond-contact);
+  word-break: break-word;
+}
+
+.profileGrid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.profileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  max-width: 100%;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-beyond-contact);
+  color: var(--color-on-beyond-contact);
+  background: color-mix(in srgb, var(--color-on-beyond-contact) 6%, var(--surface-beyond-contact));
+  text-decoration: none;
+  font-size: var(--type-interactive);
+}
+
+.profileLink span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 14rem;
+}
+
+.profileLink:hover {
+  border-color: var(--color-accent-beyond-contact);
+  color: var(--color-link-hover-beyond-contact);
+}
+
+.resumeItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--gap-related);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-beyond-contact) 65%, transparent);
+}
+
+.resumeItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.resumeMeta {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.resumeTitle {
+  margin: 0;
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-on-beyond-contact);
+  word-break: break-word;
+}
+
+.resumeCategory {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+  color: var(--color-on-beyond-contact-muted);
+}
+
+.resumeDesc {
+  margin: var(--space-1) 0 0;
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  color: var(--color-on-beyond-contact-muted);
+}
+
+.resumeAction {
+  flex: 0 0 auto;
+  font-size: var(--type-interactive);
+  color: var(--color-link-beyond-contact);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.resumeAction:hover {
+  color: var(--color-link-hover-beyond-contact);
+}
+
+.availabilityStatus {
+  margin: 0;
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-on-beyond-contact);
+}
+
+.availabilityDetail {
+  margin: var(--space-1) 0 0;
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  color: var(--color-on-beyond-contact-muted);
+}

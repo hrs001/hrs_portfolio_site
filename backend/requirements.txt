@@ -1,0 +1,8 @@
+# Runtime (Python 3.11+)
+fastapi>=0.115.6,<1
+uvicorn[standard]>=0.34.0,<1
+pydantic-settings>=2.7.0,<3
+
+# Development / tests
+httpx>=0.28.1,<1
+pytest>=8.3.4,<9

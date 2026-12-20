@@ -1,0 +1,7 @@
+.label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--type-secondary);
+  font-weight: 500;
+  color: var(--color-text-primary);
+}

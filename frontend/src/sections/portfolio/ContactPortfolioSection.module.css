@@ -1,0 +1,59 @@
+.section {
+  margin-inline: calc(-1 * var(--gutter));
+  width: calc(100% + 2 * var(--gutter));
+  background: var(--surface-beyond-contact);
+  color: var(--color-on-beyond-contact);
+  padding-block: var(--section-padding-y);
+  border-top: 1px solid var(--border-beyond-contact);
+  overflow-x: clip;
+  --input-bg: color-mix(in srgb, var(--color-on-beyond-contact) 6%, var(--surface-beyond-contact));
+  --input-text: var(--color-on-beyond-contact);
+  --input-border: var(--border-beyond-contact);
+  --input-border-focus: var(--color-accent-beyond-contact);
+  --input-border-invalid: var(--primitive-lighter-orange);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--section-padding-y-desktop);
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-major);
+  /* Fixed light typography — independent of Light/Dark theme */
+  --color-text-primary: var(--color-on-beyond-contact);
+  --color-text-secondary: var(--color-on-beyond-contact-muted);
+  --color-text-muted: var(--color-on-beyond-contact-muted);
+  --color-text-description: var(--color-on-beyond-contact-muted);
+  --color-text-eyebrow: var(--color-on-beyond-contact);
+  --color-text-technical: var(--color-on-beyond-contact-muted);
+  --color-text-link: var(--color-link-beyond-contact);
+  --color-text-accent: var(--color-link-beyond-contact);
+  --color-link: var(--color-link-beyond-contact);
+  --color-link-hover: var(--color-link-hover-beyond-contact);
+}
+
+.inner :global(.type-section-intro .type-label--contact),
+.inner :global(.type-label--contact),
+.inner :global(.type-display),
+.inner :global(.type-heading),
+.inner :global(.type-secondary),
+.inner :global(.type-metadata) {
+  color: var(--color-on-beyond-contact);
+}
+
+.inner :global(.type-technical) {
+  color: var(--color-on-beyond-contact-muted);
+}
+
+.inner input::placeholder,
+.inner textarea::placeholder {
+  font-family: var(--font-family-body);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  color: color-mix(in srgb, var(--primitive-darker-cream) 72%, transparent);
+  opacity: 1;
+}

@@ -1,0 +1,50 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding-top: var(--space-1);
+}
+
+.titlePrimary {
+  margin: 0;
+}
+
+.titleLink {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.titleLink:hover {
+  color: var(--color-link-hover);
+}
+
+.titleMetricWrap {
+  max-width: 42%;
+}
+
+.titleMetricEmpty {
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.titleMetric {
+  margin: 0;
+  text-align: right;
+  font-size: var(--type-heading);
+  color: var(--color-text-metric);
+}
+
+.bulletList {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.bulletList li + li {
+  margin-top: 2px;
+}

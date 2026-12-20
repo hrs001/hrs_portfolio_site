@@ -1,0 +1,12 @@
+.section {
+  min-width: 0;
+}
+
+.heading {
+  margin: 0 0 var(--gap-related);
+  color: var(--color-text-primary);
+}
+
+.description {
+  margin: 0;
+}

@@ -1,0 +1,43 @@
+.section {
+  padding-block: var(--section-padding-y);
+  margin-inline: calc(-1 * var(--gutter));
+  width: calc(100% + 2 * var(--gutter));
+  background: var(--color-bg-page);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--section-padding-y-desktop);
+  }
+}
+
+.inner {
+  padding-inline: var(--gutter);
+  overflow-x: clip;
+}
+
+.lower {
+  display: grid;
+  gap: var(--gap-major);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .lower {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-major);
+  }
+}
+
+.achievementsColumn,
+.sideColumn {
+  min-width: 0;
+}
+
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-major);
+}

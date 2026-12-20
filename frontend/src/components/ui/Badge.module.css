@@ -1,0 +1,19 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  font-size: var(--type-metadata);
+  font-family: var(--font-family-mono);
+  line-height: var(--leading-mono);
+  border: 1px solid var(--badge-border);
+}
+
+.accentProfile,
+.accentProjects,
+.accentAchievements,
+.accentTechnical {
+  border-color: var(--badge-border);
+}

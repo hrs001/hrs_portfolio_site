@@ -1,0 +1,50 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.matchCount {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-size: var(--type-metadata);
+  color: var(--color-text-muted);
+}
+
+.matchCountValue {
+  font-family: var(--font-family-mono);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.filterHeading {
+  margin: 0;
+  font-size: var(--type-secondary);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filterEmptyOptions {
+  margin: 0;
+  font-size: var(--type-metadata);
+  color: var(--color-text-muted);
+}
+
+.filterActions {
+  display: flex;
+  justify-content: flex-end;
+}

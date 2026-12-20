@@ -1,0 +1,23 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  max-width: 100%;
+}
+
+.primary {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.secondary {
+  margin: 0;
+  flex-shrink: 0;
+  text-align: right;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: nowrap;
+}

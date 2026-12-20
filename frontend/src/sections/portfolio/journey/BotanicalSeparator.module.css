@@ -1,0 +1,39 @@
+.separator {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-3);
+}
+
+.leaf {
+  display: block;
+  width: 28px;
+  height: 14px;
+  border-radius: 50% 50% 40% 40%;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-accent) 35%, var(--color-border-subtle)) 50%,
+    transparent 50%
+  );
+}
+
+.academic .leaf {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-accent) 40%, var(--color-border-subtle)) 50%,
+    transparent 50%
+  );
+}
+
+.separator::before,
+.separator::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  align-self: center;
+  background: color-mix(in srgb, var(--color-accent) 45%, var(--color-bg-muted));
+}
+
+.academic.separator::before,
+.academic.separator::after {
+  background: color-mix(in srgb, var(--color-accent) 50%, var(--color-bg-muted));
+}

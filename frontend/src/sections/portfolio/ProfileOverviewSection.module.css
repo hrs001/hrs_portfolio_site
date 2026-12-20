@@ -1,0 +1,63 @@
+.section {
+  padding-block: var(--section-padding-y);
+  margin-inline: calc(-1 * var(--gutter));
+  width: calc(100% + 2 * var(--gutter));
+  background: var(--color-bg-page);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--section-padding-y-desktop);
+  }
+}
+
+.inner {
+  padding-inline: var(--gutter);
+}
+
+.sectionHeader {
+  margin-bottom: var(--gap-desc-content);
+}
+
+.grid {
+  display: grid;
+  gap: var(--gap-related);
+  grid-template-columns: 1fr;
+  align-items: stretch;
+}
+
+.activityStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-related);
+  padding: var(--gap-related);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-on-professional);
+  background: var(--surface-professional);
+  color: var(--color-on-professional);
+}
+
+.activityStack :global(.type-heading) {
+  color: var(--color-on-professional);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid {
+    grid-template-columns: minmax(220px, 280px) 1fr;
+  }
+
+  .activityStack {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap-related);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(220px, 260px) minmax(0, 1fr) minmax(200px, 240px);
+    gap: var(--gap-major);
+  }
+}

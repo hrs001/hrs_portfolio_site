@@ -1,0 +1,155 @@
+.section {
+  margin-inline: calc(-1 * var(--gutter));
+  width: calc(100% + 2 * var(--gutter));
+  border-top: 1px solid var(--color-border-subtle);
+  overflow-x: clip;
+}
+
+.experienceArea {
+  position: relative;
+  padding-block: var(--section-padding-y);
+  background-color: var(--primitive-charcoal);
+  background-size: cover;
+  background-position: center 22%;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+  .experienceArea {
+    padding-block: var(--section-padding-y-desktop);
+    background-position: center 18%;
+  }
+}
+
+@media (max-width: 767px) {
+  .experienceArea {
+    background-position: center 12%;
+  }
+}
+
+/* Hero-inspired neutral dark scrim (charcoal/deep-charcoal only — no cream/orange overlays) */
+.experienceScrimBase {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--primitive-deep-charcoal) 12%, transparent);
+}
+
+/* Hero-style angled scrim using neutral charcoal only; lighter on the content edge for Charcoal type */
+.experienceScrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--primitive-charcoal) 22%, transparent) 0%,
+    color-mix(in srgb, var(--primitive-charcoal) 38%, transparent) 38%,
+    color-mix(in srgb, var(--primitive-charcoal) 20%, transparent) 62%,
+    transparent 78%
+  );
+}
+
+:root.dark .experienceScrim {
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--primitive-deep-charcoal) 30%, transparent) 0%,
+    color-mix(in srgb, var(--primitive-deep-charcoal) 48%, transparent) 40%,
+    color-mix(in srgb, var(--primitive-deep-charcoal) 26%, transparent) 65%,
+    transparent 82%
+  );
+}
+
+@media (max-width: 767px) {
+  .experienceScrim {
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--primitive-charcoal) 52%, transparent) 0%,
+      color-mix(in srgb, var(--primitive-charcoal) 34%, transparent) 42%,
+      color-mix(in srgb, var(--primitive-charcoal) 16%, transparent) 70%,
+      transparent 100%
+    );
+  }
+
+  :root.dark .experienceScrim {
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--primitive-deep-charcoal) 58%, transparent) 0%,
+      color-mix(in srgb, var(--primitive-deep-charcoal) 38%, transparent) 45%,
+      color-mix(in srgb, var(--primitive-deep-charcoal) 18%, transparent) 72%,
+      transparent 100%
+    );
+  }
+}
+
+.experienceContainer {
+  position: relative;
+  z-index: 1;
+  /* Fixed light typography on photo area — same in Light and Dark theme */
+  --experience-text-primary: var(--color-on-beyond-contact);
+  --experience-text-secondary: var(--color-on-beyond-contact-muted);
+  --experience-text-accent: var(--color-link-beyond-contact);
+  --color-text-primary: var(--experience-text-primary);
+  --color-text-secondary: var(--experience-text-secondary);
+  --color-text-muted: var(--experience-text-secondary);
+  --color-text-description: var(--experience-text-secondary);
+  --color-text-eyebrow: var(--experience-text-primary);
+  --color-text-emphasis: var(--experience-text-accent);
+  --color-text-accent: var(--experience-text-accent);
+  color: var(--experience-text-primary);
+}
+
+.experienceContainer :global(.type-section-intro .type-heading),
+.experienceContainer :global(.type-section-intro .type-label--beyond),
+.experienceContainer :global(.type-display),
+.experienceContainer :global(.type-heading),
+.experienceContainer :global(.type-body),
+.experienceContainer :global(.type-label),
+.experienceContainer :global(.type-label--beyond),
+.experienceContainer :global(.type-secondary),
+.experienceContainer :global(.type-metadata) {
+  color: var(--experience-text-primary);
+}
+
+.sectionHeader {
+  margin-bottom: var(--gap-desc-content);
+}
+
+.experienceStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-major);
+}
+
+.readingInterestsRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-major);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .readingInterestsRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.experiencePanel {
+  min-width: 0;
+  padding: var(--gap-related);
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--experience-text-primary) 14%, transparent);
+  background: color-mix(in srgb, var(--primitive-ink) 46%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--experience-text-primary);
+  --color-on-major-card: var(--experience-text-primary);
+  --color-on-major-card-muted: var(--experience-text-secondary);
+  --color-link-on-major-card: var(--experience-text-accent);
+  --color-emphasis-on-major-card: var(--experience-text-accent);
+  --border-major-card: color-mix(in srgb, var(--primitive-lighter-charcoal) 55%, transparent);
+}
+
+:root.dark .experiencePanel {
+  background: color-mix(in srgb, var(--primitive-dark-surface) 52%, transparent);
+}

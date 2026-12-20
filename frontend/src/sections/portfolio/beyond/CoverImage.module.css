@@ -1,0 +1,20 @@
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+}
+
+.placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 4rem;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--primitive-lighter-charcoal) 32%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-on-major-card) 18%, transparent);
+}

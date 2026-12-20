@@ -1,0 +1,44 @@
+/**
+ * On-surface text/border pairs for filled surfaces.
+ */
+
+:root {
+  /* Standard Cream panels (utility surfaces) */
+  --palette-surface-fill-light: var(--primitive-cream);
+  --palette-text-on-surface-light: var(--primitive-charcoal);
+  --palette-text-on-surface-muted-light: var(--primitive-lighter-charcoal);
+  --palette-border-on-surface-light: var(--primitive-soft-border);
+
+  /* Major content cards — Ink (light) */
+  --palette-major-card-fill-light: var(--primitive-ink);
+  --palette-text-on-major-card-light: var(--primitive-cream);
+  --palette-text-on-major-card-muted-light: var(--primitive-darker-cream);
+  --palette-link-on-major-card-light: var(--primitive-lighter-orange);
+  --palette-emphasis-on-major-card-light: var(--primitive-lighter-orange);
+  --palette-border-on-major-card-light: color-mix(
+    in srgb,
+    var(--primitive-lighter-charcoal) 55%,
+    var(--primitive-ink)
+  );
+
+  --palette-text-on-accent-fill: var(--primitive-charcoal);
+}
+
+:root.dark {
+  --palette-surface-fill-dark: var(--primitive-deep-charcoal);
+  --palette-text-on-surface-dark: var(--primitive-cream);
+  --palette-text-on-surface-muted-dark: var(--primitive-darker-cream);
+  --palette-border-on-surface-dark: var(--primitive-lighter-charcoal);
+
+  /* Major content cards — Dark Surface */
+  --palette-major-card-fill-dark: var(--primitive-dark-surface);
+  --palette-text-on-major-card-dark: var(--primitive-cream);
+  --palette-text-on-major-card-muted-dark: var(--primitive-darker-cream);
+  --palette-link-on-major-card-dark: var(--primitive-lighter-orange);
+  --palette-emphasis-on-major-card-dark: var(--primitive-lighter-orange);
+  --palette-border-on-major-card-dark: color-mix(
+    in srgb,
+    var(--primitive-lighter-charcoal) 70%,
+    var(--primitive-dark-surface)
+  );
+}

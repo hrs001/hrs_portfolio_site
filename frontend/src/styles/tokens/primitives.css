@@ -1,0 +1,123 @@
+:root {
+  /* Charcoal + Orange + Cream + Ivory — approved primitives */
+  --primitive-charcoal: #292524;
+  --primitive-ink: #292923;
+  --primitive-orange: #f97316;
+  --primitive-cream: #f5e6cc;
+  --primitive-ivory: #efe7d9;
+
+  --primitive-deep-charcoal: #1c1917;
+  --primitive-lighter-charcoal: #57504c;
+  --primitive-darker-cream: #dcc7a7;
+  --primitive-warm-white: #fff9f0;
+  --primitive-soft-border: #ded1be;
+  --primitive-lighter-orange: #fdba74;
+  --primitive-darker-orange: #c2410c;
+  --primitive-dark-surface: #35302d;
+
+  /* Spacing — 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+
+  /* Typography rhythm (Phase 4.8.2) */
+  --gap-eyebrow-heading: 6px;
+  --gap-heading-desc: 8px;
+  --gap-desc-content: 20px;
+  --gap-related: 16px;
+  --gap-major: 24px;
+
+  --section-padding-y: 24px;
+  --section-padding-y-desktop: 32px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Shadows — charcoal-based alpha */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--primitive-charcoal) 8%, transparent);
+  --shadow-md: 0 4px 12px color-mix(in srgb, var(--primitive-charcoal) 12%, transparent);
+
+  /* Layout widths */
+  --width-reading: 760px;
+  --width-standard: 1100px;
+  --width-wide: 1280px;
+
+  --gutter: 20px;
+
+  --bp-mobile-max: 479px;
+  --bp-tablet-min: 480px;
+  --bp-tablet-max: 767px;
+  --bp-tablet-lg-min: 768px;
+  --bp-tablet-lg-max: 1023px;
+  --bp-desktop-min: 1024px;
+  --bp-desktop-max: 1279px;
+  --bp-desktop-lg-min: 1280px;
+
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
+  --icon-2xl: 40px;
+
+  --font-family-display: "Playfair Display", "Georgia", "Times New Roman", serif;
+  --font-family-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /**
+   * Six approved typography styles (Phase 4.8.2)
+   */
+  --type-display: clamp(2.5rem, 2.5vw + 1.5rem, 4rem);
+  --type-heading: 1.25rem;
+  --type-body: clamp(0.9375rem, 0.12vw + 0.92rem, 1rem);
+  --type-label: clamp(0.6875rem, 0.08vw + 0.67rem, 0.75rem);
+  --type-interactive: clamp(0.875rem, 0.12vw + 0.85rem, 0.9375rem);
+  --type-technical: clamp(0.75rem, 0.08vw + 0.72rem, 0.8125rem);
+
+  --leading-display: 1.1;
+  --leading-heading: 1.3;
+  --leading-body: 1.6;
+  --leading-label: 1.4;
+  --leading-interactive: 1.4;
+  --leading-technical: 1.5;
+
+  /* Legacy token aliases — prefer the six styles above in new code */
+  --type-hero: var(--type-display);
+  --type-h1: var(--type-heading);
+  --type-h2: var(--type-heading);
+  --type-h3: var(--type-heading);
+  --type-h4: var(--type-heading);
+  --type-body-lg: var(--type-body);
+  --type-body-sm: var(--type-body);
+  --type-secondary: var(--type-body);
+  --type-metadata: var(--type-label);
+
+  --paragraph-gap: var(--gap-related);
+  --section-header-gap: var(--gap-desc-content);
+  --section-block-gap: var(--gap-major);
+
+  --touch-min: 44px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 48px;
+  }
+}

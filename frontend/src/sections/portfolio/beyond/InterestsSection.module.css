@@ -1,0 +1,98 @@
+.section {
+  margin: 0;
+  min-width: 0;
+}
+
+.section > .type-heading {
+  margin: 0 0 var(--gap-desc-content);
+  color: var(--color-on-major-card);
+}
+
+.board {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-related) var(--gap-major);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.tile {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2) var(--gap-related);
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 min(11rem, 100%);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-on-major-card);
+}
+
+.tileDefault {
+  flex: 1 1 min(11rem, 100%);
+}
+
+.tileWide {
+  flex: 2 1 min(14rem, 100%);
+}
+
+.tileTall {
+  flex: 1 1 min(11rem, 100%);
+}
+
+.tileFeature {
+  flex: 2 1 min(15rem, 100%);
+}
+
+.visual {
+  position: relative;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cover {
+  width: 64px;
+  height: 64px;
+  min-height: 64px;
+}
+
+.iconBadge {
+  position: absolute;
+  right: var(--space-1);
+  bottom: var(--space-1);
+  z-index: 2;
+  display: inline-flex;
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--primitive-ink) 75%, transparent);
+  border: 1px solid var(--border-major-card);
+  color: var(--color-emphasis-on-major-card);
+}
+
+.copy {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 var(--space-1);
+  color: var(--color-on-major-card);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  color: var(--color-on-major-card-muted);
+}

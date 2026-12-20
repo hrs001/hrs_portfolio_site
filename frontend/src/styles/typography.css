@@ -1,0 +1,128 @@
+/* —— Six approved styles (Phase 4.8.2) —— */
+
+.type-display,
+.type-hero {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--type-display);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-display);
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.type-heading,
+.type-h1,
+.type-h2,
+.type-h3,
+.type-h4 {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--type-heading);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-heading);
+  color: var(--color-text-primary);
+}
+
+.type-body,
+.type-body-lg,
+.type-body-sm {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-body);
+  color: var(--color-text-primary);
+}
+
+.type-secondary {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.type-label,
+.type-section-eyebrow {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-eyebrow);
+}
+
+.type-metadata {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.type-label--profile,
+.type-section-eyebrow--profile,
+.type-label--journey,
+.type-section-eyebrow--journey,
+.type-label--work,
+.type-section-eyebrow--work,
+.type-label--beyond,
+.type-section-eyebrow--beyond,
+.type-label--contact,
+.type-section-eyebrow--contact {
+  color: var(--color-text-eyebrow);
+}
+
+.type-interactive {
+  font-family: var(--font-family-body);
+  font-size: var(--type-interactive);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-interactive);
+  color: var(--color-text-primary);
+}
+
+.type-technical {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--type-technical);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-technical);
+  color: var(--color-text-technical);
+}
+
+.type-section-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-heading-desc);
+  max-width: var(--width-reading);
+  margin-bottom: var(--gap-desc-content);
+}
+
+.type-section-lead {
+  margin: 0;
+}
+
+.type-link {
+  font-family: var(--font-family-body);
+  font-size: var(--type-interactive);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-interactive);
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.type-link:hover {
+  color: var(--color-link-hover);
+}
+
+.type-prose p + p {
+  margin-top: var(--gap-related);
+}

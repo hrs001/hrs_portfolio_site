@@ -1,0 +1,116 @@
+.section {
+  margin: 0;
+  min-width: 0;
+}
+
+.section > .type-heading {
+  margin: 0 0 var(--gap-desc-content);
+  color: var(--color-on-major-card);
+}
+
+.shelf {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.item {
+  min-width: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-major-card) 80%, transparent);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.itemLink,
+.itemStatic {
+  display: flex;
+  gap: var(--gap-related);
+  min-width: 0;
+  width: 100%;
+  padding: var(--gap-related) 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.itemLink:hover .title {
+  color: var(--color-link-on-major-card);
+}
+
+.itemLink:focus-visible {
+  outline: 2px solid var(--color-link-on-major-card);
+  outline-offset: 2px;
+}
+
+.coverFrame {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 76px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.cover {
+  width: 56px;
+  height: 76px;
+  min-height: 76px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.meta {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.category {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-on-major-card-muted);
+}
+
+.titleRow {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+}
+
+.title {
+  margin: 0;
+  color: var(--color-on-major-card);
+}
+
+.attributionInline {
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  color: var(--color-on-major-card-muted);
+}
+
+.titleRow .attributionInline::before {
+  content: "·";
+  margin-right: var(--space-2);
+}
+
+.description,
+.reflection {
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  color: var(--color-on-major-card-muted);
+}

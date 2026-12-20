@@ -1,0 +1,53 @@
+.frame {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-default);
+  background: color-mix(in srgb, var(--color-bg-muted) 55%, var(--color-bg-elevated));
+  overflow: hidden;
+  font-family: var(--font-family-mono);
+}
+
+.titleBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: color-mix(in srgb, var(--primitive-orange) 8%, var(--color-bg-surface));
+}
+
+.dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-border-default) 80%, var(--color-text-muted));
+}
+
+.title {
+  font-size: var(--type-metadata);
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  color: var(--color-text-muted);
+}
+
+.body {
+  padding: var(--space-4);
+  min-width: 0;
+}
+
+.titleBarBrand {
+  background: var(--terminal-titlebar-bg);
+  border-bottom-color: color-mix(in srgb, var(--primitive-charcoal) 22%, transparent);
+}
+
+.titleBarBrand .title {
+  color: var(--terminal-titlebar-fg);
+}
+
+.titleBarBrand .dots span {
+  background: color-mix(in srgb, var(--primitive-charcoal) 52%, transparent);
+}

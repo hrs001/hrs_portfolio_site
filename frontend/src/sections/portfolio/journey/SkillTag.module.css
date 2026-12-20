@@ -1,0 +1,38 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--tag-on-major-card-border);
+  background: var(--tag-on-major-card-bg);
+  font-family: var(--font-family-body);
+  font-size: var(--type-body);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--tag-on-major-card-fg);
+  white-space: nowrap;
+  cursor: default;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .tag:hover {
+    border-color: var(--tag-on-major-card-hover-border);
+    background: var(--tag-on-major-card-hover-bg);
+    color: var(--tag-on-major-card-hover-fg);
+  }
+}
+
+.tag:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag {
+    transition: none;
+  }
+}

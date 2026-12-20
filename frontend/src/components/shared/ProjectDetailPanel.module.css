@@ -1,0 +1,30 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.summary {
+  margin: 0;
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.subheading {
+  margin: 0 0 var(--space-2);
+  font-size: var(--type-body);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.body {
+  margin: 0;
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

@@ -1,0 +1,68 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--gap-related);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--color-on-major-card);
+  min-height: 0;
+  box-shadow: none;
+}
+
+.cardSage,
+.cardAlt {
+  border-color: var(--card-border);
+}
+
+.card :global(.type-heading) {
+  color: var(--color-on-major-card);
+}
+
+.card :global(.type-body) {
+  color: var(--color-on-major-card-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-major-card);
+}
+
+.actionLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding-inline: var(--space-2);
+  color: var(--color-link-on-major-card);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.actionLink:hover {
+  color: var(--color-link-hover-on-major-card);
+}
+
+.comingSoon {
+  font-family: var(--font-family-mono);
+  font-size: var(--type-metadata);
+  letter-spacing: 0.04em;
+  color: var(--color-on-major-card-muted);
+}
+
+.srHint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

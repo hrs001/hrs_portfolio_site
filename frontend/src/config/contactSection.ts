@@ -1,0 +1,1 @@
+export const CONTACT_SECTION_ID = "contact";

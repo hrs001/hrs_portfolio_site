@@ -1,0 +1,50 @@
+/**
+ * Shared timeline rail graphics (stem, markers, entry offset).
+ * Used by Journey and Featured Work timeline lists.
+ */
+
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 100%;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-timeline-rail) 22%, transparent),
+    color-mix(in srgb, var(--color-timeline-rail) 50%, transparent),
+    color-mix(in srgb, var(--color-timeline-rail) 18%, transparent)
+  );
+}
+
+.entry {
+  position: relative;
+  padding-left: var(--space-4);
+  padding-bottom: var(--gap-related);
+  min-width: 0;
+}
+
+.entry:last-child {
+  padding-bottom: 0;
+}
+
+.marker {
+  position: absolute;
+  left: 0;
+  top: 0.325rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--color-timeline-marker) 68%, transparent);
+  background: var(--color-bg-page);
+  box-sizing: border-box;
+}

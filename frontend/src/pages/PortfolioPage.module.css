@@ -1,0 +1,16 @@
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.scrollAnchor {
+  scroll-margin-top: var(--header-height);
+  height: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.devBlock {
+  padding-block: var(--space-6);
+}
