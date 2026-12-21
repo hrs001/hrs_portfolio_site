@@ -1,13 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
-import { beyondContentFixture } from "@/fixtures/beyondContent.fixture";
 import { fetchBeyondContent } from "@/services/beyondApi";
 import type { BeyondContent } from "@/types/beyond";
+import { queryKeys } from "@/hooks/queryKeys";
 
 export function useBeyondContent() {
   return useQuery({
-    queryKey: ["beyond"],
+    queryKey: queryKeys.beyond,
     queryFn: fetchBeyondContent,
-    placeholderData: beyondContentFixture satisfies BeyondContent,
     staleTime: 60_000,
   });
+}
+
+export function beyondFromQuery(data: BeyondContent | undefined): BeyondContent | null {
+  return data ?? null;
 }

@@ -75,6 +75,11 @@ export type TerminalClosing = {
   command_line: string;
 };
 
+export type BeyondExperienceBackground = {
+  image_url: string | null;
+  image_alt: string;
+};
+
 export type BeyondContent = {
   philosophy: PhilosophyItem[];
   interests: InterestItem[];
@@ -83,6 +88,8 @@ export type BeyondContent = {
   social_links: SocialLinkItem[];
   personal_resources: PersonalResourceItem[];
   terminal_closing: TerminalClosing;
+  experience_background?: BeyondExperienceBackground | null;
+  contact_section_intro?: string | null;
 };
 
 export type ContactMessagePayload = {

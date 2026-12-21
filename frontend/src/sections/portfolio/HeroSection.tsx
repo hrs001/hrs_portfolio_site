@@ -66,7 +66,7 @@ export function HeroSection({
 
           {!image.src ? (
             <p className={styles.missingAsset} role="status">
-              Hero photograph not configured. Set VITE_HERO_IMAGE_SRC (see src/assets/images/README.md).
+              Hero photograph is not configured in the CMS.
             </p>
           ) : null}
         </div>

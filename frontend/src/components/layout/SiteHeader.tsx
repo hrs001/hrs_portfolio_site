@@ -1,11 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { BEYOND_SECTION_ID } from "@/config/beyond";
-import { CONTACT_SECTION_ID } from "@/config/contactSection";
-import { FEATURED_WORK_SECTION_ID } from "@/config/hero";
-import { JOURNEY_SECTION_ID } from "@/config/journey";
-import { PROFILE_SECTION_ID } from "@/config/profile";
 import { scrollToSection } from "@/utils/scrollToSection";
+import { useNavigation } from "@/hooks/useNavigation";
 import { Menu, X } from "lucide-react";
 import { IconButton } from "@/components/ui/IconButton";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -15,22 +11,51 @@ import styles from "./SiteHeader.module.css";
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const navigation = useNavigation();
+
+  const brandName = navigation.data?.brand_name?.trim() || "Portfolio";
+  const sections = navigation.data?.sections ?? [];
+  const routes = navigation.data?.routes ?? [];
 
   const closeMenu = () => setMenuOpen(false);
 
-  const goToSection = (sectionId: string) => (event: { preventDefault: () => void }) => {
+  const goToSection = (anchor: string) => (event: { preventDefault: () => void }) => {
     if (location.pathname === "/") {
       event.preventDefault();
-      scrollToSection(sectionId);
+      scrollToSection(anchor);
     }
     closeMenu();
   };
+
+  const sectionLinks = sections.map((section) => (
+    <a
+      key={section.id}
+      href={`/#${section.anchor}`}
+      className={styles.navLink}
+      onClick={goToSection(section.anchor)}
+    >
+      {section.label}
+    </a>
+  ));
+
+  const routeLinks = routes.map((route) => (
+    <NavLink
+      key={route.id}
+      to={route.path}
+      className={({ isActive }) =>
+        `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
+      }
+      onClick={closeMenu}
+    >
+      {route.label}
+    </NavLink>
+  ));
 
   return (
     <header className={styles.header}>
       <Container width="wide" className={styles.inner}>
         <Link to="/" className={styles.brand} onClick={closeMenu}>
-          Harsh Srivastava
+          {brandName}
         </Link>
 
         <nav className={styles.nav} aria-label="Main">
@@ -43,33 +68,8 @@ export function SiteHeader() {
           >
             Portfolio
           </NavLink>
-          <a href="/#profile" className={styles.navLink} onClick={goToSection(PROFILE_SECTION_ID)}>
-            Profile
-          </a>
-          <a href="/#journey" className={styles.navLink} onClick={goToSection(JOURNEY_SECTION_ID)}>
-            Journey
-          </a>
-          <a href="/#work" className={styles.navLink} onClick={goToSection(FEATURED_WORK_SECTION_ID)}>
-            Work
-          </a>
-          <a href="/#beyond" className={styles.navLink} onClick={goToSection(BEYOND_SECTION_ID)}>
-            Beyond
-          </a>
-          <a
-            href="/#contact"
-            className={styles.navLink}
-            onClick={goToSection(CONTACT_SECTION_ID)}
-          >
-            Contact
-          </a>
-          <NavLink
-            to="/projects"
-            className={({ isActive }) =>
-              `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
-            }
-          >
-            Projects
-          </NavLink>
+          {sectionLinks}
+          {routeLinks}
         </nav>
 
         <div className={styles.controls}>
@@ -90,28 +90,26 @@ export function SiteHeader() {
           <Link to="/" className={styles.mobileLink} onClick={closeMenu}>
             Portfolio
           </Link>
-          <a href="/#profile" className={styles.mobileLink} onClick={goToSection(PROFILE_SECTION_ID)}>
-            Profile
-          </a>
-          <a href="/#journey" className={styles.mobileLink} onClick={goToSection(JOURNEY_SECTION_ID)}>
-            Journey
-          </a>
-          <a href="/#work" className={styles.mobileLink} onClick={goToSection(FEATURED_WORK_SECTION_ID)}>
-            Work
-          </a>
-          <a href="/#beyond" className={styles.mobileLink} onClick={goToSection(BEYOND_SECTION_ID)}>
-            Beyond
-          </a>
-          <a
-            href="/#contact"
-            className={styles.mobileLink}
-            onClick={goToSection(CONTACT_SECTION_ID)}
-          >
-            Contact
-          </a>
-          <Link to="/projects" className={styles.mobileLink} onClick={closeMenu}>
-            Projects
-          </Link>
+          {sections.map((section) => (
+            <a
+              key={section.id}
+              href={`/#${section.anchor}`}
+              className={styles.mobileLink}
+              onClick={goToSection(section.anchor)}
+            >
+              {section.label}
+            </a>
+          ))}
+          {routes.map((route) => (
+            <Link
+              key={route.id}
+              to={route.path}
+              className={styles.mobileLink}
+              onClick={closeMenu}
+            >
+              {route.label}
+            </Link>
+          ))}
         </nav>
       ) : null}
     </header>

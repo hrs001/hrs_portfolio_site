@@ -20,7 +20,7 @@ import {
 import styles from "./ProjectArchivePage.module.css";
 
 export function ProjectArchivePage() {
-  const { projects, query: projectsQuery, isPreviewFallback } = useResolvedProjectList("archive");
+  const { projects, query: projectsQuery, isLoadError } = useResolvedProjectList("archive");
 
   const [filters, setFilters] = useState(EMPTY_PROJECT_ARCHIVE_FILTERS);
   const [desktopFiltersOpen, setDesktopFiltersOpen] = useState(false);
@@ -53,8 +53,8 @@ export function ProjectArchivePage() {
     mobileFilterButtonRef.current?.focus();
   }, []);
 
-  const isOfflineFallback = isPreviewFallback;
-  const isInitialLoad = projectsQuery.isPending && projectsQuery.isPlaceholderData;
+  const isOfflineFallback = isLoadError;
+  const isInitialLoad = projectsQuery.isPending && !projectsQuery.isError && projects.length === 0;
 
   const showEmptyArchive = projectsQuery.isSuccess && projects.length === 0;
   const showWorkspace = !showEmptyArchive;

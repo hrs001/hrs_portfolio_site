@@ -1,27 +1,18 @@
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 import { useMemo } from "react";
-import {
-  projectsFeaturedListFixture,
-  projectsListFixture,
-} from "@/fixtures/projects.fixture";
 import { fetchProjectById, fetchProjects, type FetchProjectsOptions } from "@/services/projectsApi";
 import type { ProjectListResponse, ProjectPublic } from "@/types/project";
+import { queryKeys } from "@/hooks/queryKeys";
 
 export type ProjectListScope = "archive" | "featured";
-
-const PLACEHOLDER_BY_SCOPE: Record<ProjectListScope, ProjectListResponse> = {
-  archive: projectsListFixture,
-  featured: projectsFeaturedListFixture,
-};
 
 export function useProjects(options: FetchProjectsOptions = {}) {
   const featured = options.featured ?? false;
   const scope: ProjectListScope = featured ? "featured" : "archive";
 
   return useQuery({
-    queryKey: ["projects", scope],
+    queryKey: queryKeys.projects(scope),
     queryFn: () => fetchProjects(options),
-    placeholderData: PLACEHOLDER_BY_SCOPE[scope],
     staleTime: 60_000,
   });
 }
@@ -32,7 +23,7 @@ export function useFeaturedProjects() {
 
 export function useProjectDetail(projectId: string | null) {
   return useQuery({
-    queryKey: ["projects", "detail", projectId],
+    queryKey: projectId ? queryKeys.projectDetail(projectId) : ["projects", "detail", "disabled"],
     queryFn: () => fetchProjectById(projectId!),
     enabled: Boolean(projectId),
     staleTime: 60_000,
@@ -41,32 +32,27 @@ export function useProjectDetail(projectId: string | null) {
 
 type ProjectListQuery = Pick<
   UseQueryResult<ProjectListResponse, Error>,
-  "data" | "isError" | "isSuccess"
+  "data" | "isError" | "isSuccess" | "isPending"
 >;
 
-/** Published project items for UI — empty on successful empty API; fixtures only when the request failed. */
 export function resolvePublishedProjectItems(
   query: ProjectListQuery,
-  scope: ProjectListScope,
 ): ProjectPublic[] {
   if (query.isSuccess) {
     return query.data?.items ?? [];
   }
-  if (query.isError) {
-    return PLACEHOLDER_BY_SCOPE[scope].items;
-  }
-  return query.data?.items ?? [];
+  return [];
 }
 
 export function useResolvedProjectList(scope: ProjectListScope) {
   const query = useProjects({ featured: scope === "featured" });
   const projects = useMemo(
-    () => resolvePublishedProjectItems(query, scope),
-    [query, scope],
+    () => resolvePublishedProjectItems(query),
+    [query.data, query.isSuccess, query.isError, query.isPending],
   );
-  const isPreviewFallback = query.isError;
+  const isLoadError = query.isError;
 
-  return { projects, query, isPreviewFallback };
+  return { projects, query, isLoadError };
 }
 
 export type ProjectsQueryResult = ReturnType<typeof useProjects>;

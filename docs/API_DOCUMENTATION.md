@@ -1,60 +1,102 @@
 # API Documentation
 
-**Status:** Planned contract. No endpoints implemented.
-
-Serves **two frontend pages**: Portfolio (`/`) and Project Archive (`/projects`). Project **full detail** is for modal/overlay only—not a separate page route.
+Serves **two frontend pages**: Portfolio (`/`) and Project Archive (`/projects`). There is **no** separate project-detail page route; archive **Quick Overview** is the deep view.
 
 Base path: `/api/v1`  
 Local base URL: `http://localhost:8000`  
-Production API URL: **proposed** Render backend URL (awaiting approval)
+OpenAPI (when server running): `/docs`
+
+**Content model:** [`GOOGLE_SHEETS_SCHEMA.md`](./GOOGLE_SHEETS_SCHEMA.md) (Phase 8.1 **closed**).  
+**Cache behaviour (Phase 8 target):** [`BACKEND_ARCHITECTURE.md`](./BACKEND_ARCHITECTURE.md).
+
+### Phase 8.1 approved contracts (summary)
+
+| Topic | Approved behaviour |
+| --- | --- |
+| Profile | **`GET /profile`** = components only (implemented). **`GET /profile/overview`** = body + media (Phase 8). |
+| Featured Work | **`GET /featured-work`** for intro / achievements / PoR / certs; **`GET /projects`** + **`GET /projects/{id}`** for Archive. |
+| Beyond v1 | **Plain text** in sheet bodies — no Markdown API or rendering requirement. |
+| Credentials | Separate **CMS read-only** and **Contact write** service accounts; backend only. |
+| Project fields | **`thumbnail_url`**, **`problem_statement`** optional; not required for publication. |
+| Header brand | From **`site_config.header_brand_name`** via **`GET /navigation`** (Phase 8). |
+| Section `work` | Hides homepage Featured Work; **`/projects`** governed by **`site_routes`** only. |
+
+---
+
+## Endpoint status (final)
+
+| Endpoint | Status | Data source today | After Phase 8 cache |
+| --- | --- | --- | --- |
+| `GET /health` | **Implemented** | Process only | + optional `content_cache` metadata |
+| `GET /projects` | **Implemented** | `projects_snapshot.json` | Sheets → LKG cache; **unaffected** by section `work` |
+| `GET /projects/{project_id}` | **Implemented** | Same | Same |
+| `GET /projects?featured=true` | **Implemented** | Same | Returns **empty `items`** when section `work` not `SHOW` |
+| `GET /profile` | **Implemented** | `profile_snapshot.json` | Components slice; primary resume from `personal_resources` |
+| `GET /beyond` | **Implemented** | `beyond_snapshot.json` | Structured Beyond + Contact payload slices |
+| `POST /contact/messages` | **Implemented** | Memory or Sheets append | **Contact write SA**; not CMS cache |
+| `GET /navigation` | **Phase 8** (approved) | Hardcoded header | `sections` + `site_routes` + `site_config` |
+| `GET /hero` | **Phase 8** (approved) | Fixture + Vite env | `hero_content` + composed name/tagline |
+| `GET /profile/overview` | **Phase 8** (approved) | Fixtures + Vite env | `profile_fields`, `profile_activity`, `profile_media` |
+| `GET /featured-work` | **Phase 8** (approved) | Fixture | Work tabs; **404** if section `work` not `SHOW` |
+| `GET /journey` | **Phase 8** (approved) | Fixture | Journey tabs composite |
+| `GET /portfolio` | **Phase 8** (optional) | — | Aggregate bootstrap |
+| Content `503` / LKG | **Phase 8** (approved) | Files at startup | Validated cache required |
+
+**Source of truth for response shapes**
+
+- **Implemented routes:** `backend/schemas/*.py`
+- **Phase 8 routes (approved, not implemented):** matching types in `frontend/src/types/` — JSON **snake_case**; frontend mappers use camelCase where needed.
+
+---
 
 ## Conventions
 
-- JSON; dates ISO 8601 (`YYYY-MM-DD` where applicable)
-- **Data source:** All content endpoints read the backend **last-known-good cache** only—they do **not** trigger Google Sheets fetches per request ([`BACKEND_ARCHITECTURE.md`](./BACKEND_ARCHITECTURE.md)).
-- **Publication:** Cached snapshot includes only effective `SHOW` content after Level 1 → 2 → 3 rules ([`GOOGLE_SHEETS_SCHEMA.md`](./GOOGLE_SHEETS_SCHEMA.md))
-- `project_id` stable string (not necessarily URL-exposed)
-- Errors: FastAPI-style `{ "detail": "..." }`
+- JSON; dates **`YYYY-MM-DD`** where applicable
+- **Publication:** Public payloads include only effective **`SHOW`** rows after section → component → entry rules ([`GOOGLE_SHEETS_SCHEMA.md`](./GOOGLE_SHEETS_SCHEMA.md))
+- `project_id`: stable string
+- Errors: `{ "detail": "..." }`
 
-### Cache not ready
+### Cache not ready (Phase 8)
 
-If no valid snapshot exists yet (e.g. first startup before a successful refresh), **content endpoints** return **`503 Service Unavailable`**. `GET /health` may still report process liveness.
+When no valid last-known-good snapshot exists, **content** `GET` endpoints return **`503`**. `GET /health` may still return `200` for process liveness.
+
+When background refresh fails but a prior cache exists, responses remain **`200`** (last-known-good).
 
 ---
 
 ## `GET /health`
 
-Process liveness and **content cache status** (for ops and debugging).
+**Status:** Implemented.
+
+**Purpose:** Process liveness.
+
+**Response today** (`HealthResponse` in `backend/schemas/health.py`):
 
 ```json
 {
-  "status": "ok",
-  "content_cache": {
-    "ready": true,
-    "last_refresh_attempt_at": "2026-01-01T12:00:00Z",
-    "last_refresh_success_at": "2026-01-01T12:00:00Z"
-  }
+  "status": "ok"
 }
 ```
 
-When `ready` is `false`, content APIs return `503` until the first successful validated refresh completes.
+**Proposed (Phase 8):** extend with optional `content_cache` object (`ready`, `last_refresh_attempt_at`, `last_refresh_success_at`) for ops.
 
 ---
 
 ## `GET /navigation`
 
-**Purpose:** Fixed header and in-page nav on Portfolio.
+**Status:** Phase 8 (approved). **Not implemented** — header nav and brand are hardcoded in the frontend today.
 
-Returns published sections only. Frontend omits links for absent section IDs.
+**Purpose:** Published in-page sections, global routes, and header brand for `SiteHeader`.
 
 ```json
 {
+  "brand_name": "Harsh Srivastava",
   "sections": [
-    { "id": "hero", "label": "Home", "anchor": "hero" },
     { "id": "profile", "label": "Profile", "anchor": "profile" },
-    { "id": "work", "label": "Work", "anchor": "work" },
     { "id": "journey", "label": "Journey", "anchor": "journey" },
-    { "id": "beyond", "label": "Beyond", "anchor": "beyond" }
+    { "id": "work", "label": "Work", "anchor": "work" },
+    { "id": "beyond", "label": "Beyond", "anchor": "beyond" },
+    { "id": "contact", "label": "Contact", "anchor": "contact" }
   ],
   "routes": [
     { "id": "projects", "label": "Projects", "path": "/projects" }
@@ -62,214 +104,442 @@ Returns published sections only. Frontend omits links for absent section IDs.
 }
 ```
 
-Labels may be sheet-driven later; structure stable.
+- `brand_name` from `site_config.header_brand_name` when `SHOW`.
+- Omits sections/routes whose Level 1 row is not effective `SHOW`.
+- `hero` may be omitted from nav while still served by `GET /hero` (landing only).
+- **`site_routes`** controls **`/projects`** independently of section **`work`** (hiding `work` does not remove Projects route).
+
+**Errors:** `503` if cache not ready.
 
 ---
 
 ## `GET /hero`
 
-**Purpose:** Landing / Hero (Portfolio §01).
+**Status:** Phase 8 (approved). **Not implemented** — `heroContentDevFixture` + `VITE_HERO_IMAGE_*` today.
+
+**Purpose:** Landing / Hero copy and background image metadata.
+
+**Response shape** (aligns with `HeroContent` + `HeroImageConfig` in `frontend/src/types/hero.ts`):
 
 ```json
 {
-  "name": "Harsh Srivastava",
+  "name": "string",
   "tagline": "string",
   "introduction": "string",
-  "background_image_url": "string | null",
-  "config": {}
+  "explore_cta_label": "Explore My Work",
+  "contact_cta_label": "Get in Touch",
+  "background_image": {
+    "url": "string | null",
+    "alt": "string",
+    "object_position": "string | null"
+  }
 }
 ```
 
-Returns **`404`** when `hero` section Level 1 is not `SHOW`. Returns **`503`** if content cache is not ready.
+- **`name`:** composed from `profile_fields.name` (see schema — not stored on `hero_content`).
+- **`tagline`:** `hero_content.hero_tagline_override` or profile tagline.
+
+**Errors:** `404` if section `hero` not `SHOW`; `503` if cache not ready.
 
 ---
 
 ## `GET /profile`
 
-**Purpose:** Profile Overview (§02). Includes **only published Level 2 components** and their data.
+**Status:** Implemented (connections slice only).
 
-**Implementation (v0):** Serves validated rows from `backend/data/profile_snapshot.json` until the Phase 8 Sheets cache is live. Response shape: `ProfileResponse` in `backend/schemas/profile.py`.
+**Purpose:** Level‑2 **profile components** used for availability, optional connection strip, and mappers—not full Profile Overview body copy.
+
+**Data today:** `backend/data/profile_snapshot.json` via `get_profile_snapshot()`.
+
+**Response** (`ProfileResponse` in `backend/schemas/profile.py`):
 
 ```json
 {
-  "summary": {
-    "professional_summary": "string",
-    "specialisation": "string",
-    "current_activities": "string",
-    "project_status": "string"
-  },
   "components": {
     "resume": {
-      "visible": true,
-      "label": "string",
-      "file_url": "string"
+      "label": "Download Resume",
+      "file_url": "/files/resume.pdf"
     },
     "social_links": {
-      "visible": true,
       "items": [
-        { "id": "string", "label": "string", "url": "string", "icon": "string | null" }
+        {
+          "id": "social-li",
+          "platform": "linkedin",
+          "label": "LinkedIn",
+          "url": "https://example.com",
+          "icon": null,
+          "sort_order": 1
+        }
       ]
     },
     "availability": {
-      "visible": true,
-      "status": "string",
-      "detail": "string | null"
+      "status": "Open to collaborations",
+      "detail": "Remote-friendly"
     },
     "contact_cta": {
-      "visible": true,
-      "label": "string",
-      "href": "string"
+      "label": "Get in Touch",
+      "href": "#contact"
     }
   }
 }
 ```
 
-`social_links.items[]` includes `platform` (icon mapping) and `sort_order`. Empty URLs are omitted server-side.
+**Rules**
 
-Shape may gain additional keyed components (`avatar`, etc.) matching `profile_components` sheet types. Keys with Level 2 not `SHOW` are **absent** from `components`, not `visible: false`.
+- Keys with Level 2 not `SHOW` are **absent** from `components` (not `visible: false`).
+- Empty URLs stripped server-side for social items.
+- **`resume.file_url`:** from primary `personal_resources` row when Phase 8 cache is live; snapshot may set explicitly today.
+- **Contact section** uses **`availability`** from this endpoint today; social links on Contact come from **`GET /beyond`** (Phase 8: canonical `social_links` tab with `display_surfaces`).
+
+**Errors:** `503` when cache not ready (Phase 8). Section `profile` `HIDE`/`DRAFT` may yield empty `components` or `404` per implementation choice (documented in Phase 8 build).
+
+---
+
+## `GET /profile/overview`
+
+**Status:** Phase 8 (approved). **Not implemented** — `buildProfileOverviewData()` + fixtures + Vite env today.
+
+**Relationship:** **`GET /profile`** (implemented) remains the **components-only** endpoint; clients that need Profile Overview layout fetch **both** `/profile/overview` and `/profile` when Phase 8 is live.
+
+**Purpose:** Profile Overview identity, introduction, activity panels, portrait, logo.
+
+**Response shape** (aligns with `ProfileOverviewData` in `frontend/src/types/profile.ts`; snake_case JSON):
+
+```json
+{
+  "identity": {
+    "name": "string",
+    "tagline": "string",
+    "location": "string",
+    "specialisations": ["string"]
+  },
+  "introduction": {
+    "headline": "string",
+    "introduction": "string",
+    "professional_summary": "string",
+    "about_me": "string"
+  },
+  "activity": {
+    "currently_working_on": [{ "id": "string", "title": "string", "detail": "string | null" }],
+    "ongoing_projects": [{ "id": "string", "title": "string", "detail": "string | null" }],
+    "upcoming_projects": [{ "id": "string", "title": "string", "detail": "string | null" }]
+  },
+  "image": {
+    "src": "string | null",
+    "alt": "string",
+    "object_position": "50% 15%"
+  },
+  "logo": {
+    "src": "string | null",
+    "alt": "string"
+  }
+}
+```
+
+**Errors:** `404` if section `profile` not `SHOW`; `503` if cache not ready.
 
 ---
 
 ## `GET /projects`
 
-**Purpose:** Single project list for **Archive** and **Featured Work**.
+**Status:** Implemented.
 
-**Implementation (v0):** Reads validated, visibility-filtered rows from `backend/data/projects_snapshot.json` via `ProjectsService` until the Phase 8 Sheets cache is live.
+**Purpose:** Single project list for **Archive** (`featured` omitted) and **Featured Work** (`featured=true`).
+
+**Data today:** `backend/data/projects_snapshot.json` via `ProjectsService`.
 
 | Query | Behaviour |
 | --- | --- |
-| (none) | All **published and valid** projects, sorted by `archive_sort_order`, then title, then `project_id` |
-| `featured=true` | Subset where `featured=true`, sorted by `featured_sort_order`, then title, then `project_id` |
+| (none) | All **published and valid** projects, sorted by `archive_sort_order`, then title, then `project_id` — **Project Archive** (independent of section `work`) |
+| `featured=true` | Subset with `featured=true`, sorted by `featured_sort_order`, then title, then `project_id` — **empty list** when section `work` is not effective `SHOW` (Phase 8); today returns featured rows regardless of section |
 
-**Publication rules (public responses):**
+**Publication rules**
 
 - `visibility_status` must be `SHOW`.
-- Required: non-empty `project_id`, `title`, `short_description`, at least one `categories` entry, at least one `technologies` entry.
-- `HIDE`, `DRAFT`, invalid, or incomplete rows are **omitted** (list) or **404** (detail).
-- Archive ordering does **not** promote featured projects ahead of `archive_sort_order`.
+- Required for publication: non-empty `project_id`, `title`, `short_description`, ≥1 `categories`, ≥1 `technologies`.
+- **`thumbnail_url`** and **`problem_statement`** are **optional** and never required for publication.
+- `HIDE`, `DRAFT`, invalid, or incomplete rows **omitted** (list) or **404** (detail).
+- **Section `work`:** does **not** gate **`GET /projects`** (archive). Gates homepage Featured strip via `featured=true` and **`GET /featured-work`**. **`/projects`** nav visibility uses **`site_routes`** only.
 
 **Response:** `{ "items": [ ProjectPublic, ... ] }`
 
-**`ProjectPublic`** (list and detail share this contract):
+### `ProjectPublic`
+
+Defined in `backend/schemas/projects.py` (list and detail share this shape):
 
 | Field | Notes |
 | --- | --- |
 | `project_id` | |
 | `title` | |
 | `short_description` | Quick Overview — short summary |
-| `categories` | At least one when published |
-| `technologies` | At least one when published |
+| `categories` | ≥1 when published |
+| `technologies` | ≥1 when published |
 | `archive_sort_order` | |
-| `featured`, `featured_sort_order`, `year` | Legacy / Featured Work metadata |
-| `thumbnail_url` | Legacy metadata (not used by Archive Quick Overview UI) |
-| `overview` | Quick Overview — project overview (Sheets: `summary`) |
-| `objectives` | `string[]` |
-| `key_features` | `string[]` — implementation highlights |
-| `outcomes` | `string[]` — measurable impact lines |
-| `github_url`, `demo_url` | External links |
-| `problem_statement` | Optional legacy field |
+| `featured`, `featured_sort_order` | Featured strip |
+| `year` | Optional metadata |
+| `thumbnail_url` | Optional; not used by Archive Quick Overview UI today |
+| `overview` | Quick Overview — maps from Sheets `summary` |
+| `objectives`, `key_features`, `outcomes` | `string[]` |
+| `github_url`, `demo_url` | |
+| `problem_statement` | Optional; Quick Overview UI omits today |
 
-Optional Quick Overview fields may be empty arrays or `null`; frontend omits empty sections.
+Empty optional arrays/`null` are allowed; frontend hides empty Quick Overview sections.
 
 ---
 
 ## `GET /projects/{project_id}`
 
-**Purpose:** Single **published** project for Archive Quick Overview and deep links.
+**Status:** Implemented.
 
-**200:** `ProjectPublic` (same shape as list items).
-
-**404:** Unknown id, `HIDE`, `DRAFT`, or invalid/incomplete published row.
+**200:** `ProjectPublic`.  
+**404:** Unknown id, not published, or invalid row.
 
 ---
 
-## `GET /achievements`
+## `GET /featured-work`
 
-**Purpose:** Achievements and impact block under Featured Work (§03B).
+**Status:** Phase 8 (approved). **Not implemented** — `featuredWorkContentFixture` today. Featured **project cards** use `GET /projects?featured=true` (separate from this endpoint).
+
+**Purpose:** Featured Work intro, achievements, positions of responsibility, certifications.
+
+**Response shape** (aligns with `FeaturedWorkContent` in `frontend/src/types/work.ts`):
 
 ```json
 {
-  "items": [
+  "intro": {
+    "title": "string",
+    "introduction": "string"
+  },
+  "achievements": [
     {
       "id": "string",
-      "title": "string",
-      "subtitle": "string | null",
+      "competition_name": "string",
+      "rank": "string | null",
       "description": "string | null",
-      "metric": { "label": "string", "value": "string" } ,
-      "year": 2024,
+      "sort_order": 0
+    }
+  ],
+  "positions": [
+    {
+      "id": "string",
+      "role_title": "string",
+      "organization": "string",
+      "start_date": "YYYY-MM-DD",
+      "end_date": "YYYY-MM-DD | null",
+      "is_present": true,
+      "responsibilities": ["string"],
+      "outcomes": "string | null",
+      "sort_order": 0
+    }
+  ],
+  "certifications": [
+    {
+      "id": "string",
+      "name": "string",
+      "issuer": "string",
+      "issue_date": "YYYY-MM-DD | null",
+      "expiry_date": "YYYY-MM-DD | null",
+      "verification_url": "string | null",
       "sort_order": 0
     }
   ]
 }
 ```
 
+**Errors:** `404` if section `work` not `SHOW`; `503` if cache not ready.
+
 ---
 
 ## `GET /journey`
 
-**Purpose:** Professional Journey (§04). May be split into sub-resources later; v1 composite:
+**Status:** Phase 8 (approved). **Not implemented** — `journeyContentFixture` today.
+
+**Purpose:** Professional Journey section (matches `JourneyContent` in `frontend/src/types/journey.ts`).
 
 ```json
 {
-  "experience": [ { "id": "string", "title": "string", "organization": "string", "start_date": "YYYY-MM-DD", "end_date": "YYYY-MM-DD | null", "description": "string", "sort_order": 0 } ],
-  "education": [ { "id": "string", "institution": "string", "degree": "string", "start_date": "YYYY-MM-DD", "end_date": "YYYY-MM-DD | null", "details": "string | null", "sort_order": 0 } ],
-  "skills": [
-    { "id": "string", "category": "string", "items": ["string"], "sort_order": 0 }
+  "professional_intro": { "title": "string", "introduction": "string" },
+  "academic_intro": { "title": "string", "introduction": "string" },
+  "technical_intro": { "title": "string", "introduction": "string" },
+  "experience": [
+    {
+      "id": "string",
+      "organization": "string",
+      "role": "string",
+      "start_date": "YYYY-MM-DD",
+      "end_date": "YYYY-MM-DD | null",
+      "is_present": false,
+      "company_introduction": "string | null",
+      "projects": [
+        {
+          "project_id": "string",
+          "responsibilities": ["string"],
+          "achievements": [{ "id": "string", "text": "string", "highlight": "string | null" }]
+        }
+      ],
+      "responsibilities": ["string"],
+      "achievements": [{ "id": "string", "text": "string", "highlight": "string | null" }],
+      "associated_project_ids": ["string"]
+    }
   ],
-  "certifications": [
-    { "id": "string", "name": "string", "issuer": "string", "date": "YYYY-MM-DD | null", "sort_order": 0 }
+  "education": [
+    {
+      "id": "string",
+      "institution": "string",
+      "degree": "string",
+      "start_date": "YYYY-MM-DD",
+      "end_date": "YYYY-MM-DD | null",
+      "is_present": false,
+      "cgpa": "string | null",
+      "coursework": ["string"],
+      "additional_details": "string | null"
+    }
   ],
-  "leadership": [
-    { "id": "string", "title": "string", "description": "string | null", "sort_order": 0 }
-  ]
+  "skills": [{ "id": "string", "name": "string", "sort_order": 0 }]
 }
 ```
 
-Sub-arrays empty when section hidden or no published rows. Entire endpoint **404** if `journey` section Level 1 not `SHOW`.
+- When `projects` is non-empty, company-level `responsibilities` / `achievements` are typically empty (frontend pattern).
+- `associated_project_ids` derived from contribution rows at cache-build time.
+
+**Errors:** `404` if section `journey` not `SHOW`; `503` if cache not ready.
 
 ---
 
 ## `GET /beyond`
 
-**Purpose:** Beyond Professional Work (§05) — structured snapshot (philosophy, interests, inspiration, contact, resources, terminal closing).
+**Status:** Implemented.
 
-**Implementation (v0):** Serves `backend/data/beyond_snapshot.json` until the full Sheets cache pipeline is live. Response shape: `BeyondResponse` in `backend/schemas/beyond.py`.
+**Purpose:** Beyond philosophy/interests/inspiration **plus** Contact-adjacent payload (contact methods, social links for Contact surface, personal resources, terminal closing).
+
+**Data today:** `backend/data/beyond_snapshot.json`.
+
+**Response** (`BeyondResponse` in `backend/schemas/beyond.py`):
+
+```json
+{
+  "philosophy": [
+    {
+      "id": "string",
+      "variant": "quote",
+      "title": "string | null",
+      "body": "string",
+      "emphasis": ["string"],
+      "image_url": "string | null",
+      "icon": "string | null",
+      "sort_order": 0
+    }
+  ],
+  "interests": [
+    {
+      "interest_id": "string",
+      "title": "string",
+      "description": "string",
+      "image_url": "string | null",
+      "icon": "string",
+      "layout_variant": "default",
+      "sort_order": 0
+    }
+  ],
+  "inspiration": [
+    {
+      "id": "string",
+      "title": "string",
+      "category": "string",
+      "attribution": "string | null",
+      "cover_image_url": "string | null",
+      "display_cover_url": "string | null",
+      "description": "string | null",
+      "reflection": "string | null",
+      "url": "string | null",
+      "sort_order": 0
+    }
+  ],
+  "contact": {
+    "email": "string | null",
+    "methods": [
+      { "id": "string", "kind": "email", "label": "Email", "value": "user@example.com", "sort_order": 0 }
+    ]
+  },
+  "social_links": [
+    { "id": "string", "platform": "linkedin", "label": "LinkedIn", "url": "https://…", "icon": null, "sort_order": 0 }
+  ],
+  "personal_resources": [
+    {
+      "id": "string",
+      "title": "string",
+      "description": "string | null",
+      "url": "string",
+      "category": "string | null",
+      "document_type": "resume",
+      "sort_order": 0
+    }
+  ],
+  "terminal_closing": {
+    "sign_off": "string",
+    "command_line": "string"
+  },
+  "experience_background": {
+    "image_url": "string | null",
+    "image_alt": "string"
+  },
+  "contact_section_intro": "string | null"
+}
+```
+
+**Formatting (v1):** All text fields (`body`, `description`, `reflection`, etc.) are **plain text** from Sheets — **no Markdown** rendering in v1.
+
+**Phase 8 cache notes**
+
+- Beyond **section backdrop:** `experience_background` from `beyond_section_config` (`config_key=experience_background_image`).
+- **Contact intro:** `contact_section_intro` from `contact_copy` (`copy_key=section_intro`).
+- **`social_links` / `personal_resources` / `contact.methods` / `terminal_closing`:** built from contact/beyond tabs; subject to section **`contact`** cascade for contact slices and **`beyond`** for philosophy/interests/inspiration.
+- **`social_links`:** filtered from canonical tab where `display_surfaces` contains `contact`.
+
+**Errors:** `404` if section `beyond` not `SHOW` (philosophy/interests/inspiration); contact slices follow section `contact`; `503` when cache not ready.
 
 ---
 
 ## `POST /contact/messages`
 
-**Purpose:** Public contact form submission.
+**Status:** Implemented.
 
-**Body:** `name`, `email`, `message`, optional honeypot `website` (must be empty).
+**Purpose:** Public contact form.
 
-**Behaviour:** Validates input, applies in-memory rate limiting, appends to `Contact Messages` worksheet when `CONTACT_STORAGE_MODE=google_sheets`, otherwise stores in memory (development). Sends optional SMTP notification after successful storage; storage success is not rolled back if email fails.
+**Body** (`ContactMessageCreate` in `backend/schemas/contact.py`):
 
-**Response:** `{ "stored": true, "notification_sent": boolean, "message": string }`
+| Field | Required |
+| --- | --- |
+| `name` | yes |
+| `email` | yes |
+| `message` | yes |
+| `website` | no (honeypot; must be empty) |
+
+**Behaviour:** Validates input, rate limits in memory, stores in memory **or** appends to **`Contact Messages`** via the **Contact write service account** when `CONTACT_STORAGE_MODE=google_sheets`. Optional SMTP notification after storage. **Not** part of CMS read cache or scheduled refresh.
+
+**Response** (`ContactMessageStored`):
+
+```json
+{
+  "stored": true,
+  "notification_sent": false,
+  "message": "string"
+}
+```
+
+**Not** part of portfolio read cache.
 
 ---
 
 ## `GET /portfolio` (aggregate)
 
-**Purpose:** One-shot bootstrap for the Portfolio page.
+**Status:** Proposed (optional Phase 8). **Not implemented.**
 
-**Status:** **Proposed default (awaiting approval)** — implement alongside resource-specific endpoints. Composes published navigation, hero, profile, featured projects, achievements, journey, and beyond from the same cache snapshot as individual routes.
+**Purpose:** One-shot bootstrap composing published `navigation`, `hero`, `profile/overview`, `profile` components, `featured-work`, `projects?featured=true`, `journey`, and `beyond` slices from the same cache.
 
-```json
-{
-  "navigation": { },
-  "hero": { },
-  "profile": { },
-  "featured_projects": { "items": [] },
-  "achievements": { "items": [] },
-  "journey": { },
-  "beyond": { "items": [] }
-}
-```
+Omitted keys when section not published. **`503`** if cache not ready.
 
-Omitted keys when section not published. Returns **`503`** if content cache is not ready.
-
-Resource endpoints (`/hero`, `/profile`, …) remain available for Archive, tooling, and selective refetch.
+Individual resource endpoints remain supported for Archive and selective refetch.
 
 ---
 
@@ -277,14 +547,20 @@ Resource endpoints (`/hero`, `/profile`, …) remain available for Archive, tool
 
 | Case | Response |
 | --- | --- |
-| Content cache not ready | **`503`** on content endpoints |
+| Content cache not ready (Phase 8) | **`503`** on content `GET` routes |
 | Background refresh failed; prior cache exists | **`200`** (last-known-good) |
-| Section not published | **`404`** on section resource (or absent key in `/portfolio`) |
-| Project not published | **`404`** on detail |
-| Invalid sheet row during refresh | Row **skipped and logged**; does not alone invalidate entire snapshot unless refresh aborts |
+| Section not published | **`404`** on section resource (or absent aggregate key) |
+| Project not published | **`404`** on `GET /projects/{id}` |
+| Invalid sheet row during refresh | Row **skipped and logged** |
+
+---
+
+## Phase 8.1 closure
+
+All seven user-approved architectural decisions are reflected in this document and [`GOOGLE_SHEETS_SCHEMA.md`](./GOOGLE_SHEETS_SCHEMA.md). **No unresolved API contract decisions** remain before Phase 8.2.
 
 ---
 
 ## Versioning
 
-Breaking changes → `/api/v2`. OpenAPI at `/docs` when FastAPI exists.
+Breaking JSON changes → `/api/v2`. Live OpenAPI: `/docs` when Uvicorn is running.

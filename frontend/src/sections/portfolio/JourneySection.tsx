@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Container } from "@/components/layout/Container";
-import { ProjectDataPreviewNotice } from "@/components/shared/ProjectDataPreviewNotice";
+import { ErrorState } from "@/components/ui/ErrorState";
+import { isContentCacheNotReady } from "@/utils/cmsQuery";
 import { JOURNEY_SECTION_ID } from "@/config/journey";
 import { useResolvedProjectList } from "@/hooks/useProjects";
 import type { JourneyContent } from "@/types/journey";
@@ -16,7 +17,7 @@ export type JourneySectionProps = {
 };
 
 export function JourneySection({ content }: JourneySectionProps) {
-  const { projects, query, isPreviewFallback } = useResolvedProjectList("archive");
+  const { projects, query, isLoadError } = useResolvedProjectList("archive");
   const projectsById = useMemo(() => buildProjectMapById(projects), [projects]);
 
   return (
@@ -30,8 +31,18 @@ export function JourneySection({ content }: JourneySectionProps) {
             </h2>
           </header>
 
-          {isPreviewFallback ? (
-            <ProjectDataPreviewNotice onRetry={() => void query.refetch()} />
+          {isLoadError ? (
+            <ErrorState
+              title={
+                isContentCacheNotReady(query.error)
+                  ? "Project links are loading"
+                  : "Unable to load project archive"
+              }
+              message={
+                query.error instanceof Error ? query.error.message : "Please try again."
+              }
+              onRetry={() => void query.refetch()}
+            />
           ) : null}
 
           <div className={styles.layout}>

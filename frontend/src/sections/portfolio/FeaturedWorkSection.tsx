@@ -1,5 +1,6 @@
 import { Container } from "@/components/layout/Container";
-import { ProjectDataPreviewNotice } from "@/components/shared/ProjectDataPreviewNotice";
+import { ErrorState } from "@/components/ui/ErrorState";
+import { isContentCacheNotReady } from "@/utils/cmsQuery";
 import type { FeaturedWorkContent } from "@/types/work";
 import { FEATURED_WORK_SECTION_ID } from "@/config/hero";
 import { useResolvedProjectList } from "@/hooks/useProjects";
@@ -15,7 +16,7 @@ export type FeaturedWorkSectionProps = {
 };
 
 export function FeaturedWorkSection({ content }: FeaturedWorkSectionProps) {
-  const { projects, query, isPreviewFallback } = useResolvedProjectList("featured");
+  const { projects, query, isLoadError } = useResolvedProjectList("featured");
 
   return (
     <section
@@ -27,8 +28,18 @@ export function FeaturedWorkSection({ content }: FeaturedWorkSectionProps) {
         <Container width="wide">
           <FeaturedWorkIntro content={content.intro} />
 
-          {isPreviewFallback ? (
-            <ProjectDataPreviewNotice onRetry={() => void query.refetch()} />
+          {isLoadError ? (
+            <ErrorState
+              title={
+                isContentCacheNotReady(query.error)
+                  ? "Featured projects are loading"
+                  : "Unable to load featured projects"
+              }
+              message={
+                query.error instanceof Error ? query.error.message : "Please try again."
+              }
+              onRetry={() => void query.refetch()}
+            />
           ) : null}
 
           <FeaturedProjects projects={projects} isLoading={query.isPending && !query.isSuccess} />

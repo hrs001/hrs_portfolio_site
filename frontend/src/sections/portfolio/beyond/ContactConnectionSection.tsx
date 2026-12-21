@@ -19,6 +19,7 @@ type ContactConnectionSectionProps = {
   socialLinks: SocialLinkItem[];
   resources: PersonalResourceItem[];
   availability: ProfileAvailabilityContent | null;
+  contactSectionIntro?: string | null;
 };
 
 export function ContactConnectionSection({
@@ -26,6 +27,7 @@ export function ContactConnectionSection({
   socialLinks,
   resources,
   availability,
+  contactSectionIntro,
 }: ContactConnectionSectionProps) {
   const directMethods = resolveDirectContactMethods(contact);
   const profiles = sortSocialLinks(socialLinks);
@@ -39,10 +41,9 @@ export function ContactConnectionSection({
           Contact &amp; Connection
         </h3>
       </header>
-      <p className={`type-body ${styles.intro}`}>
-        If you would like to collaborate, discuss an idea, or simply connect, I would be glad to
-        hear from you.
-      </p>
+      {contactSectionIntro?.trim() ? (
+        <p className={`type-body ${styles.intro}`}>{contactSectionIntro.trim()}</p>
+      ) : null}
 
       <div className={styles.layout}>
         <div className={styles.info}>

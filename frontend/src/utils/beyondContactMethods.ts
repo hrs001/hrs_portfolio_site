@@ -1,4 +1,3 @@
-import { getContactHref } from "@/config/hero";
 import type { BeyondContactInfo, ContactMethodItem } from "@/types/beyond";
 
 export type ResolvedContactMethod = {
@@ -56,7 +55,7 @@ function mapMethod(item: ContactMethodItem): ResolvedContactMethod | null {
   };
 }
 
-/** API methods array, with legacy `contact.email` / env fallback when methods are empty. */
+/** CMS contact methods, with optional legacy `contact.email` when methods are empty. */
 export function resolveDirectContactMethods(contact: BeyondContactInfo): ResolvedContactMethod[] {
   const configured = sortByOrder(contact.methods ?? [])
     .map(mapMethod)
@@ -64,7 +63,7 @@ export function resolveDirectContactMethods(contact: BeyondContactInfo): Resolve
 
   if (configured.length > 0) return configured;
 
-  const rawEmail = contact.email?.trim() || getContactHref();
+  const rawEmail = contact.email?.trim();
   if (!rawEmail) return [];
 
   const href = rawEmail.startsWith("mailto:") ? rawEmail : `mailto:${rawEmail}`;

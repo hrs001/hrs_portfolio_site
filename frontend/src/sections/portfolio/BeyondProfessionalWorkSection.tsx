@@ -1,7 +1,10 @@
 import { Container } from "@/components/layout/Container";
-import { BEYOND_SECTION_ID, getBeyondExperienceBackgroundImage } from "@/config/beyond";
-import { beyondContentFixture } from "@/fixtures/beyondContent.fixture";
+import { BEYOND_SECTION_ID } from "@/config/beyond";
 import { useBeyondContent } from "@/hooks/useBeyondContent";
+import { resolveBeyondExperienceBackground } from "@/utils/beyondExperienceBackground";
+import { isContentCacheNotReady } from "@/utils/cmsQuery";
+import { CmsSectionLoading } from "@/components/cms/CmsSectionLoading";
+import { ErrorState } from "@/components/ui/ErrorState";
 import { InterestsSection } from "./beyond/InterestsSection";
 import { PhilosophySection } from "./beyond/PhilosophySection";
 import { ReadingInspirationSection } from "./beyond/ReadingInspirationSection";
@@ -9,8 +12,39 @@ import styles from "./BeyondProfessionalWorkSection.module.css";
 
 export function BeyondProfessionalWorkSection() {
   const beyond = useBeyondContent();
-  const data = beyond.data ?? beyondContentFixture;
-  const experienceImage = getBeyondExperienceBackgroundImage();
+
+  if (beyond.isPending && !beyond.data) {
+    return <CmsSectionLoading />;
+  }
+
+  if (beyond.isError) {
+    return (
+      <section id={BEYOND_SECTION_ID} className={styles.section}>
+        <Container width="wide">
+          <ErrorState
+            title={
+              isContentCacheNotReady(beyond.error)
+                ? "Beyond content is loading"
+                : "Unable to load Beyond content"
+            }
+            message={
+              beyond.error instanceof Error
+                ? beyond.error.message
+                : "Please try again shortly."
+            }
+            onRetry={() => void beyond.refetch()}
+          />
+        </Container>
+      </section>
+    );
+  }
+
+  const data = beyond.data;
+  if (!data) {
+    return null;
+  }
+
+  const experienceBackground = resolveBeyondExperienceBackground(data.experience_background);
 
   return (
     <section
@@ -20,7 +54,11 @@ export function BeyondProfessionalWorkSection() {
     >
       <div
         className={styles.experienceArea}
-        style={{ backgroundImage: `url(${experienceImage})` }}
+        style={
+          experienceBackground.url
+            ? { backgroundImage: `url(${experienceBackground.url})` }
+            : undefined
+        }
       >
         <div className={styles.experienceScrimBase} aria-hidden />
         <div className={styles.experienceScrim} aria-hidden />
