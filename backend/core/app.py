@@ -5,6 +5,14 @@ from api.v1.router import api_v1_router
 from core.lifespan import cms_cache_lifespan
 from core.settings import get_settings
 
+PRODUCTION_FRONTEND_ORIGIN = "https://hrs001portfoliosite.vercel.app"
+# Matches Vercel preview hosts such as:
+# https://hrs001portfoliosite-8d71fzyl2-hrs-portfolio.vercel.app
+# https://hrs001portfoliosite-git-main-hrs-portfolio.vercel.app
+VERCEL_PREVIEW_ORIGIN_REGEX = (
+    r"^https://hrs001portfoliosite-[a-z0-9-]+-hrs-portfolio\.vercel\.app$"
+)
+
 
 def create_app(*, lifespan=None) -> FastAPI:
     settings = get_settings()
@@ -19,11 +27,15 @@ def create_app(*, lifespan=None) -> FastAPI:
         lifespan=lifespan if lifespan is not None else cms_cache_lifespan,
     )
 
+    allowed_origins = list(
+        dict.fromkeys([*settings.cors_origins_list, PRODUCTION_FRONTEND_ORIGIN])
+    )
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=settings.cors_origins_list,
+        allow_origins=allowed_origins,
+        allow_origin_regex=VERCEL_PREVIEW_ORIGIN_REGEX,
         allow_credentials=True,
-        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["*"],
     )
 
