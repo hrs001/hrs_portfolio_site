@@ -15,9 +15,18 @@ class Settings(BaseSettings):
     app_debug: bool = True
     cors_origins: str = "http://localhost:5173"
 
+    # CMS Reader (Phase 8 cache) — HRS_Portfolio_CMS + hrs-cms-reader SA
     google_spreadsheet_id: str | None = None
     google_service_account_credentials_path: str | None = None
+
+    content_refresh_interval_seconds: int = 60
+    content_scheduler_enabled: bool = True
+    content_scheduler_leader: bool = True
+
     contact_storage_mode: str = "memory"
+    # Contact Writer — HRS_Portfolio_Contact_Messages + hrs-contact-writer SA
+    contact_spreadsheet_id: str | None = None
+    contact_service_account_credentials_path: str | None = None
 
     contact_rate_limit_max: int = 5
     contact_rate_limit_window_seconds: int = 3600

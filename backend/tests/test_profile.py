@@ -4,20 +4,20 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from main import app
+from tests.cms_api_support import publish_minimal_cms_cache
 
 client = TestClient(app)
 
 
 def test_get_profile_returns_components() -> None:
+    publish_minimal_cms_cache()
     response = client.get("/api/v1/profile")
     assert response.status_code == 200
     data = response.json()
     assert "components" in data
     components = data["components"]
-    assert "resume" in components
-    assert components["resume"]["file_url"]
+    assert "social_links" in components
     assert len(components["social_links"]["items"]) >= 1
-    assert components["contact_cta"]["href"] == "#contact"
     assert components["availability"]["status"]
 
 

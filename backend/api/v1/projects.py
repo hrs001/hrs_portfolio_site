@@ -1,8 +1,13 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
-from core.deps import get_projects_service
+from core.cms_deps import require_cms_snapshot
+from schemas.cms_content import CmsContentSnapshot
 from schemas.projects import ProjectListResponse, ProjectPublic
-from services.projects_service import ProjectsService
+from services.cms_api import (
+    get_published_project,
+    list_archive_projects,
+    list_featured_projects,
+)
 
 router = APIRouter(prefix="/projects", tags=["projects"])
 
@@ -10,21 +15,21 @@ router = APIRouter(prefix="/projects", tags=["projects"])
 @router.get("", response_model=ProjectListResponse)
 def list_projects(
     featured: bool | None = Query(default=None, description="When true, return featured projects only"),
-    service: ProjectsService = Depends(get_projects_service),
+    snapshot: CmsContentSnapshot = Depends(require_cms_snapshot),
 ) -> ProjectListResponse:
     if featured is True:
-        items = service.list_featured_projects()
+        items = list_featured_projects(snapshot)
     else:
-        items = service.list_archive_projects()
+        items = list_archive_projects(snapshot)
     return ProjectListResponse(items=items)
 
 
 @router.get("/{project_id}", response_model=ProjectPublic)
 def get_project(
     project_id: str,
-    service: ProjectsService = Depends(get_projects_service),
+    snapshot: CmsContentSnapshot = Depends(require_cms_snapshot),
 ) -> ProjectPublic:
-    project = service.get_published_project(project_id)
+    project = get_published_project(snapshot, project_id)
     if project is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,

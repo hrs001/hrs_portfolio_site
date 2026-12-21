@@ -26,8 +26,16 @@ Optional editable install: `pip install -e ".[dev]"` (requires `pyproject.toml` 
 | `APP_ENV` | `development` / `production` |
 | `APP_DEBUG` | `true` / `false` |
 | `CORS_ORIGINS` | Comma-separated browser origins (default `http://localhost:5173`) |
+| `GOOGLE_SPREADSHEET_ID` | CMS workbook ID (`HRS_Portfolio_CMS`) — Phase 8 cache read |
+| `GOOGLE_SERVICE_ACCOUNT_CREDENTIALS_PATH` | CMS Reader SA JSON path (outside repo) |
+| `CONTENT_SCHEDULER_ENABLED` | Periodic CMS cache refresh (`true` / `false`) |
+| `CONTENT_SCHEDULER_LEADER` | Run scheduler on this process only (`true` / `false`) |
+| `CONTENT_REFRESH_INTERVAL_SECONDS` | CMS refresh interval (default `60`) |
+| `CONTACT_STORAGE_MODE` | `memory` or `google_sheets` |
+| `CONTACT_SPREADSHEET_ID` | Contact Messages workbook ID |
+| `CONTACT_SERVICE_ACCOUNT_CREDENTIALS_PATH` | Contact Writer SA JSON path (outside repo) |
 
-Do not commit `.env` or Google service-account JSON.
+Do not commit `.env` or Google service-account JSON. Use separate credentials for CMS Reader vs Contact Writer.
 
 ## Run
 
@@ -63,6 +71,6 @@ Implemented (snapshot-backed until Phase 8 cache):
 - `GET /api/v1/projects` (optional `?featured=true`)
 - `GET /api/v1/projects/{project_id}`
 
-Not implemented yet: Google Sheets refresh, cache scheduler, other portfolio content routes.
+CMS cache refresh runs on app startup (lifespan) with optional APScheduler interval jobs (`pip install -e ".[cms]"`). Content API routes still use JSON snapshots until Phase 8.3.7+ wiring.
 
 See [`docs/BACKEND_ARCHITECTURE.md`](../docs/BACKEND_ARCHITECTURE.md).

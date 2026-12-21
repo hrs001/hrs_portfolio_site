@@ -2,6 +2,7 @@ import logging
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
@@ -34,7 +35,7 @@ class GoogleSheetsContactStorage(ContactStorage):
 
     def __init__(self, spreadsheet_id: str, credentials_path: str) -> None:
         self._spreadsheet_id = spreadsheet_id
-        self._credentials_path = credentials_path
+        self._credentials_path = str(Path(credentials_path).expanduser())
 
     def append(self, record: ContactRecord) -> None:
         from integrations.google_sheets_contact import append_contact_message

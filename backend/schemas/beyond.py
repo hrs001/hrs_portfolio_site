@@ -74,6 +74,13 @@ class TerminalClosing(BaseModel):
     command_line: str
 
 
+class BeyondExperienceBackground(BaseModel):
+    """Section backdrop from `beyond_section_config` (`config_key=experience_background_image`)."""
+
+    image_url: str | None = None
+    image_alt: str = ""
+
+
 class BeyondResponse(BaseModel):
     philosophy: list[PhilosophyItem]
     interests: list[InterestItem]
@@ -82,3 +89,5 @@ class BeyondResponse(BaseModel):
     social_links: list[SocialLinkItem]
     personal_resources: list[PersonalResourceItem]
     terminal_closing: TerminalClosing
+    experience_background: BeyondExperienceBackground | None = None
+    contact_section_intro: str | None = None

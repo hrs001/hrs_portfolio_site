@@ -13,8 +13,8 @@ def get_contact_service() -> ContactService:
     settings = get_settings()
     storage = build_contact_storage(
         settings.contact_storage_mode,
-        settings.google_spreadsheet_id,
-        settings.google_service_account_credentials_path,
+        settings.contact_spreadsheet_id,
+        settings.contact_service_account_credentials_path,
     )
     notifier = build_email_notifier(
         settings.smtp_host,
