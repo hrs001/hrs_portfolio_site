@@ -1,4 +1,5 @@
 export const queryKeys = {
+  portfolioSnapshot: ["portfolio-snapshot"] as const,
   navigation: ["navigation"] as const,
   hero: ["hero"] as const,
   profileOverview: ["profile", "overview"] as const,

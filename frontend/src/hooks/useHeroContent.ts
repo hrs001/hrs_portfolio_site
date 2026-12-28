@@ -1,13 +1,12 @@
-import { useQuery } from "@tanstack/react-query";
-import { fetchHero } from "@/services/cmsPortfolioApi";
-import { queryKeys } from "@/hooks/queryKeys";
+import { useCallback } from "react";
+import { usePortfolioSnapshot } from "@/hooks/usePortfolioSnapshot";
+import type { PublicPortfolioSnapshotApi } from "@/types/publicSnapshot";
 import { mapHeroFromApi } from "@/utils/cmsMappers";
 
+const selectHero = (snapshot: PublicPortfolioSnapshotApi) =>
+  snapshot.content.hero ? mapHeroFromApi(snapshot.content.hero) : undefined;
+
 export function useHeroContent(enabled = true) {
-  return useQuery({
-    queryKey: queryKeys.hero,
-    queryFn: async () => mapHeroFromApi(await fetchHero()),
-    enabled,
-    staleTime: 60_000,
-  });
+  const select = useCallback(selectHero, []);
+  return usePortfolioSnapshot({ enabled, select });
 }

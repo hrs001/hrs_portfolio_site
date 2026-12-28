@@ -10,6 +10,7 @@ from fastapi import FastAPI
 from core.content_cache import ContentCache
 from core.content_runtime import get_content_cache
 from core.settings import Settings, get_settings
+from services.cms_sync_coordinator import get_cms_sync_coordinator
 from services.content_refresh import ContentRefreshResult, run_configured_cms_refresh
 from services.content_scheduler import (
     CmsRefreshScheduler,
@@ -25,9 +26,9 @@ async def cms_cache_lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Startup refresh, optional scheduler; clean shutdown."""
     settings = get_settings()
     cache = get_content_cache()
-    refresh_runner = run_configured_cms_refresh
+    coordinator = get_cms_sync_coordinator()
 
-    refresh_runner(cache, settings)
+    coordinator.run_sync_cycle(cache, settings)
 
     scheduler: CmsRefreshScheduler | None = None
     if scheduler_should_run(settings):

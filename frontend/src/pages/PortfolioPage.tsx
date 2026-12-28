@@ -57,16 +57,18 @@ export function PortfolioPage() {
     );
   }
 
-  const heroReady = hero.data && !hero.isError;
-  const heroHidden = hero.isError && isSectionNotPublished(hero.error);
+  const heroData = !hero.isError ? hero.data : undefined;
+  const heroHidden =
+    (hero.isError && isSectionNotPublished(hero.error)) ||
+    (hero.isSuccess && !hero.data);
 
   return (
     <div className={styles.page}>
       {hero.isPending && !heroHidden ? <CmsSectionLoading /> : null}
-      {heroReady ? (
+      {heroData ? (
         <HeroSection
-          content={hero.data.content}
-          image={hero.data.image}
+          content={heroData.content}
+          image={heroData.image}
           featuredWorkSectionId={FEATURED_WORK_SECTION_ID}
           contactSectionId={CONTACT_SECTION_ID}
         />

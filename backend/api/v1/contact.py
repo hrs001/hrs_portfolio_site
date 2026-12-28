@@ -1,6 +1,4 @@
-from fastapi import APIRouter, Request
-
-from fastapi import Depends
+from fastapi import APIRouter, Depends, Header, Request
 
 from core.deps import get_contact_service
 from schemas.contact import ContactMessageCreate, ContactMessageStored
@@ -22,6 +20,11 @@ def _client_key(request: Request) -> str:
 def submit_contact_message(
     payload: ContactMessageCreate,
     request: Request,
+    x_idempotency_key: str | None = Header(default=None, alias="X-Idempotency-Key"),
     service: ContactService = Depends(get_contact_service),
 ) -> ContactMessageStored:
-    return service.submit(payload, _client_key(request))
+    return service.submit(
+        payload,
+        _client_key(request),
+        idempotency_key=x_idempotency_key,
+    )

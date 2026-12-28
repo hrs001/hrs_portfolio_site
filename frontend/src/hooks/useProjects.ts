@@ -1,20 +1,24 @@
-import { useQuery, type UseQueryResult } from "@tanstack/react-query";
-import { useMemo } from "react";
-import { fetchProjectById, fetchProjects, type FetchProjectsOptions } from "@/services/projectsApi";
+import { type UseQueryResult } from "@tanstack/react-query";
+import { useCallback, useMemo } from "react";
+import { usePortfolioSnapshot } from "@/hooks/usePortfolioSnapshot";
+import type { FetchProjectsOptions } from "@/services/projectsApi";
 import type { ProjectListResponse, ProjectPublic } from "@/types/project";
-import { queryKeys } from "@/hooks/queryKeys";
+import type { PublicPortfolioSnapshotApi } from "@/types/publicSnapshot";
 
 export type ProjectListScope = "archive" | "featured";
 
 export function useProjects(options: FetchProjectsOptions = {}) {
   const featured = options.featured ?? false;
-  const scope: ProjectListScope = featured ? "featured" : "archive";
+  const select = useCallback(
+    (snapshot: PublicPortfolioSnapshotApi): ProjectListResponse => ({
+      items: featured
+        ? snapshot.content.featured_projects
+        : snapshot.content.projects,
+    }),
+    [featured],
+  );
 
-  return useQuery({
-    queryKey: queryKeys.projects(scope),
-    queryFn: () => fetchProjects(options),
-    staleTime: 60_000,
-  });
+  return usePortfolioSnapshot({ select });
 }
 
 export function useFeaturedProjects() {
@@ -22,11 +26,21 @@ export function useFeaturedProjects() {
 }
 
 export function useProjectDetail(projectId: string | null) {
-  return useQuery({
-    queryKey: projectId ? queryKeys.projectDetail(projectId) : ["projects", "detail", "disabled"],
-    queryFn: () => fetchProjectById(projectId!),
+  const select = useCallback(
+    (snapshot: PublicPortfolioSnapshotApi): ProjectPublic | null => {
+      if (!projectId) return null;
+      return (
+        snapshot.content.projects.find(
+          (project) => project.project_id === projectId,
+        ) ?? null
+      );
+    },
+    [projectId],
+  );
+
+  return usePortfolioSnapshot({
     enabled: Boolean(projectId),
-    staleTime: 60_000,
+    select,
   });
 }
 
@@ -46,9 +60,16 @@ export function resolvePublishedProjectItems(
 
 export function useResolvedProjectList(scope: ProjectListScope) {
   const query = useProjects({ featured: scope === "featured" });
+  const { data, isSuccess, isError, isPending } = query;
   const projects = useMemo(
-    () => resolvePublishedProjectItems(query),
-    [query.data, query.isSuccess, query.isError, query.isPending],
+    () =>
+      resolvePublishedProjectItems({
+        data,
+        isSuccess,
+        isError,
+        isPending,
+      }),
+    [data, isSuccess, isError, isPending],
   );
   const isLoadError = query.isError;
 
@@ -57,6 +78,8 @@ export function useResolvedProjectList(scope: ProjectListScope) {
 
 export type ProjectsQueryResult = ReturnType<typeof useProjects>;
 
-export function projectsFromQuery(data: ProjectListResponse | undefined): ProjectListResponse["items"] {
+export function projectsFromQuery(
+  data: ProjectListResponse | undefined,
+): ProjectListResponse["items"] {
   return data?.items ?? [];
 }

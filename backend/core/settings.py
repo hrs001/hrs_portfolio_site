@@ -23,6 +23,17 @@ class Settings(BaseSettings):
     content_scheduler_enabled: bool = True
     content_scheduler_leader: bool = True
 
+    # Central JSON snapshot publishing (Vercel Blob) & visitor sync coordination
+    blob_read_write_token: str | None = None
+    blob_prefix: str = "cms"
+    blob_latest_max_age_seconds: int = 60
+    blob_snapshot_max_age_seconds: int = 31536000
+    blob_max_retained_snapshots: int = 5
+    cms_sync_cooldown_seconds: int = 300
+    cms_activate_rate_limit_max: int = 30
+    cms_activate_rate_limit_window_seconds: int = 60
+    cms_admin_token: str | None = None
+
     contact_storage_mode: str = "memory"
     # Contact Writer — HRS_Portfolio_Contact_Messages + hrs-contact-writer SA
     contact_spreadsheet_id: str | None = None

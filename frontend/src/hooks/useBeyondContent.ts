@@ -1,16 +1,19 @@
-import { useQuery } from "@tanstack/react-query";
-import { fetchBeyondContent } from "@/services/beyondApi";
+import { useCallback } from "react";
+import { usePortfolioSnapshot } from "@/hooks/usePortfolioSnapshot";
 import type { BeyondContent } from "@/types/beyond";
-import { queryKeys } from "@/hooks/queryKeys";
+import type { PublicPortfolioSnapshotApi } from "@/types/publicSnapshot";
+
+const selectBeyond = (
+  snapshot: PublicPortfolioSnapshotApi,
+): BeyondContent | null => snapshot.content.beyond;
 
 export function useBeyondContent() {
-  return useQuery({
-    queryKey: queryKeys.beyond,
-    queryFn: fetchBeyondContent,
-    staleTime: 60_000,
-  });
+  const select = useCallback(selectBeyond, []);
+  return usePortfolioSnapshot({ select });
 }
 
-export function beyondFromQuery(data: BeyondContent | undefined): BeyondContent | null {
+export function beyondFromQuery(
+  data: BeyondContent | null | undefined,
+): BeyondContent | null {
   return data ?? null;
 }

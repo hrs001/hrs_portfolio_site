@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-from copy import deepcopy
 from dataclasses import dataclass, field
 
 from integrations.google_sheets_cms import CMS_WORKSHEET_NAMES, CmsWorksheetData
@@ -107,8 +106,6 @@ def run_content_pipeline(
     worksheets: dict[str, CmsWorksheetData],
 ) -> ContentPipelineResult:
     """Transform a full CMS workbook dataset into a validated ``CmsContentSnapshot``."""
-    # Preserve caller data — pipeline only reads worksheet payloads.
-    _ = deepcopy(worksheets)
     ctx = _Ctx(worksheets=worksheets, issues=[])
 
     if not _validate_inventory(ctx):

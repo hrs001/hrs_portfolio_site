@@ -1,7 +1,9 @@
-import { useQuery, type UseQueryResult } from "@tanstack/react-query";
-import { fetchProfileConnections } from "@/services/profileApi";
+import { useCallback } from "react";
+import { type UseQueryResult } from "@tanstack/react-query";
+import { usePortfolioSnapshot } from "@/hooks/usePortfolioSnapshot";
+import { mapProfileConnections } from "@/services/profileApi";
 import type { ProfileConnectionsContent } from "@/types/profile";
-import { queryKeys } from "@/hooks/queryKeys";
+import type { PublicPortfolioSnapshotApi } from "@/types/publicSnapshot";
 
 const EMPTY_CONNECTIONS: ProfileConnectionsContent = {
   resume: null,
@@ -10,12 +12,16 @@ const EMPTY_CONNECTIONS: ProfileConnectionsContent = {
   availability: null,
 };
 
+const selectProfileConnections = (
+  snapshot: PublicPortfolioSnapshotApi,
+): ProfileConnectionsContent =>
+  snapshot.content.profile
+    ? mapProfileConnections(snapshot.content.profile)
+    : EMPTY_CONNECTIONS;
+
 export function useProfileConnections() {
-  return useQuery({
-    queryKey: queryKeys.profileConnections,
-    queryFn: fetchProfileConnections,
-    staleTime: 60_000,
-  });
+  const select = useCallback(selectProfileConnections, []);
+  return usePortfolioSnapshot({ select });
 }
 
 type ConnectionsQuery = Pick<
@@ -23,7 +29,9 @@ type ConnectionsQuery = Pick<
   "data" | "isError" | "isSuccess"
 >;
 
-export function resolveProfileConnections(query: ConnectionsQuery): ProfileConnectionsContent {
+export function resolveProfileConnections(
+  query: ConnectionsQuery,
+): ProfileConnectionsContent {
   if (query.isSuccess && query.data) {
     return query.data;
   }

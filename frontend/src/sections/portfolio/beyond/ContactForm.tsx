@@ -1,8 +1,13 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
+import { useBackendStatus } from "@/app/BackendActivationContext";
 import { TerminalWindow } from "@/components/shared/TerminalWindow";
 import { Input } from "@/components/ui/Input";
-import { submitContactMessage } from "@/services/contactApi";
+import {
+  generateContactIdempotencyKey,
+  submitContactMessage,
+} from "@/services/contactApi";
+import type { ContactMessagePayload } from "@/types/beyond";
 import styles from "./ContactForm.module.css";
 
 type FieldErrors = {
@@ -22,23 +27,59 @@ function validate(name: string, email: string, message: string): FieldErrors {
 }
 
 export function ContactForm() {
+  const backendStatus = useBackendStatus();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [success, setSuccess] = useState<string | null>(null);
+  const [wakingNotice, setWakingNotice] = useState(false);
+
+  // Stable idempotency key per draft so retries never create duplicate messages.
+  const idempotencyKeyRef = useRef<string | null>(null);
+
+  const resetDraftIdempotencyKey = () => {
+    idempotencyKeyRef.current = null;
+  };
 
   const mutation = useMutation({
-    mutationFn: submitContactMessage,
+    mutationFn: (payload: ContactMessagePayload) => {
+      if (!idempotencyKeyRef.current) {
+        idempotencyKeyRef.current = generateContactIdempotencyKey();
+      }
+      return submitContactMessage(payload, {
+        idempotencyKey: idempotencyKeyRef.current,
+        onColdStartRetry: () => setWakingNotice(true),
+      });
+    },
     onSuccess: (data) => {
+      idempotencyKeyRef.current = null;
+      setWakingNotice(false);
       setSuccess(data.message);
       setName("");
       setEmail("");
       setMessage("");
       setErrors({});
     },
+    onError: () => {
+      setWakingNotice(false);
+    },
   });
+
+  useEffect(() => {
+    if (!mutation.isPending) {
+      return;
+    }
+    if (backendStatus === "activating") {
+      setWakingNotice(true);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setWakingNotice(true);
+    }, 2_500);
+    return () => window.clearTimeout(timer);
+  }, [mutation.isPending, backendStatus]);
 
   const onSubmit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -79,7 +120,10 @@ export function ContactForm() {
           label="name"
           placeholder="Ada Lovelace"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => {
+            resetDraftIdempotencyKey();
+            setName(e.target.value);
+          }}
           error={errors.name}
           autoComplete="name"
           required
@@ -89,7 +133,10 @@ export function ContactForm() {
           type="email"
           placeholder="ada@domain.com"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            resetDraftIdempotencyKey();
+            setEmail(e.target.value);
+          }}
           error={errors.email}
           autoComplete="email"
           required
@@ -104,7 +151,10 @@ export function ContactForm() {
             rows={5}
             placeholder="Share a project idea, role, or collaboration…"
             value={message}
-            onChange={(e) => setMessage(e.target.value)}
+            onChange={(e) => {
+              resetDraftIdempotencyKey();
+              setMessage(e.target.value);
+            }}
             aria-invalid={errors.message ? true : undefined}
             required
           />
@@ -114,6 +164,12 @@ export function ContactForm() {
             </p>
           ) : null}
         </div>
+
+        {mutation.isPending && wakingNotice ? (
+          <p className={styles.wakingStatus} role="status" aria-live="polite">
+            Server is waking up — holding your message safely until ready…
+          </p>
+        ) : null}
 
         {mutation.isError ? (
           <p className={styles.fieldError} role="alert">
@@ -133,7 +189,11 @@ export function ContactForm() {
           className={styles.submit}
           disabled={mutation.isPending}
         >
-          {mutation.isPending ? "$ sending…" : "$ send --message"}
+          {mutation.isPending
+            ? wakingNotice
+              ? "$ waking server…"
+              : "$ sending…"
+            : "$ send --message"}
         </button>
       </form>
     </TerminalWindow>

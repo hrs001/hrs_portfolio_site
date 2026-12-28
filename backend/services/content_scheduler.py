@@ -76,12 +76,24 @@ class CmsRefreshScheduler:
             return None
         self._running = True
         try:
-            result = self._refresh_runner(
-                self._cache,
-                self._settings,
-                fetch_worksheets=self._fetch_worksheets,
-                clock=self._clock,
-            )
+            if self._refresh_runner is run_configured_cms_refresh:
+                from services.cms_sync_coordinator import get_cms_sync_coordinator
+
+                result, _pub = get_cms_sync_coordinator().run_sync_cycle(
+                    self._cache,
+                    self._settings,
+                    fetch_worksheets=self._fetch_worksheets,
+                    clock=self._clock,
+                )
+                if result is None:
+                    return None
+            else:
+                result = self._refresh_runner(
+                    self._cache,
+                    self._settings,
+                    fetch_worksheets=self._fetch_worksheets,
+                    clock=self._clock,
+                )
             if result.success:
                 logger.info("CMS refresh succeeded in %.1f ms", result.duration_ms)
             else:

@@ -109,6 +109,17 @@
   border-radius: var(--radius-sm);
 }
 
+.wakingStatus {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-label);
+  color: var(--color-on-beyond-contact-muted);
+  border-left: 3px solid var(--border-beyond-contact);
+  padding-left: var(--space-2);
+}
+
 .submit {
   align-self: flex-start;
   min-height: var(--touch-min);
