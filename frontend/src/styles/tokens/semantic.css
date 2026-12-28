@@ -150,6 +150,35 @@
   --color-section-highlight: var(--color-text-accent);
   --color-section-technical-alt: var(--color-text-accent);
 
+  /* Context-aware editorial grid tokens (Light Mode) */
+  --editorial-grid-color-canvas: var(--primitive-terracotta);
+  --editorial-grid-opacity-canvas: 11%;
+  --editorial-grid-color-warm: color-mix(
+    in srgb,
+    var(--primitive-darker-orange) 58%,
+    var(--primitive-terracotta)
+  );
+  --editorial-grid-opacity-warm: 10%;
+  --editorial-grid-color-terracotta: var(--primitive-warm-white);
+  --editorial-grid-opacity-terracotta: 14%;
+  --editorial-grid-color-sage: color-mix(
+    in srgb,
+    var(--primitive-cream) 72%,
+    var(--primitive-sage)
+  );
+  --editorial-grid-opacity-sage: 14%;
+  --editorial-grid-color-cream-panel: color-mix(
+    in srgb,
+    var(--primitive-terracotta) 70%,
+    var(--primitive-darker-orange)
+  );
+  --editorial-grid-opacity-cream-panel: 10%;
+  --editorial-grid-color-dark-ink: var(--primitive-cream);
+  --editorial-grid-opacity-dark-ink: 9%;
+
+  --editorial-grid-color: var(--editorial-grid-color-canvas);
+  --editorial-grid-opacity: var(--editorial-grid-opacity-canvas);
+
   --header-height: 64px;
 }
 
@@ -293,6 +322,31 @@
 
   --shadow-sm: 0 1px 2px color-mix(in srgb, var(--primitive-charcoal) 45%, transparent);
   --shadow-md: 0 4px 16px color-mix(in srgb, var(--primitive-charcoal) 55%, transparent);
+
+  /* Context-aware editorial grid tokens (Dark Mode) */
+  --editorial-grid-color-canvas: var(--primitive-cream);
+  --editorial-grid-opacity-canvas: 10%;
+  --editorial-grid-color-warm: color-mix(
+    in srgb,
+    var(--primitive-darker-cream) 72%,
+    var(--primitive-lighter-orange)
+  );
+  --editorial-grid-opacity-warm: 9.5%;
+  --editorial-grid-color-terracotta: var(--primitive-cream);
+  --editorial-grid-opacity-terracotta: 12%;
+  --editorial-grid-color-sage: color-mix(
+    in srgb,
+    var(--primitive-cream) 65%,
+    var(--primitive-sage)
+  );
+  --editorial-grid-opacity-sage: 11%;
+  --editorial-grid-color-cream-panel: var(--primitive-darker-cream);
+  --editorial-grid-opacity-cream-panel: 8.5%;
+  --editorial-grid-color-dark-ink: var(--primitive-darker-cream);
+  --editorial-grid-opacity-dark-ink: 8.5%;
+
+  --editorial-grid-color: var(--editorial-grid-color-canvas);
+  --editorial-grid-opacity: var(--editorial-grid-opacity-canvas);
 }
 
 /* Beyond contact (Area B) — fixed dark surface; independent of Light/Dark theme */
@@ -307,4 +361,6 @@
   --color-accent-beyond-contact: var(--primitive-orange);
   --terminal-titlebar-bg: var(--primitive-orange);
   --terminal-titlebar-fg: var(--primitive-charcoal);
+  --editorial-grid-color-footer: var(--primitive-darker-cream);
+  --editorial-grid-opacity-footer: 6.5%;
 }

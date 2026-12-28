@@ -13,6 +13,16 @@
   background-repeat: no-repeat;
 }
 
+.experienceAreaPlain {
+  composes: editorialGridSurface from "../../styles/editorialGrid.module.css";
+  --editorial-grid-color: var(--editorial-grid-color-dark-ink);
+  --editorial-grid-opacity: var(--editorial-grid-opacity-dark-ink);
+}
+
+.experienceAreaPlain::after {
+  z-index: 0;
+}
+
 @media (min-width: 768px) {
   .experienceArea {
     padding-block: var(--section-padding-y-desktop);

@@ -2,6 +2,8 @@
   /* Charcoal + Orange + Cream + Ivory — approved primitives */
   --primitive-charcoal: #292524;
   --primitive-ink: #292923;
+  --primitive-terracotta: #d97757;
+  --primitive-sage: #829477;
   --primitive-orange: #f97316;
   --primitive-cream: #f5e6cc;
   --primitive-ivory: #efe7d9;
@@ -14,6 +16,10 @@
   --primitive-lighter-orange: #fdba74;
   --primitive-darker-orange: #c2410c;
   --primitive-dark-surface: #35302d;
+
+  /* Editorial grid geometry — tall vertical rectangular cells (W < H) */
+  --editorial-grid-cell-width: 32px;
+  --editorial-grid-cell-height: 60px;
 
   /* Spacing — 4px base */
   --space-1: 4px;

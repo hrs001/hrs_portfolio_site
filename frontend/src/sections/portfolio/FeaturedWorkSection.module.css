@@ -1,4 +1,7 @@
 .section {
+  composes: editorialGridSurface from "../../styles/editorialGrid.module.css";
+  --editorial-grid-color: var(--editorial-grid-color-warm);
+  --editorial-grid-opacity: var(--editorial-grid-opacity-warm);
   padding-block: var(--section-padding-y);
   margin-inline: calc(-1 * var(--gutter));
   background: var(--color-bg-page);

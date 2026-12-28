@@ -1,0 +1,45 @@
+/**
+ * Reusable Tall Vertical Rectangular Editorial Grid — Radial Grid Fade Only.
+ *
+ * - Exact approved cell geometry: var(--editorial-grid-cell-width) × var(--editorial-grid-cell-height) (32px × 60px)
+ * - Radial fade only via CSS mask-image (zero central spotlight, glow, or ambient tint)
+ * - Context-aware colour & opacity driven by section-level --editorial-grid-color and --editorial-grid-opacity
+ * - Isolated z-index (-1) with pointer-events: none so cards, text, scrolling, and interactions remain unaffected
+ */
+
+.editorialGridSurface {
+  position: relative;
+  isolation: isolate;
+}
+
+.editorialGridSurface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --_editorial-grid-line: color-mix(
+    in srgb,
+    var(--editorial-grid-color) var(--editorial-grid-opacity),
+    transparent
+  );
+  background-image:
+    linear-gradient(to right, var(--_editorial-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--_editorial-grid-line) 1px, transparent 1px);
+  background-size: var(--editorial-grid-cell-width) var(--editorial-grid-cell-height);
+  background-position: top center;
+  -webkit-mask-image: radial-gradient(
+    ellipse 82% 76% at 50% 46%,
+    #000 34%,
+    rgba(0, 0, 0, 0.55) 64%,
+    rgba(0, 0, 0, 0.12) 92%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 82% 76% at 50% 46%,
+    #000 34%,
+    rgba(0, 0, 0, 0.55) 64%,
+    rgba(0, 0, 0, 0.12) 92%,
+    transparent 100%
+  );
+}

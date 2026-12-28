@@ -1,0 +1,10 @@
+.surface {
+  composes: editorialGridSurface from "../styles/editorialGrid.module.css";
+  --editorial-grid-color: var(--editorial-grid-color-canvas);
+  --editorial-grid-opacity: var(--editorial-grid-opacity-canvas);
+  min-height: calc(100dvh - var(--header-height) - var(--space-5));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--color-bg-page);
+}

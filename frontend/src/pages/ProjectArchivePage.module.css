@@ -1,3 +1,10 @@
+.archiveSurface {
+  composes: editorialGridSurface from "../styles/editorialGrid.module.css";
+  --editorial-grid-color: var(--editorial-grid-color-warm);
+  --editorial-grid-opacity: var(--editorial-grid-opacity-warm);
+  background: var(--color-bg-page);
+}
+
 .page {
   display: flex;
   flex-direction: column;

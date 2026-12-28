@@ -64,7 +64,8 @@ export function ProjectArchivePage() {
   const showFilteredEmpty = projects.length > 0 && filteredProjects.length === 0;
 
   return (
-    <Container width="wide" className={styles.page}>
+    <div className={styles.archiveSurface}>
+      <Container width="wide" className={styles.page}>
       <header className={styles.intro}>
         <p className="type-section-eyebrow type-section-eyebrow--work">Projects</p>
         <h1 className="type-h1">Project Archive</h1>
@@ -159,7 +160,8 @@ export function ProjectArchivePage() {
           )}
         </div>
       ) : null}
-    </Container>
+      </Container>
+    </div>
   );
 }
 

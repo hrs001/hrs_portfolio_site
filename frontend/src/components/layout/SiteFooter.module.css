@@ -1,4 +1,7 @@
 .footer {
+  composes: editorialGridSurface from "../../styles/editorialGrid.module.css";
+  --editorial-grid-color: var(--editorial-grid-color-footer);
+  --editorial-grid-opacity: var(--editorial-grid-opacity-footer);
   background: var(--surface-beyond-contact);
   color: var(--color-on-beyond-contact-muted);
   border-top: 1px solid var(--border-beyond-contact);

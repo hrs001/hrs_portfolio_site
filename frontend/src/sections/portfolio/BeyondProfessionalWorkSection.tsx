@@ -45,6 +45,7 @@ export function BeyondProfessionalWorkSection() {
   }
 
   const experienceBackground = resolveBeyondExperienceBackground(data.experience_background);
+  const hasPhotoBackground = Boolean(experienceBackground.url);
 
   return (
     <section
@@ -53,7 +54,7 @@ export function BeyondProfessionalWorkSection() {
       aria-labelledby="beyond-page-label"
     >
       <div
-        className={styles.experienceArea}
+        className={`${styles.experienceArea} ${!hasPhotoBackground ? styles.experienceAreaPlain : ""}`}
         style={
           experienceBackground.url
             ? { backgroundImage: `url(${experienceBackground.url})` }
