@@ -35,6 +35,13 @@ body {
   max-width: 100%;
 }
 
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
 a {
   color: var(--color-link);
   text-decoration-thickness: 1px;

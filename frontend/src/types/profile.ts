@@ -38,7 +38,17 @@ export type ProfileActivityContent = {
   upcomingProjects: ProfileActivityItem[];
 };
 
-export type SocialPlatform = "linkedin" | "github" | "kaggle" | "huggingface";
+export type SocialPlatform =
+  | "linkedin"
+  | "github"
+  | "kaggle"
+  | "huggingface"
+  | "linktree"
+  | "substack"
+  | "medium"
+  | "pinterest"
+  | "x"
+  | "twitter";
 
 export type ProfileSocialLink = {
   id: string;

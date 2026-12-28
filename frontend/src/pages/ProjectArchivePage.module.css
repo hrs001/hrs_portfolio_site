@@ -8,8 +8,16 @@
 
 .intro {
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-eyebrow-heading);
   margin-bottom: var(--space-5);
   max-width: var(--width-reading);
+}
+
+.intro :global(.type-section-lead) {
+  margin-top: calc(var(--gap-heading-desc) - var(--gap-eyebrow-heading));
+  color: var(--color-text-secondary);
 }
 
 .lead {
@@ -25,7 +33,12 @@
 }
 
 .desktopLayout {
-  display: none;
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  gap: var(--space-5);
+  align-items: start;
+  flex: 1;
+  min-height: 0;
 }
 
 .mobileLayout {
@@ -34,6 +47,7 @@
   flex: 1;
   min-height: 0;
   gap: var(--space-3);
+  position: relative;
 }
 
 .mobilePanel {
@@ -79,32 +93,15 @@
 }
 
 @media (min-width: 768px) {
-  .workspace {
-    display: grid;
-    grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
-    gap: var(--space-6);
-    flex: 1;
-    min-height: 0;
-  }
-
-  .desktopLayout {
-    display: contents;
-  }
-
-  .mobileLayout {
-    display: none;
-  }
-
   .overviewPane {
-    height: 100%;
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+    max-height: calc(100dvh - var(--header-height) - var(--space-6));
+    overflow-y: auto;
   }
 }
 
 @media (max-width: 767px) {
-  .desktopLayout {
-    display: none;
-  }
-
   .page {
     min-height: calc(100dvh - var(--header-height) - var(--space-5));
   }
@@ -112,10 +109,6 @@
   .workspace {
     min-height: 0;
     flex: 1;
-  }
-
-  .mobileLayout {
-    position: relative;
   }
 
   .overviewPane {

@@ -17,10 +17,20 @@ export function ReadingInspirationSection({ items }: ReadingInspirationSectionPr
       <ul className={styles.shelf}>
         {items.map((item) => {
           const cover = item.display_cover_url ?? item.cover_image_url;
+          const coverAlt =
+            item.cover_image_alt?.trim() ||
+            (item.attribution
+              ? `Cover for ${item.title} by ${item.attribution}`
+              : `Visual for ${item.title}`);
           const inner = (
             <>
               <div className={styles.coverFrame}>
-                <CoverImage src={cover} alt="" className={styles.cover} />
+                <CoverImage
+                  src={cover}
+                  alt={coverAlt}
+                  category={item.category}
+                  className={styles.cover}
+                />
               </div>
               <div className={styles.meta}>
                 <p className={styles.category}>{item.category}</p>

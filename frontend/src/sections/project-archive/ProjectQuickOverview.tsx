@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/Badge";
 import type { ProjectPublic } from "@/types/project";
+import { normalizeTechnologyTag } from "@/utils/projectArchiveFilters";
 import styles from "./ProjectQuickOverview.module.css";
 
 type ProjectQuickOverviewProps = {
@@ -45,7 +46,9 @@ export function ProjectQuickOverview({ project }: ProjectQuickOverviewProps) {
   const objectives = nonEmptyStrings(project.objectives);
   const keyFeatures = nonEmptyStrings(project.key_features);
   const outcomes = nonEmptyStrings(project.outcomes);
-  const technologies = nonEmptyStrings(project.technologies);
+  const technologies = Array.from(
+    new Set(project.technologies.map(normalizeTechnologyTag).filter(Boolean)),
+  );
 
   const hasGithub = hasText(project.github_url);
   const hasDemo = hasText(project.demo_url);

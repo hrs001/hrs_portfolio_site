@@ -26,35 +26,32 @@
   }
 }
 
-/* Hero-inspired neutral dark scrim (charcoal/deep-charcoal only — no cream/orange overlays) */
+/* Neutral dark scrim over environmental photography for reliable WCAG AA contrast */
 .experienceScrimBase {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: color-mix(in srgb, var(--primitive-deep-charcoal) 12%, transparent);
+  background: color-mix(in srgb, var(--primitive-deep-charcoal) 48%, transparent);
 }
 
-/* Hero-style angled scrim using neutral charcoal only; lighter on the content edge for Charcoal type */
 .experienceScrim {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: linear-gradient(
-    105deg,
-    color-mix(in srgb, var(--primitive-charcoal) 22%, transparent) 0%,
-    color-mix(in srgb, var(--primitive-charcoal) 38%, transparent) 38%,
-    color-mix(in srgb, var(--primitive-charcoal) 20%, transparent) 62%,
-    transparent 78%
+    180deg,
+    color-mix(in srgb, var(--primitive-deep-charcoal) 74%, transparent) 0%,
+    color-mix(in srgb, var(--primitive-deep-charcoal) 64%, transparent) 45%,
+    color-mix(in srgb, var(--primitive-deep-charcoal) 72%, transparent) 100%
   );
 }
 
 :root.dark .experienceScrim {
   background: linear-gradient(
-    105deg,
-    color-mix(in srgb, var(--primitive-deep-charcoal) 30%, transparent) 0%,
-    color-mix(in srgb, var(--primitive-deep-charcoal) 48%, transparent) 40%,
-    color-mix(in srgb, var(--primitive-deep-charcoal) 26%, transparent) 65%,
-    transparent 82%
+    180deg,
+    color-mix(in srgb, var(--primitive-deep-charcoal) 78%, transparent) 0%,
+    color-mix(in srgb, var(--primitive-deep-charcoal) 68%, transparent) 45%,
+    color-mix(in srgb, var(--primitive-deep-charcoal) 76%, transparent) 100%
   );
 }
 
@@ -62,20 +59,18 @@
   .experienceScrim {
     background: linear-gradient(
       to top,
-      color-mix(in srgb, var(--primitive-charcoal) 52%, transparent) 0%,
-      color-mix(in srgb, var(--primitive-charcoal) 34%, transparent) 42%,
-      color-mix(in srgb, var(--primitive-charcoal) 16%, transparent) 70%,
-      transparent 100%
+      color-mix(in srgb, var(--primitive-deep-charcoal) 80%, transparent) 0%,
+      color-mix(in srgb, var(--primitive-deep-charcoal) 68%, transparent) 45%,
+      color-mix(in srgb, var(--primitive-deep-charcoal) 72%, transparent) 100%
     );
   }
 
   :root.dark .experienceScrim {
     background: linear-gradient(
       to top,
-      color-mix(in srgb, var(--primitive-deep-charcoal) 58%, transparent) 0%,
-      color-mix(in srgb, var(--primitive-deep-charcoal) 38%, transparent) 45%,
-      color-mix(in srgb, var(--primitive-deep-charcoal) 18%, transparent) 72%,
-      transparent 100%
+      color-mix(in srgb, var(--primitive-deep-charcoal) 84%, transparent) 0%,
+      color-mix(in srgb, var(--primitive-deep-charcoal) 72%, transparent) 45%,
+      color-mix(in srgb, var(--primitive-deep-charcoal) 76%, transparent) 100%
     );
   }
 }
@@ -129,16 +124,19 @@
 @media (min-width: 1024px) {
   .readingInterestsRow {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
+    align-items: stretch;
   }
 }
 
 .experiencePanel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   min-width: 0;
-  padding: var(--gap-related);
+  padding: var(--card-padding-mobile, 20px);
   border-radius: var(--radius-lg);
-  border: 1px solid color-mix(in srgb, var(--experience-text-primary) 14%, transparent);
-  background: color-mix(in srgb, var(--primitive-ink) 46%, transparent);
+  border: 1px solid color-mix(in srgb, var(--experience-text-primary) 16%, transparent);
+  background: color-mix(in srgb, var(--primitive-ink) 64%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: var(--experience-text-primary);
@@ -149,6 +147,12 @@
   --border-major-card: color-mix(in srgb, var(--primitive-lighter-charcoal) 55%, transparent);
 }
 
+@media (min-width: 1024px) {
+  .experiencePanel {
+    padding: var(--card-padding-desktop, 24px);
+  }
+}
+
 :root.dark .experiencePanel {
-  background: color-mix(in srgb, var(--primitive-dark-surface) 52%, transparent);
+  background: color-mix(in srgb, var(--primitive-dark-surface) 66%, transparent);
 }

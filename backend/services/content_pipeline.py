@@ -67,6 +67,7 @@ from services.cms_row_io import (
     parse_iso_date,
     parse_visibility,
     rows_as_dicts,
+    split_bullets,
     split_csv,
     validate_worksheet_headers,
 )
@@ -1069,7 +1070,7 @@ def _build_featured_work(ctx: _Ctx, work_show: bool) -> FeaturedWorkContent | No
                 start_date=start_date or "",
                 end_date=end_date,
                 is_present=bool(is_present),
-                responsibilities=split_csv(row.get("responsibilities", "")),
+                responsibilities=split_bullets(row.get("responsibilities", "")),
                 outcomes=optional_str(row.get("outcomes", "")),
                 sort_order=sort_order or 0,
             )
@@ -1295,7 +1296,7 @@ def _build_journey(
             exp_projects.append(
                 JourneyExperienceProject(
                     project_id=pid,
-                    responsibilities=split_csv(contrib.get("responsibilities", "")),
+                    responsibilities=split_bullets(contrib.get("responsibilities", "")),
                     achievements=achievements_by_parent.get(
                         ("experience_project", contrib_id),
                         [],
@@ -1313,7 +1314,7 @@ def _build_journey(
                 is_present=bool(is_present),
                 company_introduction=optional_str(row.get("company_introduction", "")),
                 projects=exp_projects,
-                responsibilities=split_csv(row.get("responsibilities", ""))
+                responsibilities=split_bullets(row.get("responsibilities", ""))
                 if not exp_projects
                 else [],
                 achievements=achievements_by_parent.get(("experience", exp_id), [])
@@ -1510,6 +1511,7 @@ def _build_beyond_and_contact(
                     body=row.get("body", "").strip(),
                     emphasis=split_csv(row.get("emphasis", "")),
                     image_url=optional_str(row.get("image_url", "")),
+                    image_alt=optional_str(row.get("image_alt", "")),
                     icon=optional_str(row.get("icon", "")),
                     sort_order=sort_order or 0,
                 )
@@ -1553,6 +1555,7 @@ def _build_beyond_and_contact(
                     title=row.get("title", "").strip(),
                     description=row.get("description", "").strip(),
                     image_url=optional_str(row.get("image_url", "")),
+                    image_alt=optional_str(row.get("image_alt", "")),
                     icon=row.get("icon", "").strip(),
                     layout_variant=layout,  # type: ignore[arg-type]
                     sort_order=sort_order or 0,
@@ -1585,6 +1588,7 @@ def _build_beyond_and_contact(
                     category=row.get("category", "").strip(),
                     attribution=optional_str(row.get("attribution", "")),
                     cover_image_url=optional_str(row.get("cover_image_url", "")),
+                    cover_image_alt=optional_str(row.get("cover_image_alt", "")),
                     display_cover_url=optional_str(row.get("display_cover_url", "")),
                     description=optional_str(row.get("description", "")),
                     reflection=optional_str(row.get("reflection", "")),

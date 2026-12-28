@@ -194,6 +194,29 @@ def split_csv(value: str) -> list[str]:
     return [part.strip() for part in value.split(",") if part.strip()]
 
 
+def split_bullets(value: str) -> list[str]:
+    """Split prose bullet cells intelligently without breaking sentences at inline commas:
+    - If semicolons or newlines are present, split on `;` or `\n`.
+    - Otherwise split on `,` only when it is NOT inside prose (i.e. keep full sentences ending in `.` together unless separated by `;` or `\n`, or split comma-separated bullet lists).
+    """
+    if not value or not value.strip():
+        return []
+    trimmed = value.strip()
+    if ";" in trimmed or "\n" in trimmed:
+        raw_parts = [p.strip() for p in re.split(r"[;\n]+", trimmed) if p.strip()]
+    elif ". " in trimmed or trimmed.endswith("."):
+        # Multi-sentence prose without semicolons (e.g. epc-01..03): split into complete sentences
+        # instead of slicing mid-sentence at ", 1M users" or ", combining discount optimization"!
+        raw_parts = [p.strip() for p in re.split(r"(?<=\.)\s+", trimmed) if p.strip()]
+    else:
+        raw_parts = [p.strip() for p in re.split(r",(?!\d)", trimmed) if p.strip()]
+
+    normalized: list[str] = []
+    for p in raw_parts:
+        normalized.append(p[0].upper() + p[1:] if p else p)
+    return normalized
+
+
 def optional_str(value: str) -> str | None:
     trimmed = value.strip()
     return trimmed if trimmed else None

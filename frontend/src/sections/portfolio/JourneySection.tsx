@@ -64,17 +64,19 @@ export function JourneySection({ content }: JourneySectionProps) {
                 />
                 <AcademicTimeline entries={content.education} />
               </div>
-
-              <div className={styles.technicalBlock} id="journey-technical">
-                <JourneyColumnHeading
-                  id="journey-technical-label"
-                  label="Technical Expertise"
-                  introSrOnly={content.technicalIntro.introduction}
-                />
-                <TechnicalExpertise skills={content.skills} />
-              </div>
             </div>
           </div>
+
+          {content.skills.length > 0 ? (
+            <div className={styles.technicalBlock} id="journey-technical">
+              <JourneyColumnHeading
+                id="journey-technical-label"
+                label="Technical Expertise"
+                introSrOnly={content.technicalIntro.introduction}
+              />
+              <TechnicalExpertise skills={content.skills} />
+            </div>
+          ) : null}
         </Container>
       </div>
     </section>

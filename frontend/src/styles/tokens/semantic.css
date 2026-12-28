@@ -23,8 +23,13 @@
 
   --color-text-primary: var(--primitive-charcoal);
   --color-text-secondary: var(--primitive-lighter-charcoal);
-  --color-text-muted: var(--primitive-lighter-charcoal);
+  --color-text-muted: #57504c;
   --color-text-description: var(--primitive-lighter-charcoal);
+
+  /* Semantic status tokens (WCAG AA compliant) */
+  --status-success: #2f6b48;
+  --status-warning: #9a5b13;
+  --status-error: #b4342d;
   --color-text-link: var(--primitive-darker-orange);
   --color-text-accent: var(--primitive-darker-orange);
   --color-text-metric: var(--primitive-darker-orange);
@@ -168,8 +173,13 @@
 
   --color-text-primary: var(--primitive-cream);
   --color-text-secondary: var(--primitive-darker-cream);
-  --color-text-muted: var(--primitive-darker-cream);
+  --color-text-muted: #c2b299;
   --color-text-description: var(--primitive-darker-cream);
+
+  /* Semantic status tokens (WCAG AA compliant) */
+  --status-success: #7bc99a;
+  --status-warning: #f5b951;
+  --status-error: #f27d72;
   --color-text-link: var(--primitive-lighter-orange);
   --color-text-accent: var(--primitive-lighter-orange);
   --color-text-metric: var(--primitive-lighter-orange);

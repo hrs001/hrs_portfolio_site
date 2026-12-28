@@ -167,7 +167,15 @@ def _minimal_valid_workbook() -> dict[str, CmsWorksheetData]:
     )
     data["beyond_philosophy"] = ws(
         CMS_REQUIRED_HEADERS["beyond_philosophy"],
-        ("bp-1", "SHOW", "quote", "", "Plain text body", "", "", "", "", "1"),
+        ("bp-1", "SHOW", "quote", "", "Plain text body", "", "/img/phil.jpg", "Philosophy alt", "", "1"),
+    )
+    data["beyond_interests"] = ws(
+        CMS_REQUIRED_HEADERS["beyond_interests"],
+        ("int-1", "SHOW", "Photography", "Photos", "/img/int.jpg", "Camera alt", "camera", "wide", "1"),
+    )
+    data["beyond_inspiration"] = ws(
+        CMS_REQUIRED_HEADERS["beyond_inspiration"],
+        ("insp-1", "SHOW", "The Alignment Problem", "book", "Brian Christian", "/img/book.jpg", "Book cover alt", "", "Desc", "Refl", "", "1"),
     )
     data["beyond_terminal"] = ws(
         CMS_REQUIRED_HEADERS["beyond_terminal"],
@@ -210,6 +218,9 @@ def test_valid_complete_dataset() -> None:
     assert snap.journey is not None
     assert snap.beyond is not None
     assert snap.beyond.philosophy[0].body == "Plain text body"
+    assert snap.beyond.philosophy[0].image_alt == "Philosophy alt"
+    assert snap.beyond.interests[0].image_alt == "Camera alt"
+    assert snap.beyond.inspiration[0].cover_image_alt == "Book cover alt"
     assert len(snap.beyond_section_config) == 1
     assert snap.beyond_section_config[0].config_key == "experience_background_image"
     assert snap.beyond_section_config[0].image_url == "/images/beyond-backdrop.jpg"

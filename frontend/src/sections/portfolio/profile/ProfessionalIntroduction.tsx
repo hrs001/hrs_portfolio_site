@@ -5,11 +5,22 @@ type ProfessionalIntroductionProps = {
   content: ProfileIntroductionContent;
 };
 
+function resolveCardHeadline(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  // Avoid repeating the section H2 ("Profile Overview") verbatim inside the middle card
+  if (trimmed.toLowerCase() === "profile overview") {
+    return "At a Glance";
+  }
+  return trimmed;
+}
+
 export function ProfessionalIntroduction({ content }: ProfessionalIntroductionProps) {
+  const cardHeadline = resolveCardHeadline(content.headline);
   return (
     <div className={styles.column}>
       <div className={styles.editorial}>
-        {content.headline ? <p className={`type-heading ${styles.headline}`}>{content.headline}</p> : null}
+        {cardHeadline ? <p className={`type-heading ${styles.headline}`}>{cardHeadline}</p> : null}
         {content.introduction ? <p className={styles.intro}>{content.introduction}</p> : null}
       </div>
 

@@ -8,6 +8,10 @@ type ResponsibilityTimelineEntryProps = {
 
 export function ResponsibilityTimelineEntry({ entry }: ResponsibilityTimelineEntryProps) {
   const duration = formatRoleDuration(entry.startDate, entry.endDate, entry.isPresent);
+  const bulletItems = [
+    ...entry.responsibilities,
+    ...(entry.outcomes ? [entry.outcomes] : []),
+  ];
 
   return (
     <li className={timelineStyles.entry}>
@@ -20,14 +24,13 @@ export function ResponsibilityTimelineEntry({ entry }: ResponsibilityTimelineEnt
           {" · "}
           <span className={timelineStyles.metaMuted}>{duration}</span>
         </p>
-        {entry.responsibilities.length > 0 ? (
+        {bulletItems.length > 0 ? (
           <ul className={timelineStyles.bulletList}>
-            {entry.responsibilities.map((item) => (
+            {bulletItems.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
         ) : null}
-        {entry.outcomes ? <p className={timelineStyles.outcomes}>{entry.outcomes}</p> : null}
       </div>
     </li>
   );

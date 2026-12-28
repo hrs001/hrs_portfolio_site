@@ -59,6 +59,7 @@ export function ContactForm() {
       title="contact.sh"
       terminalVariant="brand"
       frameClassName={styles.terminalFrame}
+      bodyClassName={styles.terminalBody}
     >
       <form className={styles.form} onSubmit={onSubmit} noValidate>
         <div className={styles.honeypot} aria-hidden>
@@ -76,6 +77,7 @@ export function ContactForm() {
 
         <Input
           label="name"
+          placeholder="Ada Lovelace"
           value={name}
           onChange={(e) => setName(e.target.value)}
           error={errors.name}
@@ -85,6 +87,7 @@ export function ContactForm() {
         <Input
           label="email"
           type="email"
+          placeholder="ada@domain.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           error={errors.email}
@@ -99,6 +102,7 @@ export function ContactForm() {
             id="contact-message"
             className={styles.textarea}
             rows={5}
+            placeholder="Share a project idea, role, or collaboration…"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             aria-invalid={errors.message ? true : undefined}

@@ -29,9 +29,13 @@ export function InterestsSection({ items }: InterestsSectionProps) {
             className={`${styles.tile} ${layoutClass[item.layout_variant]}`}
           >
             <div className={styles.visual}>
-              <CoverImage src={item.image_url} alt="" className={styles.cover} />
+              <CoverImage
+                src={item.image_url}
+                alt={item.image_alt?.trim() || `${item.title} thumbnail`}
+                className={styles.cover}
+              />
               <span className={styles.iconBadge}>
-                <InterestIcon name={item.icon} size={20} />
+                <InterestIcon name={item.icon} size={16} />
               </span>
             </div>
             <div className={styles.copy}>

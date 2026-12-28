@@ -10,6 +10,7 @@ class PhilosophyItem(BaseModel):
     body: str
     emphasis: list[str] = Field(default_factory=list)
     image_url: str | None = None
+    image_alt: str | None = None
     icon: str | None = None
     sort_order: int = 0
 
@@ -19,6 +20,7 @@ class InterestItem(BaseModel):
     title: str
     description: str
     image_url: str | None = None
+    image_alt: str | None = None
     icon: str
     layout_variant: Literal["default", "wide", "tall", "feature"] = "default"
     sort_order: int = 0
@@ -30,6 +32,7 @@ class InspirationItem(BaseModel):
     category: str
     attribution: str | None = None
     cover_image_url: str | None = None
+    cover_image_alt: str | None = None
     display_cover_url: str | None = None
     description: str | None = None
     reflection: str | None = None

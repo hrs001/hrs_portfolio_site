@@ -1,5 +1,21 @@
 .section {
   margin: 0;
+  padding: var(--card-padding-mobile, 20px);
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 16%, transparent);
+  background: color-mix(in srgb, var(--primitive-ink) 64%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: var(--card-padding-desktop, 24px);
+  }
+}
+
+:root.dark .section {
+  background: color-mix(in srgb, var(--primitive-dark-surface) 66%, transparent);
 }
 
 .section > .type-heading {
@@ -24,12 +40,14 @@
   margin: 0;
   padding: 0 0 0 var(--space-3);
   border: none;
-  border-left: 2px solid var(--color-accent);
+  border-left: 3px solid var(--color-accent);
   background: transparent;
 }
 
 .quoteText {
-  max-width: var(--width-reading);
+  font-size: var(--type-h2);
+  line-height: 1.3;
+  max-width: var(--width-prose, 65ch);
   color: var(--color-text-primary);
 }
 

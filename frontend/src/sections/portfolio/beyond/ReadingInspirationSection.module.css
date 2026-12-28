@@ -86,9 +86,9 @@
 .titleRow {
   margin: 0;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-2);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
 }
 
 .title {
@@ -97,19 +97,16 @@
 }
 
 .attributionInline {
-  font-size: var(--type-body);
-  line-height: var(--leading-body);
+  font-family: var(--font-family-mono);
+  font-size: var(--type-metadata);
+  line-height: var(--leading-label);
   color: var(--color-on-major-card-muted);
-}
-
-.titleRow .attributionInline::before {
-  content: "·";
-  margin-right: var(--space-2);
 }
 
 .description,
 .reflection {
   margin: 0;
+  max-width: var(--width-prose, 65ch);
   font-size: var(--type-body);
   line-height: var(--leading-body);
   color: var(--color-on-major-card-muted);

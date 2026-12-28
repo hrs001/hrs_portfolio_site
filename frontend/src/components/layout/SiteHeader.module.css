@@ -21,7 +21,7 @@
 .brand {
   font-family: var(--font-family-display);
   font-weight: 600;
-  font-size: var(--type-secondary);
+  font-size: 1.0625rem;
   color: var(--color-text-primary);
   text-decoration: none;
 }
@@ -43,10 +43,11 @@
 }
 
 .navLink {
-  font-size: var(--type-secondary);
+  font-size: var(--type-interactive);
   font-weight: 500;
   color: var(--color-text-primary);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 .navLink:hover {
@@ -56,7 +57,8 @@
 .navLinkActive {
   color: var(--color-text-link);
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .menuButton {
@@ -74,6 +76,7 @@
   gap: var(--space-2);
   background: var(--color-bg-elevated);
   border-bottom: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-md);
 }
 
 .mobileLink {
@@ -83,6 +86,11 @@
   font-size: var(--type-body);
   color: var(--color-text-primary);
   text-decoration: none;
+}
+
+.mobileLinkActive {
+  color: var(--color-text-link);
+  font-weight: var(--font-weight-semibold);
 }
 
 @media (min-width: 768px) {

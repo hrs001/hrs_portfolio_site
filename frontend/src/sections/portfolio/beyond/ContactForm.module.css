@@ -1,12 +1,23 @@
 .terminalFrame {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
   border-color: var(--border-beyond-contact);
   background: color-mix(in srgb, var(--color-on-beyond-contact) 4%, var(--surface-beyond-contact));
   font-family: var(--font-family-mono);
 }
 
+.terminalBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .form {
   display: flex;
   flex-direction: column;
+  flex: 1;
   gap: var(--gap-related);
 }
 
@@ -35,6 +46,7 @@
 .textareaField {
   display: flex;
   flex-direction: column;
+  flex: 1;
   gap: var(--space-1);
 }
 
@@ -59,8 +71,9 @@
 }
 
 .textarea {
-  min-height: 7.5rem;
-  resize: vertical;
+  flex: 1;
+  min-height: 8.5rem;
+  resize: none;
 }
 
 .form :global(.field .input):focus-visible,

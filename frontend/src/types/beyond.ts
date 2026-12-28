@@ -9,6 +9,7 @@ export type PhilosophyItem = {
   body: string;
   emphasis: string[];
   image_url: string | null;
+  image_alt?: string | null;
   icon: string | null;
   sort_order: number;
 };
@@ -20,6 +21,7 @@ export type InterestItem = {
   title: string;
   description: string;
   image_url: string | null;
+  image_alt?: string | null;
   icon: string;
   layout_variant: InterestLayoutVariant;
   sort_order: number;
@@ -31,6 +33,7 @@ export type InspirationItem = {
   category: string;
   attribution: string | null;
   cover_image_url: string | null;
+  cover_image_alt?: string | null;
   display_cover_url: string | null;
   description: string | null;
   reflection: string | null;

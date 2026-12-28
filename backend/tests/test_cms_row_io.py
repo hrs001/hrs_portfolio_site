@@ -2,7 +2,27 @@
 
 import pytest
 
-from services.cms_row_io import IssueSeverity, parse_iso_date
+from services.cms_row_io import IssueSeverity, parse_iso_date, split_bullets
+
+
+def test_split_bullets_preserves_commas_in_multi_sentence_prose() -> None:
+    prose = (
+        "Built inventory analytics across 1M+ sales records, combining discount optimization "
+        "with XGBoost, ARIMA/SARIMA and Holt-Winters forecasting."
+    )
+    assert split_bullets(prose) == [prose]
+
+
+def test_split_bullets_splits_semicolon_clauses_and_capitalizes() -> None:
+    text = (
+        "Led a 125-member core team; managed corporate and brand partnerships; "
+        "coordinated sponsorship deliverables across 20+ events."
+    )
+    assert split_bullets(text) == [
+        "Led a 125-member core team",
+        "Managed corporate and brand partnerships",
+        "Coordinated sponsorship deliverables across 20+ events.",
+    ]
 
 
 @pytest.mark.parametrize(

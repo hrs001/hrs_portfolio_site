@@ -1,12 +1,23 @@
 .column {
   display: flex;
   flex-direction: column;
+  height: 100%;
   gap: var(--gap-related);
-  padding: var(--gap-related);
+  padding: var(--card-padding-mobile, 20px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-on-academic);
   background: var(--surface-academic);
   color: var(--color-on-academic);
+  --color-text-primary: var(--color-on-academic);
+  --color-text-secondary: var(--color-on-academic-muted);
+  --color-text-muted: var(--color-on-academic-muted);
+  --color-link: var(--color-link-on-major-card);
+}
+
+@media (min-width: 1024px) {
+  .column {
+    padding: var(--card-padding-desktop, 24px);
+  }
 }
 
 .column :global(.type-heading) {
@@ -27,6 +38,7 @@
 
 .intro {
   margin: 0;
+  max-width: var(--width-prose, 65ch);
   font-size: var(--type-body);
   line-height: var(--leading-body);
   color: var(--color-on-academic-muted);
@@ -46,6 +58,7 @@
 
 .panelBody {
   margin: 0;
+  max-width: var(--width-prose, 65ch);
   font-size: var(--type-body);
   line-height: var(--leading-body);
   color: var(--color-on-academic);

@@ -59,7 +59,12 @@ export function PhilosophySection({ items }: PhilosophySectionProps) {
                 </p>
               </blockquote>
               {item.image_url ? (
-                <img className={styles.supportImage} src={item.image_url} alt="" loading="lazy" />
+                <img
+                  className={styles.supportImage}
+                  src={item.image_url}
+                  alt={item.image_alt?.trim() || (item.title ? `${item.title} illustration` : "Philosophy visual")}
+                  loading="lazy"
+                />
               ) : null}
             </li>
           ))}
@@ -87,7 +92,12 @@ export function PhilosophySection({ items }: PhilosophySectionProps) {
                 </div>
                 <p className={styles.principleBody}>{item.body}</p>
                 {item.image_url ? (
-                  <img className={styles.supportImage} src={item.image_url} alt="" loading="lazy" />
+                  <img
+                    className={styles.supportImage}
+                    src={item.image_url}
+                    alt={item.image_alt?.trim() || (item.title ? `${item.title} illustration` : "Principle visual")}
+                    loading="lazy"
+                  />
                 ) : null}
               </article>
             </li>

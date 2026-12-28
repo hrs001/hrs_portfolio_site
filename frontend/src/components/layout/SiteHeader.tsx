@@ -1,6 +1,7 @@
-import { useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { scrollToSection } from "@/utils/scrollToSection";
+import { useMemo, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { scrollToSection, scrollToTop } from "@/utils/scrollToSection";
+import { useActiveSection } from "@/hooks/useActiveSection";
 import { useNavigation } from "@/hooks/useNavigation";
 import { Menu, X } from "lucide-react";
 import { IconButton } from "@/components/ui/IconButton";
@@ -11,32 +12,54 @@ import styles from "./SiteHeader.module.css";
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const navigation = useNavigation();
 
   const brandName = navigation.data?.brand_name?.trim() || "Portfolio";
-  const sections = navigation.data?.sections ?? [];
+  const sections = useMemo(() => navigation.data?.sections ?? [], [navigation.data?.sections]);
   const routes = navigation.data?.routes ?? [];
+
+  const isHome = location.pathname === "/";
+  const sectionAnchors = useMemo(() => sections.map((s) => s.anchor), [sections]);
+  const activeAnchor = useActiveSection(sectionAnchors, isHome);
 
   const closeMenu = () => setMenuOpen(false);
 
+  const handleHomeTopClick = (event: { preventDefault: () => void }) => {
+    if (isHome) {
+      event.preventDefault();
+      if (location.hash) {
+        navigate("/", { replace: true });
+      }
+      scrollToTop(false);
+    }
+    closeMenu();
+  };
+
   const goToSection = (anchor: string) => (event: { preventDefault: () => void }) => {
-    if (location.pathname === "/") {
+    if (isHome) {
       event.preventDefault();
       scrollToSection(anchor);
     }
     closeMenu();
   };
 
-  const sectionLinks = sections.map((section) => (
-    <a
-      key={section.id}
-      href={`/#${section.anchor}`}
-      className={styles.navLink}
-      onClick={goToSection(section.anchor)}
-    >
-      {section.label}
-    </a>
-  ));
+  const portfolioIsActive = isHome && activeAnchor === "hero";
+
+  const sectionLinks = sections.map((section) => {
+    const isActive = isHome && activeAnchor === section.anchor;
+    return (
+      <a
+        key={section.id}
+        href={`/#${section.anchor}`}
+        className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
+        aria-current={isActive ? "location" : undefined}
+        onClick={goToSection(section.anchor)}
+      >
+        {section.label}
+      </a>
+    );
+  });
 
   const routeLinks = routes.map((route) => (
     <NavLink
@@ -54,7 +77,7 @@ export function SiteHeader() {
   return (
     <header className={styles.header}>
       <Container width="wide" className={styles.inner}>
-        <Link to="/" className={styles.brand} onClick={closeMenu}>
+        <Link to="/" className={styles.brand} onClick={handleHomeTopClick}>
           {brandName}
         </Link>
 
@@ -62,9 +85,10 @@ export function SiteHeader() {
           <NavLink
             to="/"
             end
-            className={({ isActive }) =>
-              `${styles.navLink} ${isActive ? styles.navLinkActive : ""}`
+            className={() =>
+              `${styles.navLink} ${portfolioIsActive ? styles.navLinkActive : ""}`
             }
+            onClick={handleHomeTopClick}
           >
             Portfolio
           </NavLink>
@@ -80,35 +104,44 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((o) => !o)}
           >
-            {menuOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
+            {menuOpen ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
           </IconButton>
         </div>
       </Container>
 
       {menuOpen ? (
         <nav className={styles.mobileNav} aria-label="Mobile">
-          <Link to="/" className={styles.mobileLink} onClick={closeMenu}>
+          <Link
+            to="/"
+            className={`${styles.mobileLink} ${portfolioIsActive ? styles.mobileLinkActive : ""}`}
+            onClick={handleHomeTopClick}
+          >
             Portfolio
           </Link>
-          {sections.map((section) => (
-            <a
-              key={section.id}
-              href={`/#${section.anchor}`}
-              className={styles.mobileLink}
-              onClick={goToSection(section.anchor)}
-            >
-              {section.label}
-            </a>
-          ))}
+          {sections.map((section) => {
+            const isActive = isHome && activeAnchor === section.anchor;
+            return (
+              <a
+                key={section.id}
+                href={`/#${section.anchor}`}
+                className={`${styles.mobileLink} ${isActive ? styles.mobileLinkActive : ""}`}
+                onClick={goToSection(section.anchor)}
+              >
+                {section.label}
+              </a>
+            );
+          })}
           {routes.map((route) => (
-            <Link
+            <NavLink
               key={route.id}
               to={route.path}
-              className={styles.mobileLink}
+              className={({ isActive }) =>
+                `${styles.mobileLink} ${isActive ? styles.mobileLinkActive : ""}`
+              }
               onClick={closeMenu}
             >
               {route.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
       ) : null}

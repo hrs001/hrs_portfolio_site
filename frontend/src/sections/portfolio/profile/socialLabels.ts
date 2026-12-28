@@ -5,6 +5,12 @@ const labels: Record<SocialPlatform, string> = {
   github: "GitHub",
   kaggle: "Kaggle",
   huggingface: "Hugging Face",
+  linktree: "Linktree",
+  substack: "Substack",
+  medium: "Medium",
+  pinterest: "Pinterest",
+  x: "X",
+  twitter: "Twitter",
 };
 
 export function getSocialLabel(platform: SocialPlatform): string {

@@ -4,6 +4,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ProjectDataPreviewNotice } from "@/components/shared/ProjectDataPreviewNotice";
 import { useArchiveProjectSelection } from "@/hooks/useArchiveProjectSelection";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useResolvedProjectList } from "@/hooks/useProjects";
 import { ProjectArchiveMobileFilterOverlay } from "@/sections/project-archive/ProjectArchiveMobileFilterOverlay";
 import { ProjectArchiveMobileTabs, type ProjectArchiveMobileTab } from "@/sections/project-archive/ProjectArchiveMobileTabs";
@@ -21,6 +22,7 @@ import styles from "./ProjectArchivePage.module.css";
 
 export function ProjectArchivePage() {
   const { projects, query: projectsQuery, isLoadError } = useResolvedProjectList("archive");
+  const isDesktop = useMediaQuery("(min-width: 768px)", true);
 
   const [filters, setFilters] = useState(EMPTY_PROJECT_ARCHIVE_FILTERS);
   const [desktopFiltersOpen, setDesktopFiltersOpen] = useState(false);
@@ -65,7 +67,7 @@ export function ProjectArchivePage() {
     <Container width="wide" className={styles.page}>
       <header className={styles.intro}>
         <p className="type-section-eyebrow type-section-eyebrow--work">Projects</p>
-        <h1 className="type-heading">Project Archive</h1>
+        <h1 className="type-h1">Project Archive</h1>
         <p className="type-body type-section-lead">
           Explore projects from the portfolio. Selection is reflected in the URL for sharing and
           refresh.
@@ -89,73 +91,71 @@ export function ProjectArchivePage() {
           aria-label={isInitialLoad ? "Loading projects" : undefined}
         >
           {isInitialLoad ? (
-            <WorkspaceLoadingSkeleton />
+            <WorkspaceLoadingSkeleton isDesktop={isDesktop} />
+          ) : isDesktop ? (
+            <div className={styles.desktopLayout}>
+              <ProjectExplorer
+                filteredProjects={filteredProjects}
+                selectedId={selectedId}
+                onSelectProject={selectProject}
+                filters={filters}
+                onFiltersChange={setFilters}
+                technologyOptions={technologyOptions}
+                categoryOptions={categoryOptions}
+                filterMode="inline"
+                filtersOpen={desktopFiltersOpen}
+                onFilterButtonClick={() => setDesktopFiltersOpen((open) => !open)}
+                layout="desktop"
+              />
+              <ArchiveOverviewPane showFilteredEmpty={showFilteredEmpty} selected={selected} />
+            </div>
           ) : (
-            <>
-              <div className={styles.desktopLayout}>
+            <div className={styles.mobileLayout}>
+              <ProjectArchiveMobileTabs activeTab={mobileTab} onTabChange={setMobileTab} />
+              <ProjectArchiveMobileFilterOverlay
+                open={mobileFilterOverlayOpen}
+                onClose={closeMobileFilterOverlay}
+                filters={filters}
+                onFiltersChange={setFilters}
+                technologyOptions={technologyOptions}
+                categoryOptions={categoryOptions}
+                matchCount={filteredProjects.length}
+                filterButtonRef={mobileFilterButtonRef}
+              />
+
+              <div
+                id={getMobileTabPanelId("projects")}
+                role="tabpanel"
+                aria-labelledby="archive-mobile-tab-projects"
+                className={`${styles.mobilePanel} ${mobileTab !== "projects" ? styles.mobilePanelHidden : ""}`}
+                hidden={mobileTab !== "projects"}
+              >
                 <ProjectExplorer
                   filteredProjects={filteredProjects}
                   selectedId={selectedId}
-                  onSelectProject={selectProject}
+                  onSelectProject={handleSelectProject}
                   filters={filters}
                   onFiltersChange={setFilters}
                   technologyOptions={technologyOptions}
                   categoryOptions={categoryOptions}
-                  filterMode="inline"
-                  filtersOpen={desktopFiltersOpen}
-                  onFilterButtonClick={() => setDesktopFiltersOpen((open) => !open)}
-                  layout="desktop"
+                  filterMode="overlay"
+                  filtersOpen={mobileFilterOverlayOpen}
+                  onFilterButtonClick={() => setMobileFilterOverlayOpen((open) => !open)}
+                  filterButtonRef={mobileFilterButtonRef}
+                  layout="mobile"
                 />
+              </div>
+
+              <div
+                id={getMobileTabPanelId("overview")}
+                role="tabpanel"
+                aria-labelledby="archive-mobile-tab-overview"
+                className={`${styles.mobilePanel} ${mobileTab !== "overview" ? styles.mobilePanelHidden : ""}`}
+                hidden={mobileTab !== "overview"}
+              >
                 <ArchiveOverviewPane showFilteredEmpty={showFilteredEmpty} selected={selected} />
               </div>
-
-              <div className={styles.mobileLayout}>
-                <ProjectArchiveMobileTabs activeTab={mobileTab} onTabChange={setMobileTab} />
-                <ProjectArchiveMobileFilterOverlay
-                  open={mobileFilterOverlayOpen}
-                  onClose={closeMobileFilterOverlay}
-                  filters={filters}
-                  onFiltersChange={setFilters}
-                  technologyOptions={technologyOptions}
-                  categoryOptions={categoryOptions}
-                  matchCount={filteredProjects.length}
-                  filterButtonRef={mobileFilterButtonRef}
-                />
-
-                <div
-                  id={getMobileTabPanelId("projects")}
-                  role="tabpanel"
-                  aria-labelledby="archive-mobile-tab-projects"
-                  className={`${styles.mobilePanel} ${mobileTab !== "projects" ? styles.mobilePanelHidden : ""}`}
-                  hidden={mobileTab !== "projects"}
-                >
-                  <ProjectExplorer
-                    filteredProjects={filteredProjects}
-                    selectedId={selectedId}
-                    onSelectProject={handleSelectProject}
-                    filters={filters}
-                    onFiltersChange={setFilters}
-                    technologyOptions={technologyOptions}
-                    categoryOptions={categoryOptions}
-                    filterMode="overlay"
-                    filtersOpen={mobileFilterOverlayOpen}
-                    onFilterButtonClick={() => setMobileFilterOverlayOpen((open) => !open)}
-                    filterButtonRef={mobileFilterButtonRef}
-                    layout="mobile"
-                  />
-                </div>
-
-                <div
-                  id={getMobileTabPanelId("overview")}
-                  role="tabpanel"
-                  aria-labelledby="archive-mobile-tab-overview"
-                  className={`${styles.mobilePanel} ${mobileTab !== "overview" ? styles.mobilePanelHidden : ""}`}
-                  hidden={mobileTab !== "overview"}
-                >
-                  <ArchiveOverviewPane showFilteredEmpty={showFilteredEmpty} selected={selected} />
-                </div>
-              </div>
-            </>
+            </div>
           )}
         </div>
       ) : null}
@@ -188,22 +188,21 @@ function ArchiveOverviewPane({ showFilteredEmpty, selected }: ArchiveOverviewPan
   );
 }
 
-function WorkspaceLoadingSkeleton() {
-  return (
-    <>
-      <div className={styles.desktopLayout}>
-        <div className={styles.explorerSkeleton}>
-          <Skeleton variant="text" className={styles.skeletonLine} />
-          <Skeleton variant="text" className={styles.skeletonLine} />
-          <Skeleton variant="text" className={styles.skeletonLine} />
-        </div>
-        <OverviewLoadingSkeleton />
-      </div>
-      <div className={styles.mobileLayout}>
+function WorkspaceLoadingSkeleton({ isDesktop }: { isDesktop: boolean }) {
+  return isDesktop ? (
+    <div className={styles.desktopLayout}>
+      <div className={styles.explorerSkeleton}>
+        <Skeleton variant="text" className={styles.skeletonLine} />
         <Skeleton variant="text" className={styles.skeletonLine} />
         <Skeleton variant="text" className={styles.skeletonLine} />
       </div>
-    </>
+      <OverviewLoadingSkeleton />
+    </div>
+  ) : (
+    <div className={styles.mobileLayout}>
+      <Skeleton variant="text" className={styles.skeletonLine} />
+      <Skeleton variant="text" className={styles.skeletonLine} />
+    </div>
   );
 }
 

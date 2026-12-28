@@ -1,12 +1,23 @@
 .panel {
   display: flex;
   flex-direction: column;
+  height: 100%;
   gap: var(--gap-related);
-  padding: var(--gap-related);
+  padding: var(--card-padding-mobile, 20px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-on-identity);
   background: var(--surface-identity);
   color: var(--color-on-identity);
+  --color-text-primary: var(--color-on-identity);
+  --color-text-secondary: var(--color-on-identity-muted);
+  --color-text-muted: var(--color-on-identity-muted);
+  --color-link: var(--color-link-on-major-card);
+}
+
+@media (min-width: 1024px) {
+  .panel {
+    padding: var(--card-padding-desktop, 24px);
+  }
 }
 
 .photoFrame {
@@ -85,7 +96,7 @@
 }
 
 .tags :global(.badge) {
-  background: var(--tag-bg);
-  color: var(--tag-fg);
-  border-color: var(--badge-border);
+  background: var(--tag-on-major-card-bg);
+  color: var(--tag-on-major-card-fg);
+  border-color: var(--tag-on-major-card-border);
 }

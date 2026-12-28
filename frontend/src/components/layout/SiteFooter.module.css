@@ -1,0 +1,68 @@
+.footer {
+  background: var(--surface-beyond-contact);
+  color: var(--color-on-beyond-contact-muted);
+  border-top: 1px solid var(--border-beyond-contact);
+  padding-block: var(--space-4);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.meta {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--type-metadata);
+  color: var(--color-on-beyond-contact-muted);
+}
+
+.prompt {
+  color: var(--color-accent-beyond-contact);
+  font-weight: var(--font-weight-semibold);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.link {
+  font-family: var(--font-family-mono);
+  font-size: var(--type-metadata);
+  color: var(--color-on-beyond-contact);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-link-beyond-contact);
+  text-decoration: underline;
+}
+
+.backToTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-beyond-contact);
+  background: color-mix(in srgb, var(--color-on-beyond-contact) 6%, var(--surface-beyond-contact));
+  font-family: var(--font-family-mono);
+  font-size: var(--type-metadata);
+  color: var(--color-on-beyond-contact);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.backToTop:hover {
+  border-color: var(--color-accent-beyond-contact);
+  color: var(--color-link-beyond-contact);
+}

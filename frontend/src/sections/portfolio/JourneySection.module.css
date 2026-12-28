@@ -42,11 +42,20 @@
   flex-direction: column;
   gap: var(--gap-related);
   min-width: 0;
-  padding: var(--gap-related);
+  margin-top: var(--space-5);
+  padding: var(--card-padding-mobile, 20px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-major-card);
   background: var(--surface-major-card);
   color: var(--color-on-major-card);
+  --color-text-primary: var(--color-on-major-card);
+  --color-text-eyebrow: var(--color-on-major-card);
+}
+
+@media (min-width: 1024px) {
+  .technicalBlock {
+    padding: var(--card-padding-desktop, 24px);
+  }
 }
 
 .layout :global(.journey-column-header) {
@@ -64,6 +73,6 @@
 @media (min-width: 768px) {
   .layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--gap-major);
+    column-gap: var(--space-5);
   }
 }

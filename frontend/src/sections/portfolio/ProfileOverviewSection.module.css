@@ -26,11 +26,21 @@
   display: flex;
   flex-direction: column;
   gap: var(--gap-related);
-  padding: var(--gap-related);
+  padding: var(--card-padding-mobile, 20px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-on-professional);
   background: var(--surface-professional);
   color: var(--color-on-professional);
+  --color-text-primary: var(--color-on-professional);
+  --color-text-secondary: var(--color-on-professional-muted);
+  --color-text-muted: var(--color-on-professional-muted);
+  --color-link: var(--color-link-on-major-card);
+}
+
+@media (min-width: 1024px) {
+  .activityStack {
+    padding: var(--card-padding-desktop, 24px);
+  }
 }
 
 .activityStack :global(.type-heading) {

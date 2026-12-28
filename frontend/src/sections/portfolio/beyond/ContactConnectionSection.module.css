@@ -21,7 +21,7 @@
   display: grid;
   gap: var(--gap-major);
   grid-template-columns: 1fr;
-  align-items: start;
+  align-items: stretch;
 }
 
 @media (min-width: 768px) {
@@ -42,7 +42,7 @@
 .formColumn {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: stretch;
   min-width: 0;
 }
 

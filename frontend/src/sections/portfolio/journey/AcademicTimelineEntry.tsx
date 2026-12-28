@@ -8,8 +8,21 @@ type AcademicTimelineEntryProps = {
   entry: AcademicEntry;
 };
 
+function formatAcademicScore(cgpa: string, degree: string): string {
+  const trimmed = cgpa.trim();
+  if (!trimmed) return "";
+  if (/^(cgpa|gpa|percentage|score)\s*:/i.test(trimmed)) {
+    return trimmed;
+  }
+  if (trimmed.includes("%") || /\bclass\s+(x|xii|10|12)\b/i.test(degree)) {
+    return `Percentage: ${trimmed}`;
+  }
+  return `CGPA: ${trimmed}`;
+}
+
 export function AcademicTimelineEntry({ entry }: AcademicTimelineEntryProps) {
   const duration = formatYearRange(entry.startDate, entry.endDate, entry.isPresent);
+  const formattedScore = entry.cgpa ? formatAcademicScore(entry.cgpa, entry.degree) : "";
 
   return (
     <li className={styles.entry}>
@@ -23,13 +36,13 @@ export function AcademicTimelineEntry({ entry }: AcademicTimelineEntryProps) {
         <InlineMetaRow
           primary={<p className={`type-body ${courseworkStyles.degree}`}>{entry.degree}</p>}
           secondary={
-            entry.cgpa ? (
-              <span className={`type-body ${courseworkStyles.cgpa}`}>CGPA: {entry.cgpa}</span>
+            formattedScore ? (
+              <span className={`type-metadata ${courseworkStyles.cgpa}`}>{formattedScore}</span>
             ) : (
               <span className="sr-only">Qualification</span>
             )
           }
-          secondaryClassName={entry.cgpa ? courseworkStyles.cgpaWrap : courseworkStyles.cgpaEmpty}
+          secondaryClassName={formattedScore ? courseworkStyles.cgpaWrap : courseworkStyles.cgpaEmpty}
         />
 
         {entry.coursework.length > 0 ? (

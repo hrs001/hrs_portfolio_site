@@ -38,6 +38,7 @@
   line-height: var(--leading-label);
   letter-spacing: 0.04em;
   text-transform: none;
+  white-space: nowrap;
   color: var(--color-timeline-metadata);
 }
 

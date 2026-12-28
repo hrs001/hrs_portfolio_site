@@ -43,13 +43,21 @@ function displayValue(kind: string, value: string): string {
   return trimmed;
 }
 
+function normalizeMethodLabel(kind: string, label: string): string {
+  const trimmed = label.trim();
+  if (/^whatsapp$/i.test(trimmed) || (!trimmed && kind.toLowerCase() === "whatsapp")) {
+    return "WhatsApp";
+  }
+  return trimmed;
+}
+
 function mapMethod(item: ContactMethodItem): ResolvedContactMethod | null {
   const href = buildHref(item.kind, item.value);
   if (!href) return null;
   return {
     id: item.id,
     kind: item.kind,
-    label: item.label,
+    label: normalizeMethodLabel(item.kind, item.label),
     href,
     display: displayValue(item.kind, item.value),
   };

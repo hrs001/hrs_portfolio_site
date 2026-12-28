@@ -32,7 +32,7 @@ export function HeroSection({
             alt={image.alt}
             width={1920}
             height={1280}
-            fetchPriority="high"
+            {...({ fetchpriority: "high" } as Record<string, string>)}
             decoding="async"
           />
         ) : (

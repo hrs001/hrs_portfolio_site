@@ -1,14 +1,31 @@
 .card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   gap: var(--space-3);
-  padding: var(--gap-related);
+  padding: var(--card-padding-mobile, 20px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
   color: var(--color-on-major-card);
   min-height: 0;
   box-shadow: none;
+
+  /* Scope foreground/link tokens so .type-heading / .type-link never fall back to light-canvas hues */
+  --color-text-primary: var(--color-on-major-card);
+  --color-text-secondary: var(--color-on-major-card-muted);
+  --color-text-muted: var(--color-on-major-card-muted);
+  --color-text-description: var(--color-on-major-card-muted);
+  --color-text-eyebrow: var(--color-on-major-card);
+  --color-text-link: var(--color-link-on-major-card);
+  --color-link: var(--color-link-on-major-card);
+  --color-link-hover: var(--color-link-hover-on-major-card);
+}
+
+@media (min-width: 1024px) {
+  .card {
+    padding: var(--card-padding-desktop, 24px);
+  }
 }
 
 .cardSage,
@@ -16,12 +33,21 @@
   border-color: var(--card-border);
 }
 
-.card :global(.type-heading) {
+.card :global(.type-heading),
+.card :global(.type-h3) {
   color: var(--color-on-major-card);
 }
 
 .card :global(.type-body) {
   color: var(--color-on-major-card-muted);
+}
+
+.card :global(.type-link) {
+  color: var(--color-link-on-major-card);
+}
+
+.card :global(.type-link:hover) {
+  color: var(--color-link-hover-on-major-card);
 }
 
 .actions {

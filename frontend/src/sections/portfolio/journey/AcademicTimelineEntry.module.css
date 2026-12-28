@@ -48,19 +48,23 @@
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  gap: var(--space-2);
   flex: 1 1 12rem;
   min-width: 0;
 }
 
 .tag {
-  padding: 2px var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border-subtle);
-  background: transparent;
-  font-size: var(--type-body-sm);
-  line-height: var(--leading-body);
-  color: var(--color-text-secondary);
+  border: 1px solid var(--badge-border);
+  background: var(--badge-bg);
+  font-family: var(--font-family-mono);
+  font-size: var(--type-metadata);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-label);
+  color: var(--badge-fg);
 }
 
 .details {

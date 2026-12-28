@@ -31,4 +31,20 @@ describe("resolveDirectContactMethods", () => {
   it("returns empty list when CMS provides no contact channels", () => {
     expect(resolveDirectContactMethods({ email: null, methods: [] })).toEqual([]);
   });
+
+  it("normalizes Whatsapp casing to WhatsApp", () => {
+    const methods = resolveDirectContactMethods({
+      email: null,
+      methods: [
+        {
+          id: "wa-2",
+          kind: "whatsapp",
+          label: "Whatsapp",
+          value: "+917905438840",
+          sort_order: 1,
+        },
+      ],
+    });
+    expect(methods[0]?.label).toBe("WhatsApp");
+  });
 });

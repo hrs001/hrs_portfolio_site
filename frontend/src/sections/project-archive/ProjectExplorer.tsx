@@ -3,7 +3,11 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ProjectArchiveFilterPanel } from "@/sections/project-archive/ProjectArchiveFilterPanel";
 import type { ProjectPublic } from "@/types/project";
-import type { ProjectArchiveFilterState } from "@/utils/projectArchiveFilters";
+import {
+  countActiveProjectArchiveFilters,
+  normalizeTechnologyTag,
+  type ProjectArchiveFilterState,
+} from "@/utils/projectArchiveFilters";
 import { cn } from "@/utils/cn";
 import styles from "./ProjectExplorer.module.css";
 
@@ -39,6 +43,7 @@ export function ProjectExplorer({
   layout = "desktop",
 }: ProjectExplorerProps) {
   const matchCount = filteredProjects.length;
+  const activeFilterCount = countActiveProjectArchiveFilters(filters);
   const filterPanelId =
     filterMode === "inline" ? "project-explorer-filters" : "project-explorer-filters-mobile";
   const headingId =
@@ -65,7 +70,7 @@ export function ProjectExplorer({
               aria-haspopup={filterMode === "overlay" ? "dialog" : undefined}
               onClick={onFilterButtonClick}
             >
-              Filter
+              {activeFilterCount > 0 ? `Filter (${activeFilterCount})` : "Filter"}
             </Button>
             <p className={styles.matchCount} aria-live="polite" aria-atomic="true">
               <span className={styles.matchCountValue}>{matchCount}</span>
@@ -114,6 +119,9 @@ function ProjectExplorerList({
         {filteredProjects.map((project) => {
           const isActive = project.project_id === selectedId;
           const categoryLabel = project.categories.map((c) => c.trim()).filter(Boolean)[0];
+          const normalizedTechs = Array.from(
+            new Set(project.technologies.map(normalizeTechnologyTag).filter(Boolean)),
+          );
           return (
             <li key={project.project_id}>
               <button
@@ -124,9 +132,9 @@ function ProjectExplorerList({
               >
                 <span className={styles.rowTitle}>{project.title}</span>
                 <span className={styles.rowSummary}>{project.short_description}</span>
-                {project.technologies.length > 0 ? (
+                {normalizedTechs.length > 0 ? (
                   <span className={styles.rowTags}>
-                    {project.technologies.map((tech) => (
+                    {normalizedTechs.map((tech) => (
                       <Badge key={tech} accent="projects">
                         {tech}
                       </Badge>

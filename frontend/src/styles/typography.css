@@ -1,4 +1,4 @@
-/* —— Six approved styles (Phase 4.8.2) —— */
+/* —— Stepped editorial typography system —— */
 
 .type-display,
 .type-hero {
@@ -11,22 +11,55 @@
   color: var(--color-text-primary);
 }
 
-.type-heading,
-.type-h1,
-.type-h2,
-.type-h3,
-.type-h4 {
+.type-h1 {
   margin: 0;
   font-family: var(--font-family-display);
-  font-size: var(--type-heading);
+  font-size: var(--type-h1);
   font-weight: var(--font-weight-semibold);
-  line-height: var(--leading-heading);
+  line-height: var(--leading-h1);
+  letter-spacing: -0.015em;
   color: var(--color-text-primary);
+}
+
+.type-h2 {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--type-h2);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-h2);
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.type-heading,
+.type-h3 {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--type-h3);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-h3);
+  color: var(--color-text-primary);
+}
+
+.type-h4 {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-size: var(--type-h4);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-h4);
+  color: var(--color-text-primary);
+}
+
+/* Automatic section-intro promotion so primary section headings render at 28px Section H2 */
+.type-section-intro > h2.type-heading,
+.type-section-intro > h3.type-heading {
+  font-size: var(--type-h2);
+  line-height: var(--leading-h2);
+  letter-spacing: -0.01em;
 }
 
 .type-body,
-.type-body-lg,
-.type-body-sm {
+.type-body-lg {
   margin: 0;
   font-family: var(--font-family-body);
   font-size: var(--type-body);
@@ -35,12 +68,13 @@
   color: var(--color-text-primary);
 }
 
-.type-secondary {
+.type-secondary,
+.type-body-sm {
   margin: 0;
   font-family: var(--font-family-body);
-  font-size: var(--type-body);
+  font-size: var(--type-secondary);
   font-weight: var(--font-weight-regular);
-  line-height: var(--leading-body);
+  line-height: var(--leading-secondary);
   color: var(--color-text-secondary);
 }
 

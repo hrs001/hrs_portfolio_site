@@ -71,6 +71,12 @@ export function mapProfileOverviewFromApi(api: ProfileOverviewContentApi): Profi
   };
 }
 
+function capitalizeSentenceStart(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+}
+
 export function mapFeaturedWorkFromApi(api: FeaturedWorkContentApi): FeaturedWorkContent {
   return {
     intro: {
@@ -91,8 +97,8 @@ export function mapFeaturedWorkFromApi(api: FeaturedWorkContentApi): FeaturedWor
       startDate: row.start_date,
       endDate: row.end_date,
       isPresent: row.is_present,
-      responsibilities: row.responsibilities,
-      outcomes: row.outcomes,
+      responsibilities: row.responsibilities.map(capitalizeSentenceStart).filter(Boolean),
+      outcomes: row.outcomes ? capitalizeSentenceStart(row.outcomes) : null,
       sortOrder: row.sort_order,
     })),
     certifications: api.certifications.map((row) => ({
@@ -131,17 +137,17 @@ export function mapJourneyFromApi(api: JourneyContentApi): JourneyContent {
       companyIntroduction: row.company_introduction,
       projects: row.projects.map((project) => ({
         projectId: project.project_id,
-        responsibilities: project.responsibilities,
+        responsibilities: project.responsibilities.map(capitalizeSentenceStart).filter(Boolean),
         achievements: project.achievements.map((a) => ({
           id: a.id,
-          text: a.text,
+          text: capitalizeSentenceStart(a.text),
           highlight: a.highlight ?? undefined,
         })),
       })),
-      responsibilities: row.responsibilities,
+      responsibilities: row.responsibilities.map(capitalizeSentenceStart).filter(Boolean),
       achievements: row.achievements.map((a) => ({
         id: a.id,
-        text: a.text,
+        text: capitalizeSentenceStart(a.text),
         highlight: a.highlight ?? undefined,
       })),
       associatedProjectIds: row.associated_project_ids,
