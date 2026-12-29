@@ -43,3 +43,38 @@
     transparent 100%
   );
 }
+
+/**
+ * Magnetic cursor grid (canvas overlay). Static ::after grid hidden while canvas draws
+ * the same geometry with subtle pointer displacement (see editorialGridMagnetic.ts).
+ */
+/**
+ * Must not chain a local `.editorialGridSurface` hash here: composes on sections and
+ * the TS import both load this file under different module hashes, so a hashed
+ * selector would not match the class actually on the DOM.
+ */
+:global(.editorialGridSurface--magnetic[class*="editorialGridSurface"])::after {
+  opacity: 0;
+}
+
+:global(.editorialGridMagneticCanvas) {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+  -webkit-mask-image: radial-gradient(
+    ellipse 82% 76% at 50% 46%,
+    #000 34%,
+    rgba(0, 0, 0, 0.55) 64%,
+    rgba(0, 0, 0, 0.12) 92%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 82% 76% at 50% 46%,
+    #000 34%,
+    rgba(0, 0, 0, 0.55) 64%,
+    rgba(0, 0, 0, 0.12) 92%,
+    transparent 100%
+  );
+}

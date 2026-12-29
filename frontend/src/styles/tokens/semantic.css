@@ -152,29 +152,39 @@
 
   /* Context-aware editorial grid tokens (Light Mode) */
   --editorial-grid-color-canvas: var(--primitive-terracotta);
-  --editorial-grid-opacity-canvas: 11%;
+  --editorial-grid-opacity-canvas: 16%;
   --editorial-grid-color-warm: color-mix(
     in srgb,
-    var(--primitive-darker-orange) 58%,
+    var(--primitive-darker-orange) 62%,
     var(--primitive-terracotta)
   );
-  --editorial-grid-opacity-warm: 10%;
+  --editorial-grid-opacity-warm: 14%;
   --editorial-grid-color-terracotta: var(--primitive-warm-white);
-  --editorial-grid-opacity-terracotta: 14%;
+  --editorial-grid-opacity-terracotta: 16%;
   --editorial-grid-color-sage: color-mix(
     in srgb,
     var(--primitive-cream) 72%,
     var(--primitive-sage)
   );
-  --editorial-grid-opacity-sage: 14%;
+  --editorial-grid-opacity-sage: 16%;
   --editorial-grid-color-cream-panel: color-mix(
     in srgb,
     var(--primitive-terracotta) 70%,
     var(--primitive-darker-orange)
   );
-  --editorial-grid-opacity-cream-panel: 10%;
-  --editorial-grid-color-dark-ink: var(--primitive-cream);
-  --editorial-grid-opacity-dark-ink: 9%;
+  --editorial-grid-opacity-cream-panel: 13%;
+  --editorial-grid-color-dark-ink: color-mix(
+    in srgb,
+    var(--primitive-terracotta) 48%,
+    var(--primitive-darker-orange)
+  );
+  --editorial-grid-opacity-dark-ink: 13%;
+  --editorial-grid-color-footer: color-mix(
+    in srgb,
+    var(--primitive-darker-orange) 38%,
+    var(--primitive-terracotta)
+  );
+  --editorial-grid-opacity-footer: 11%;
 
   --editorial-grid-color: var(--editorial-grid-color-canvas);
   --editorial-grid-opacity: var(--editorial-grid-opacity-canvas);
@@ -347,6 +357,9 @@
 
   --editorial-grid-color: var(--editorial-grid-color-canvas);
   --editorial-grid-opacity: var(--editorial-grid-opacity-canvas);
+
+  --editorial-grid-color-footer: var(--primitive-darker-cream);
+  --editorial-grid-opacity-footer: 6.5%;
 }
 
 /* Beyond contact (Area B) — fixed dark surface; independent of Light/Dark theme */
@@ -361,6 +374,4 @@
   --color-accent-beyond-contact: var(--primitive-orange);
   --terminal-titlebar-bg: var(--primitive-orange);
   --terminal-titlebar-fg: var(--primitive-charcoal);
-  --editorial-grid-color-footer: var(--primitive-darker-cream);
-  --editorial-grid-opacity-footer: 6.5%;
 }
