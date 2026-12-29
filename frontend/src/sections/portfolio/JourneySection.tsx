@@ -6,7 +6,6 @@ import { JOURNEY_SECTION_ID } from "@/config/journey";
 import { useResolvedProjectList } from "@/hooks/useProjects";
 import type { JourneyContent } from "@/types/journey";
 import { buildProjectMapById } from "@/utils/projectCatalog";
-import { AcademicTimeline } from "./journey/AcademicTimeline";
 import { JourneyColumnHeading } from "./journey/JourneyColumnHeading";
 import { ProfessionalTimeline } from "./journey/ProfessionalTimeline";
 import { TechnicalExpertise } from "./journey/TechnicalExpertise";
@@ -27,7 +26,7 @@ export function JourneySection({ content }: JourneySectionProps) {
           <header className={`type-section-intro ${styles.sectionHeader}`}>
             <p className="type-label type-label--journey">Journey</p>
             <h2 id="journey-page-label" className="type-heading">
-              Professional &amp; Academic Journey
+              Professional Journey
             </h2>
           </header>
 
@@ -45,26 +44,13 @@ export function JourneySection({ content }: JourneySectionProps) {
             />
           ) : null}
 
-          <div className={styles.layout}>
-            <div className={styles.leftColumn}>
-              <JourneyColumnHeading
-                id="journey-professional-label"
-                label="Professional Experience"
-                introSrOnly={content.professionalIntro.introduction}
-              />
-              <ProfessionalTimeline entries={content.experience} projectsById={projectsById} />
-            </div>
-
-            <div className={styles.rightColumn}>
-              <div className={styles.academicBlock}>
-                <JourneyColumnHeading
-                  id="journey-academic-label"
-                  label="Academic Journey"
-                  introSrOnly={content.academicIntro.introduction}
-                />
-                <AcademicTimeline entries={content.education} />
-              </div>
-            </div>
+          <div className={styles.professionalBlock}>
+            <JourneyColumnHeading
+              id="journey-professional-label"
+              label={content.professionalIntro.title}
+              introSrOnly={content.professionalIntro.introduction}
+            />
+            <ProfessionalTimeline entries={content.experience} projectsById={projectsById} />
           </div>
 
           {content.skillCategories.length > 0 && content.skills.length > 0 ? (

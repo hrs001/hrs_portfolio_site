@@ -23,7 +23,7 @@ Sections in **this order**:
 | --- | --- | --- |
 | 1 | `#hero` | Landing / Hero |
 | 2 | `#profile` | Profile Overview |
-| 3 | `#journey` | Professional & Academic Journey |
+| 3 | `#journey` | Professional Journey (experience + technical expertise) |
 | 4 | `#work` | Featured Work & Impact |
 | 5 | `#beyond` | Beyond Professional Work (quote and a dock of interests and reading) |
 | 6 | `#contact` | Contact & Connection (form, direct/social links and resume library from Beyond API, terminal closing) |
