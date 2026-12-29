@@ -1,10 +1,11 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Container } from "@/components/layout/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ProjectDataPreviewNotice } from "@/components/shared/ProjectDataPreviewNotice";
 import { useArchiveProjectSelection } from "@/hooks/useArchiveProjectSelection";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { usePortfolioSnapshot } from "@/hooks/usePortfolioSnapshot";
 import { useResolvedProjectList } from "@/hooks/useProjects";
 import { ProjectArchiveMobileFilterOverlay } from "@/sections/project-archive/ProjectArchiveMobileFilterOverlay";
 import { ProjectArchiveMobileTabs, type ProjectArchiveMobileTab } from "@/sections/project-archive/ProjectArchiveMobileTabs";
@@ -18,6 +19,7 @@ import {
   EMPTY_PROJECT_ARCHIVE_FILTERS,
   filterArchiveProjects,
 } from "@/utils/projectArchiveFilters";
+import { responsibilitiesForArchiveProject } from "@/utils/projectArchiveContributions";
 import styles from "./ProjectArchivePage.module.css";
 
 export function ProjectArchivePage() {
@@ -40,6 +42,15 @@ export function ProjectArchivePage() {
   );
 
   const { selectedId, selected, selectProject } = useArchiveProjectSelection(filteredProjects);
+
+  const journeyQuery = usePortfolioSnapshot({
+    select: (snapshot) => snapshot.content.journey,
+  });
+
+  const contributionBullets = useMemo(
+    () => responsibilitiesForArchiveProject(journeyQuery.data, selectedId ?? ""),
+    [journeyQuery.data, selectedId],
+  );
 
   const handleSelectProject = useCallback(
     (projectId: string) => {
@@ -95,20 +106,28 @@ export function ProjectArchivePage() {
             <WorkspaceLoadingSkeleton isDesktop={isDesktop} />
           ) : isDesktop ? (
             <div className={styles.desktopLayout}>
-              <ProjectExplorer
-                filteredProjects={filteredProjects}
-                selectedId={selectedId}
-                onSelectProject={selectProject}
-                filters={filters}
-                onFiltersChange={setFilters}
-                technologyOptions={technologyOptions}
-                categoryOptions={categoryOptions}
-                filterMode="inline"
-                filtersOpen={desktopFiltersOpen}
-                onFilterButtonClick={() => setDesktopFiltersOpen((open) => !open)}
-                layout="desktop"
+              <div className={styles.desktopExplorerColumn}>
+                <ProjectExplorer
+                  filteredProjects={filteredProjects}
+                  selectedId={selectedId}
+                  onSelectProject={selectProject}
+                  filters={filters}
+                  onFiltersChange={setFilters}
+                  technologyOptions={technologyOptions}
+                  categoryOptions={categoryOptions}
+                  filterMode="inline"
+                  filtersOpen={desktopFiltersOpen}
+                  onFilterButtonClick={() => setDesktopFiltersOpen((open) => !open)}
+                  layout="desktop"
+                  listScrollClassName={styles.archiveScrollRegion}
+                />
+              </div>
+              <ArchiveOverviewPane
+                showFilteredEmpty={showFilteredEmpty}
+                selected={selected}
+                contributionBullets={contributionBullets}
+                scrollClassName={styles.archiveScrollRegion}
               />
-              <ArchiveOverviewPane showFilteredEmpty={showFilteredEmpty} selected={selected} />
             </div>
           ) : (
             <div className={styles.mobileLayout}>
@@ -154,7 +173,11 @@ export function ProjectArchivePage() {
                 className={`${styles.mobilePanel} ${mobileTab !== "overview" ? styles.mobilePanelHidden : ""}`}
                 hidden={mobileTab !== "overview"}
               >
-                <ArchiveOverviewPane showFilteredEmpty={showFilteredEmpty} selected={selected} />
+                <ArchiveOverviewPane
+                  showFilteredEmpty={showFilteredEmpty}
+                  selected={selected}
+                  contributionBullets={contributionBullets}
+                />
               </div>
             </div>
           )}
@@ -168,24 +191,51 @@ export function ProjectArchivePage() {
 type ArchiveOverviewPaneProps = {
   showFilteredEmpty: boolean;
   selected: ProjectPublic | null;
+  contributionBullets: string[];
+  scrollClassName?: string;
 };
 
-function ArchiveOverviewPane({ showFilteredEmpty, selected }: ArchiveOverviewPaneProps) {
+function ArchiveOverviewPane({
+  showFilteredEmpty,
+  selected,
+  contributionBullets,
+  scrollClassName,
+}: ArchiveOverviewPaneProps) {
+  const overviewScrollRef = useRef<HTMLDivElement>(null);
+  const scrollClasses = scrollClassName
+    ? `${styles.overviewScroll} ${scrollClassName}`
+    : undefined;
+  const selectedProjectId = selected?.project_id ?? null;
+
+  useEffect(() => {
+    if (!scrollClasses || !selectedProjectId) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    overviewScrollRef.current?.scrollTo({
+      top: 0,
+      behavior: reducedMotion ? "instant" : "smooth",
+    });
+  }, [scrollClasses, selectedProjectId]);
+
   return (
     <section className={styles.overviewPane} aria-labelledby="archive-overview-label">
       <h2 id="archive-overview-label" className="sr-only">
         Quick overview
       </h2>
-      {showFilteredEmpty ? (
-        <EmptyState
-          title="No matching projects"
-          message="No projects match your selected filters."
-        />
-      ) : selected ? (
-        <ProjectQuickOverview project={selected} />
-      ) : (
-        <EmptyState title="No project selected" message="Choose a project from the explorer." />
-      )}
+      <div ref={overviewScrollRef} className={scrollClasses}>
+        {showFilteredEmpty ? (
+          <EmptyState
+            title="No matching projects"
+            message="No projects match your selected filters."
+          />
+        ) : selected ? (
+          <ProjectQuickOverview
+            project={selected}
+            contributionBullets={contributionBullets}
+          />
+        ) : (
+          <EmptyState title="No project selected" message="Choose a project from the explorer." />
+        )}
+      </div>
     </section>
   );
 }

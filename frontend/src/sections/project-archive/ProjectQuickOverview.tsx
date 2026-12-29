@@ -5,6 +5,7 @@ import styles from "./ProjectQuickOverview.module.css";
 
 type ProjectQuickOverviewProps = {
   project: ProjectPublic;
+  contributionBullets?: string[];
 };
 
 function hasText(value: string | null | undefined): value is string {
@@ -42,16 +43,28 @@ function CompactList({ items, labelledBy }: { items: string[]; labelledBy: strin
   );
 }
 
-export function ProjectQuickOverview({ project }: ProjectQuickOverviewProps) {
+export function ProjectQuickOverview({
+  project,
+  contributionBullets = [],
+}: ProjectQuickOverviewProps) {
+  const categories = nonEmptyStrings(project.categories);
   const objectives = nonEmptyStrings(project.objectives);
   const keyFeatures = nonEmptyStrings(project.key_features);
   const outcomes = nonEmptyStrings(project.outcomes);
+  const contributions = nonEmptyStrings(contributionBullets);
   const technologies = Array.from(
     new Set(project.technologies.map(normalizeTechnologyTag).filter(Boolean)),
   );
 
+  const overviewText = hasText(project.overview) ? project.overview.trim() : null;
+  const shortText = hasText(project.short_description) ? project.short_description.trim() : null;
+  const showShortSummary =
+    shortText !== null && (overviewText === null || shortText !== overviewText);
+
   const hasGithub = hasText(project.github_url);
   const hasDemo = hasText(project.demo_url);
+  const showLinks = hasGithub || hasDemo;
+  const showMeta = categories.length > 0 || project.year != null;
 
   return (
     <article className={styles.container} aria-labelledby="quick-overview-title">
@@ -59,17 +72,39 @@ export function ProjectQuickOverview({ project }: ProjectQuickOverviewProps) {
         <h2 id="quick-overview-title" className={`type-heading ${styles.title}`}>
           {project.title}
         </h2>
+        {showMeta ? (
+          <div className={styles.metaRow}>
+            {categories.length > 0 ? (
+              <p className={styles.metaCategories}>
+                {categories.map((category) => (
+                  <span key={category} className={styles.metaCategory}>
+                    {category}
+                  </span>
+                ))}
+              </p>
+            ) : null}
+            {project.year != null ? (
+              <span className={styles.metaYear}>{project.year}</span>
+            ) : null}
+          </div>
+        ) : null}
       </header>
 
-      {hasText(project.short_description) ? (
+      {showShortSummary ? (
         <OverviewSection id="quick-overview-short-summary" label="Short summary">
-          <p className={`type-body ${styles.bodyText}`}>{project.short_description}</p>
+          <p className={`type-body ${styles.bodyText}`}>{shortText}</p>
         </OverviewSection>
       ) : null}
 
-      {hasText(project.overview) ? (
+      {overviewText ? (
         <OverviewSection id="quick-overview-overview" label="Project overview">
-          <p className={`type-body ${styles.bodyText}`}>{project.overview}</p>
+          <p className={`type-body ${styles.bodyText}`}>{overviewText}</p>
+        </OverviewSection>
+      ) : null}
+
+      {hasText(project.problem_statement) ? (
+        <OverviewSection id="quick-overview-problem" label="Problem statement">
+          <p className={`type-body ${styles.bodyText}`}>{project.problem_statement}</p>
         </OverviewSection>
       ) : null}
 
@@ -80,8 +115,8 @@ export function ProjectQuickOverview({ project }: ProjectQuickOverviewProps) {
       ) : null}
 
       {technologies.length > 0 ? (
-        <OverviewSection id="quick-overview-technologies" label="Technology stack">
-          <ul className={styles.techList} aria-label="Technologies">
+        <OverviewSection id="quick-overview-technologies" label="Skills & technologies">
+          <ul className={styles.techList} aria-label="Skills and technologies">
             {technologies.map((tech) => (
               <li key={tech}>
                 <Badge accent="default" className={styles.techTag}>
@@ -99,42 +134,46 @@ export function ProjectQuickOverview({ project }: ProjectQuickOverviewProps) {
         </OverviewSection>
       ) : null}
 
+      {contributions.length > 0 ? (
+        <OverviewSection id="quick-overview-contributions" label="Personal contribution">
+          <CompactList items={contributions} labelledBy="quick-overview-contributions" />
+        </OverviewSection>
+      ) : null}
+
       {outcomes.length > 0 ? (
         <OverviewSection id="quick-overview-outcomes" label="Outcomes / measurable impact">
           <CompactList items={outcomes} labelledBy="quick-overview-outcomes" />
         </OverviewSection>
       ) : null}
 
-      <OverviewSection id="quick-overview-links" label="GitHub & live demo">
-        <div className={styles.linkRow}>
-          {hasGithub ? (
-            <a
-              className={`type-link ${styles.link}`}
-              href={project.github_url!}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-              <span className={styles.srHint}> (opens in new tab)</span>
-            </a>
-          ) : null}
-          {hasDemo ? (
-            <a
-              className={`type-link ${styles.link}`}
-              href={project.demo_url!}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Live demo
-              <span className={styles.srHint}> (opens in new tab)</span>
-            </a>
-          ) : (
-            <span className={`type-body ${styles.comingSoon}`} role="status">
-              Live demo — Coming Soon
-            </span>
-          )}
-        </div>
-      </OverviewSection>
+      {showLinks ? (
+        <OverviewSection id="quick-overview-links" label="Project links">
+          <div className={styles.linkRow}>
+            {hasGithub ? (
+              <a
+                className={`type-link ${styles.link}`}
+                href={project.github_url!}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+                <span className={styles.srHint}> (opens in new tab)</span>
+              </a>
+            ) : null}
+            {hasDemo ? (
+              <a
+                className={`type-link ${styles.link}`}
+                href={project.demo_url!}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live demo
+                <span className={styles.srHint}> (opens in new tab)</span>
+              </a>
+            ) : null}
+          </div>
+        </OverviewSection>
+      ) : null}
     </article>
   );
 }

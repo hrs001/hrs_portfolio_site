@@ -1,11 +1,9 @@
-import { type Ref } from "react";
-import { Badge } from "@/components/ui/Badge";
+import { type Ref, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/Button";
 import { ProjectArchiveFilterPanel } from "@/sections/project-archive/ProjectArchiveFilterPanel";
 import type { ProjectPublic } from "@/types/project";
 import {
   countActiveProjectArchiveFilters,
-  normalizeTechnologyTag,
   type ProjectArchiveFilterState,
 } from "@/utils/projectArchiveFilters";
 import { cn } from "@/utils/cn";
@@ -26,6 +24,7 @@ type ProjectExplorerProps = {
   onFilterButtonClick: () => void;
   filterButtonRef?: Ref<HTMLButtonElement>;
   layout?: "desktop" | "mobile";
+  listScrollClassName?: string;
 };
 
 export function ProjectExplorer({
@@ -41,6 +40,7 @@ export function ProjectExplorer({
   onFilterButtonClick,
   filterButtonRef,
   layout = "desktop",
+  listScrollClassName,
 }: ProjectExplorerProps) {
   const matchCount = filteredProjects.length;
   const activeFilterCount = countActiveProjectArchiveFilters(filters);
@@ -97,6 +97,8 @@ export function ProjectExplorer({
         filteredProjects={filteredProjects}
         selectedId={selectedId}
         onSelectProject={onSelectProject}
+        listScrollClassName={listScrollClassName}
+        layout={layout}
       />
     </nav>
   );
@@ -106,42 +108,59 @@ type ProjectExplorerListProps = {
   filteredProjects: ProjectPublic[];
   selectedId: string | null;
   onSelectProject: (projectId: string) => void;
+  listScrollClassName?: string;
+  layout: "desktop" | "mobile";
 };
+
+function firstCategoryLabel(project: ProjectPublic): string | null {
+  const label = project.categories.map((c) => c.trim()).find(Boolean);
+  return label ?? null;
+}
 
 function ProjectExplorerList({
   filteredProjects,
   selectedId,
   onSelectProject,
+  listScrollClassName,
+  layout,
 }: ProjectExplorerListProps) {
+  const activeButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const node = activeButtonRef.current;
+    if (!node) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    node.scrollIntoView({ block: "nearest", behavior: reducedMotion ? "instant" : "smooth" });
+  }, [selectedId, filteredProjects.length]);
+
   return (
-    <div className={styles.listScroll}>
-      <ul className={styles.projectList}>
+    <div
+      className={cn(
+        styles.listScroll,
+        layout === "desktop" && styles.listScrollDesktop,
+        listScrollClassName,
+      )}
+    >
+      <ul className={styles.projectList} role="list">
         {filteredProjects.map((project) => {
           const isActive = project.project_id === selectedId;
-          const categoryLabel = project.categories.map((c) => c.trim()).filter(Boolean)[0];
-          const normalizedTechs = Array.from(
-            new Set(project.technologies.map(normalizeTechnologyTag).filter(Boolean)),
-          );
+          const categoryLabel = firstCategoryLabel(project);
           return (
-            <li key={project.project_id}>
+            <li key={project.project_id} className={styles.projectListItem}>
               <button
+                ref={isActive ? activeButtonRef : undefined}
                 type="button"
-                className={`${styles.row} ${isActive ? styles.rowActive : ""}`}
+                className={cn(styles.row, isActive && styles.rowActive)}
                 aria-current={isActive ? "true" : undefined}
                 onClick={() => onSelectProject(project.project_id)}
               >
-                <span className={styles.rowTitle}>{project.title}</span>
-                <span className={styles.rowSummary}>{project.short_description}</span>
-                {normalizedTechs.length > 0 ? (
-                  <span className={styles.rowTags}>
-                    {normalizedTechs.map((tech) => (
-                      <Badge key={tech} accent="projects">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </span>
+                {categoryLabel ? (
+                  <span className={styles.rowCategory}>{categoryLabel}</span>
                 ) : null}
-                {categoryLabel ? <span className={styles.rowCategory}>{categoryLabel}</span> : null}
+                <span className={styles.rowTitle}>{project.title}</span>
+                {project.short_description ? (
+                  <span className={styles.rowSummary}>{project.short_description}</span>
+                ) : null}
               </button>
             </li>
           );

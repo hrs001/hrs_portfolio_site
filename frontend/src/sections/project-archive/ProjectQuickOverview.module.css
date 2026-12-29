@@ -57,6 +57,38 @@
   color: var(--color-on-major-card);
 }
 
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.metaCategories {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.metaCategory {
+  font-size: var(--type-metadata);
+  font-weight: 500;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-on-major-card-muted);
+}
+
+.metaYear {
+  font-family: var(--font-family-mono);
+  font-size: var(--type-metadata);
+  color: var(--color-on-major-card-muted);
+  flex-shrink: 0;
+}
+
 .section {
   display: flex;
   flex-direction: column;
@@ -112,12 +144,6 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-min);
-}
-
-.comingSoon:global(.type-body) {
-  margin: 0;
-  color: var(--color-on-major-card-muted);
-  font-style: italic;
 }
 
 .srHint {

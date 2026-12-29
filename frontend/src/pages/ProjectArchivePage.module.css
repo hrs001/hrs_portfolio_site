@@ -43,27 +43,34 @@
   display: grid;
   grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
   gap: var(--space-5);
-  align-items: start;
   flex: 1;
   min-height: 0;
+  overflow: hidden;
+}
+
+.desktopLayout > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+.desktopExplorerColumn {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .mobileLayout {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 0;
   gap: var(--space-3);
   position: relative;
 }
 
 .mobilePanel {
-  flex: 1;
-  min-height: 0;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
 }
 
 .mobilePanelHidden {
@@ -72,9 +79,30 @@
 
 .overviewPane {
   min-width: 0;
-  min-height: 0;
+}
+
+.archiveScrollRegion {
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-text-muted) 55%, transparent)
+    color-mix(in srgb, var(--color-border-subtle) 65%, transparent);
+}
+
+.archiveScrollRegion::-webkit-scrollbar {
+  width: 9px;
+}
+
+.archiveScrollRegion::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--color-border-subtle) 35%, transparent);
+  border-radius: 999px;
+}
+
+.archiveScrollRegion::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-text-muted) 45%, var(--color-border-default));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 .explorerSkeleton,
@@ -101,10 +129,15 @@
 
 @media (min-width: 768px) {
   .overviewPane {
-    position: sticky;
-    top: calc(var(--header-height) + var(--space-4));
-    max-height: calc(100dvh - var(--header-height) - var(--space-6));
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .overviewScroll {
+    flex: 1;
+    min-height: 0;
   }
 }
 
@@ -114,12 +147,11 @@
   }
 
   .workspace {
-    min-height: 0;
-    flex: 1;
+    flex: none;
+    min-height: auto;
   }
 
   .overviewPane {
-    flex: 1;
     padding-bottom: env(safe-area-inset-bottom, 0);
   }
 }
