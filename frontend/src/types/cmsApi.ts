@@ -143,5 +143,6 @@ export type JourneyContentApi = {
   technical_intro: { title: string; introduction: string };
   experience: JourneyExperienceApi[];
   education: JourneyEducationApi[];
-  skills: Array<{ id: string; name: string; sort_order: number }>;
+  skill_categories?: Array<{ id: string; title: string; sort_order: number }>;
+  skills: Array<{ id: string; name: string; category_id?: string; sort_order: number }>;
 };

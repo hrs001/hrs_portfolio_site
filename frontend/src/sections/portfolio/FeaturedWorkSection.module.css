@@ -20,26 +20,8 @@
 }
 
 .lower {
-  display: grid;
-  gap: var(--gap-major);
-  grid-template-columns: 1fr;
-  align-items: start;
-}
-
-@media (min-width: 768px) {
-  .lower {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gap-major);
-  }
-}
-
-.achievementsColumn,
-.sideColumn {
-  min-width: 0;
-}
-
-.sideColumn {
   display: flex;
   flex-direction: column;
   gap: var(--gap-major);
+  min-width: 0;
 }

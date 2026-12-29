@@ -1,6 +1,8 @@
 .strip {
   display: flex;
   gap: var(--space-3);
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -19,9 +21,14 @@
   scroll-snap-align: start;
 }
 
+.stripFlexible {
+  align-items: stretch;
+}
+
 .stripFlexible > * {
   flex: 1 1 280px;
   min-width: min(280px, 100%);
   max-width: 440px;
+  align-self: stretch;
   scroll-snap-align: start;
 }

@@ -74,12 +74,14 @@
     --dock-interest-width: 108px;
     --dock-book-item-width: 120px;
     width: var(--dock-width);
-    overflow: visible;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
   }
 
   .layout {
-    width: auto;
-    padding-top: calc(var(--dock-padding-y) + var(--dock-hover-lift));
+    width: max-content;
+    padding-top: calc(var(--dock-padding-y) + var(--dock-hover-lift) + 4px);
   }
 
   .layout[data-areas="both"] {
@@ -134,12 +136,6 @@
   padding: 0;
   list-style: none;
   min-width: 0;
-}
-
-@media (min-width: 768px) {
-  .group {
-    flex-wrap: wrap;
-  }
 }
 
 .divider {

@@ -744,16 +744,30 @@ Per-project breakdown: use `experience_project_contributions` (+ achievements). 
 
 ---
 
+### `skill_categories` (Level 3, section `journey`)
+
+Five category headings for the Skills & Expertise panel (titles are CMS-editable; ids are stable).
+
+| Column | Required | Notes |
+| --- | --- | --- |
+| `id` | yes | e.g. `cat-programming` |
+| `visibility_status` | yes | |
+| `title` | yes | Column heading |
+| `sort_order` | yes | Left-to-right / tab order |
+
+---
+
 ### `skills` (Level 3, section `journey`)
 
-Flat skill tags (frontend `TechnicalSkill`), not categorized buckets.
+Skill tags assigned to a `skill_categories.id`.
 
 | Column | Required | Notes |
 | --- | --- | --- |
 | `id` | yes | |
 | `visibility_status` | yes | |
+| `category_id` | yes | Must match a visible `skill_categories.id` |
 | `name` | yes | |
-| `sort_order` | yes | |
+| `sort_order` | yes | Order within category |
 
 ---
 

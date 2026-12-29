@@ -1,14 +1,15 @@
 .card {
   display: flex;
   flex-direction: column;
+  align-self: stretch;
   height: 100%;
+  min-height: 100%;
   gap: var(--space-3);
   padding: var(--card-padding-mobile, 20px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
   color: var(--color-on-major-card);
-  min-height: 0;
   box-shadow: none;
 
   /* Scope foreground/link tokens so .type-heading / .type-link never fall back to light-canvas hues */
@@ -42,6 +43,23 @@
   color: var(--color-on-major-card-muted);
 }
 
+.title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: calc(2 * var(--leading-h3) * 1em);
+}
+
+.description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-height: calc(4 * var(--leading-body) * 1em);
+}
+
 .card :global(.type-link) {
   color: var(--color-link-on-major-card);
 }
@@ -61,8 +79,10 @@
 }
 
 .actionLink {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   min-height: var(--touch-min);
   padding-inline: var(--space-2);
   color: var(--color-link-on-major-card);
@@ -79,16 +99,4 @@
   font-size: var(--type-metadata);
   letter-spacing: 0.04em;
   color: var(--color-on-major-card-muted);
-}
-
-.srHint {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }

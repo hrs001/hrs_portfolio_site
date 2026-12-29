@@ -50,9 +50,16 @@ export type AcademicEntry = {
   additionalDetails?: string | null;
 };
 
+export type SkillCategory = {
+  id: string;
+  title: string;
+  sortOrder: number;
+};
+
 export type TechnicalSkill = {
   id: string;
   name: string;
+  categoryId: string;
   sortOrder: number;
 };
 
@@ -67,6 +74,6 @@ export type JourneyContent = {
   technicalIntro: JourneySectionIntroContent;
   experience: ProfessionalExperience[];
   education: AcademicEntry[];
-  /** Flat list — display order must match API / fixture order */
+  skillCategories: SkillCategory[];
   skills: TechnicalSkill[];
 };

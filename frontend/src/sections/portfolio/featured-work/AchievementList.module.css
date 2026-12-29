@@ -2,11 +2,16 @@
   min-width: 0;
 }
 
-.heading {
+.section .heading {
   margin: 0 0 var(--gap-related);
   color: var(--color-text-primary);
 }
 
 .description {
   margin: 0;
+  max-width: var(--width-prose);
+  font-family: var(--font-family-body);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  color: var(--color-on-major-card-muted);
 }

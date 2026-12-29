@@ -67,14 +67,17 @@ export function JourneySection({ content }: JourneySectionProps) {
             </div>
           </div>
 
-          {content.skills.length > 0 ? (
+          {content.skillCategories.length > 0 && content.skills.length > 0 ? (
             <div className={styles.technicalBlock} id="journey-technical">
               <JourneyColumnHeading
                 id="journey-technical-label"
-                label="Technical Expertise"
+                label={content.technicalIntro.title || "Technical Expertise"}
                 introSrOnly={content.technicalIntro.introduction}
               />
-              <TechnicalExpertise skills={content.skills} />
+              <TechnicalExpertise
+                categories={content.skillCategories}
+                skills={content.skills}
+              />
             </div>
           ) : null}
         </Container>

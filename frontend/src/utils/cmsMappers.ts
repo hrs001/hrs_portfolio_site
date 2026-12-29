@@ -157,9 +157,15 @@ export function mapJourneyFromApi(api: JourneyContentApi): JourneyContent {
       coursework: row.coursework,
       additionalDetails: row.additional_details,
     })),
+    skillCategories: (api.skill_categories ?? []).map((row) => ({
+      id: row.id,
+      title: row.title,
+      sortOrder: row.sort_order,
+    })),
     skills: api.skills.map((row) => ({
       id: row.id,
       name: row.name,
+      categoryId: row.category_id ?? "",
       sortOrder: row.sort_order,
     })),
   };

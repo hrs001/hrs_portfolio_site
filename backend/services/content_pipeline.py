@@ -34,6 +34,7 @@ from schemas.cms_content import (
     JourneyExperienceItem,
     JourneyExperienceProject,
     JourneyIntroBlock,
+    JourneySkillCategoryItem,
     JourneySkillItem,
     NavigationContent,
     NavigationRouteItem,
@@ -80,6 +81,10 @@ from services.cms_workbook_spec import (
     SECTION_IDS,
 )
 from services.projects_service import is_publication_valid, publication_failure_reason
+from services.skill_category_defaults import (
+    DEFAULT_SKILL_CATEGORIES,
+    resolve_legacy_category_id,
+)
 
 
 @dataclass
@@ -177,6 +182,13 @@ def _validate_inventory(ctx: _Ctx) -> bool:
 
 def _sheet_rows(ctx: _Ctx, worksheet: str) -> list[dict[str, str]]:
     return rows_as_dicts(ctx.worksheets[worksheet])
+
+
+def _optional_sheet_rows(ctx: _Ctx, worksheet: str) -> list[dict[str, str]]:
+    data = ctx.worksheets.get(worksheet)
+    if data is None:
+        return []
+    return rows_as_dicts(data)
 
 
 def _row_num(data_index: int) -> int:
@@ -1383,6 +1395,50 @@ def _build_journey(
         )
     education.sort(key=lambda item: (item.sort_order, item.institution.lower()))
 
+    skill_categories: list[JourneySkillCategoryItem] = []
+    for idx, row in enumerate(_optional_sheet_rows(ctx, "skill_categories")):
+        row_number = _row_num(idx)
+        visibility, issue = parse_visibility(
+            row.get("visibility_status", ""),
+            worksheet="skill_categories",
+            row_number=row_number,
+        )
+        if issue or not is_show(visibility):
+            if issue:
+                ctx.issues.append(issue)
+            continue
+        sort_order, _ = parse_int(
+            row.get("sort_order", ""),
+            worksheet="skill_categories",
+            row_number=row_number,
+            field="sort_order",
+            required=False,
+        )
+        title = row.get("title", "").strip()
+        if not title:
+            ctx.issues.append(
+                ContentPipelineIssue(
+                    severity=IssueSeverity.WARNING,
+                    worksheet="skill_categories",
+                    row_number=row_number,
+                    field="title",
+                    code="missing_required_value",
+                    message="Skill category title is empty",
+                )
+            )
+            continue
+        skill_categories.append(
+            JourneySkillCategoryItem(
+                id=row.get("id", "").strip(),
+                title=title,
+                sort_order=sort_order or 0,
+            )
+        )
+    skill_categories.sort(key=lambda item: (item.sort_order, item.title.lower()))
+    if not skill_categories:
+        skill_categories = list(DEFAULT_SKILL_CATEGORIES)
+    category_ids = {item.id for item in skill_categories if item.id}
+
     skills: list[JourneySkillItem] = []
     for idx, row in enumerate(_sheet_rows(ctx, "skills")):
         row_number = _row_num(idx)
@@ -1402,10 +1458,31 @@ def _build_journey(
             field="sort_order",
             required=False,
         )
+        skill_id = row.get("id", "").strip()
+        name = row.get("name", "").strip()
+        if not name:
+            continue
+        category_id = resolve_legacy_category_id(
+            skill_id,
+            row.get("category_id", "").strip(),
+        )
+        if not category_id or category_id not in category_ids:
+            ctx.issues.append(
+                ContentPipelineIssue(
+                    severity=IssueSeverity.WARNING,
+                    worksheet="skills",
+                    row_number=row_number,
+                    field="category_id",
+                    code="unknown_skill_category",
+                    message=f"Skill {skill_id!r} references missing or unknown category_id {category_id!r}",
+                )
+            )
+            continue
         skills.append(
             JourneySkillItem(
-                id=row.get("id", "").strip(),
-                name=row.get("name", "").strip(),
+                id=skill_id,
+                name=name,
+                category_id=category_id,
                 sort_order=sort_order or 0,
             )
         )
@@ -1417,6 +1494,7 @@ def _build_journey(
         technical_intro=intro_map["technical"],
         experience=experiences,
         education=education,
+        skill_categories=skill_categories,
         skills=skills,
     )
 

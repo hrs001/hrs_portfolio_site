@@ -8,7 +8,6 @@ import { AchievementList } from "./featured-work/AchievementList";
 import { CertificationList } from "./featured-work/CertificationList";
 import { FeaturedProjects } from "./featured-work/FeaturedProjects";
 import { FeaturedWorkIntro } from "./featured-work/FeaturedWorkIntro";
-import { ResponsibilityTimeline } from "./featured-work/ResponsibilityTimeline";
 import styles from "./FeaturedWorkSection.module.css";
 
 export type FeaturedWorkSectionProps = {
@@ -45,13 +44,8 @@ export function FeaturedWorkSection({ content }: FeaturedWorkSectionProps) {
           <FeaturedProjects projects={projects} isLoading={query.isPending && !query.isSuccess} />
 
           <div className={styles.lower}>
-            <div className={styles.achievementsColumn}>
-              <AchievementList achievements={content.achievements} />
-            </div>
-            <div className={styles.sideColumn}>
-              <ResponsibilityTimeline positions={content.positions} />
-              <CertificationList certifications={content.certifications} />
-            </div>
+            <AchievementList achievements={content.achievements} />
+            <CertificationList certifications={content.certifications} />
           </div>
         </Container>
       </div>

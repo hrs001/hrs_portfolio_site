@@ -30,8 +30,10 @@ Sections in **this order**:
 
 ### Featured Work
 
-- Horizontal featured project cards from **`GET /api/v1/projects?featured=true`** (backend `featured_sort_order`).
-- Achievements, positions, certifications from frontend fixtures until work API exists.
+- Horizontal featured project cards from **`GET /api/v1/projects?featured=true`** (backend `featured_sort_order`). Cards share one height, using Industrial Surface Defect Detection as the reference.
+- Achievements and certifications from **`GET /featured-work`** / the published snapshot. Both use the same fixed-height expandable tile rail (288px): large identifiers by default, one item expands sideways. When every tile fits comfortably, they share the viewport; when there are more entries, the rail scrolls horizontally at a readable minimum tile width; very narrow viewports stack vertically.
+- Positions of Responsibility remain in the CMS/API payload and are omitted from the visible Work section.
+- Visible order: Featured Projects, Achievements, Certifications.
 - **View More** → `/projects`.
 
 ### Journey
@@ -47,10 +49,10 @@ Sections in **this order**:
 - One quote (first visible `quote` entry) sits above the dock, with a left accent line and the Hero dark-theme gradient. Quote images are not shown.
 - Interests and reading share one floating dock (`BeyondDock`) with dedicated **Interests** and **Reading & Inspiration** areas and vertical side labels.
 - Interests stay on the left and Reading & Inspiration on the right at every width, with a vertical divider and vertically rotated labels. The Reading label is two lines: **Reading &** / **Inspiration**.
-- On small screens the Dock scrolls horizontally inside its container so every interest and book stays in a single row.
+- The Dock keeps every interest and book in a single row at every width. When the row is wider than the container, the Dock scrolls horizontally.
 - Interests show a monochrome icon and name only.
 - Reading items show the same book icon, with title and author (`attribution`) underneath. Clicking opens the item's URL in a new tab.
-- The dock expands as interests or books are added. Desktop items wrap within the content width; mobile keeps a single horizontal row.
+- The dock expands as interests or books are added.
 
 ### Contact & Connection
 

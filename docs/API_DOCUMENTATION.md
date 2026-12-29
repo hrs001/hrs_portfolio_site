@@ -393,7 +393,8 @@ Empty optional arrays/`null` are allowed; frontend hides empty Quick Overview se
       "additional_details": "string | null"
     }
   ],
-  "skills": [{ "id": "string", "name": "string", "sort_order": 0 }]
+  "skill_categories": [{ "id": "string", "title": "string", "sort_order": 0 }],
+  "skills": [{ "id": "string", "name": "string", "category_id": "string", "sort_order": 0 }]
 }
 ```
 

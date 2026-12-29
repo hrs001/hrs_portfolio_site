@@ -227,7 +227,8 @@ SHEETS: dict[str, list[str]] = {
         "additional_details",
         "sort_order",
     ],
-    "skills": ["id", "visibility_status", "name", "sort_order"],
+    "skill_categories": ["id", "visibility_status", "title", "sort_order"],
+    "skills": ["id", "visibility_status", "category_id", "name", "sort_order"],
     "beyond_section_config": [
         "config_key",
         "visibility_status",

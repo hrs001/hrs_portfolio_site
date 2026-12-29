@@ -172,9 +172,16 @@ class JourneyEducationItem(BaseModel):
     sort_order: int = 0
 
 
+class JourneySkillCategoryItem(BaseModel):
+    id: str
+    title: str
+    sort_order: int = 0
+
+
 class JourneySkillItem(BaseModel):
     id: str
     name: str
+    category_id: str
     sort_order: int = 0
 
 
@@ -184,6 +191,7 @@ class JourneyContent(BaseModel):
     technical_intro: JourneyIntroBlock
     experience: list[JourneyExperienceItem] = Field(default_factory=list)
     education: list[JourneyEducationItem] = Field(default_factory=list)
+    skill_categories: list[JourneySkillCategoryItem] = Field(default_factory=list)
     skills: list[JourneySkillItem] = Field(default_factory=list)
 
 
