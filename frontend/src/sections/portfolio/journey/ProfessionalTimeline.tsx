@@ -1,7 +1,8 @@
 import type { ProfessionalExperience } from "@/types/journey";
 import type { ProjectSummary } from "@/types/project";
-import { ProfessionalTimelineEntry } from "./ProfessionalTimelineEntry";
-import styles from "./Timeline.module.css";
+
+import { ProfessionalExperienceGroup } from "./ProfessionalExperienceGroup";
+import styles from "./ProfessionalJourneyTimeline.module.css";
 
 type ProfessionalTimelineProps = {
   entries: ProfessionalExperience[];
@@ -12,14 +13,14 @@ export function ProfessionalTimeline({ entries, projectsById }: ProfessionalTime
   if (entries.length === 0) return null;
 
   return (
-    <ol className={`${styles.timeline} ${styles.timelineProfessional}`}>
+    <div className={styles.sequence}>
       {entries.map((entry) => (
-        <ProfessionalTimelineEntry
+        <ProfessionalExperienceGroup
           key={entry.id}
           entry={entry}
           projectsById={projectsById}
         />
       ))}
-    </ol>
+    </div>
   );
 }

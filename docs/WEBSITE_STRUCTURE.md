@@ -38,9 +38,10 @@ Sections in **this order**:
 
 ### Journey
 
-- Timeline content from fixtures.
-- **Associated project previews** resolve against **`GET /api/v1/projects`** published items only.
-- Links → `/projects?project=<project_id>`.
+- **Professional Journey:** 25% / 75% editorial grid with one continuous fine-line timeline on the project column; company context left, project narrative right. Data from CMS `experience` + project contributions.
+- **Technical Expertise:** categorized skills panel (see Work section patterns).
+- Academic data remains in CMS but is not rendered in the Journey UI.
+- Project links resolve against **`GET /api/v1/projects`** published items only → `/projects?project=<project_id>`.
 
 ### Beyond
 

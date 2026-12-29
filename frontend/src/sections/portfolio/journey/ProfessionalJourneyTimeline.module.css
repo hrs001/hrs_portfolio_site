@@ -1,0 +1,308 @@
+.sequence {
+  --journey-company-ratio: 1fr;
+  --journey-projects-ratio: 3fr;
+  --journey-col-gap: var(--space-5);
+  --journey-timeline-inset: 5px;
+  --journey-node-size: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-major);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sequence::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: calc(
+    (100% - var(--journey-col-gap)) * 0.25 + var(--journey-col-gap) + var(--journey-timeline-inset)
+  );
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-timeline-rail) 18%, transparent),
+    color-mix(in srgb, var(--color-timeline-rail) 48%, transparent),
+    color-mix(in srgb, var(--color-timeline-rail) 16%, transparent)
+  );
+  pointer-events: none;
+}
+
+.experienceRow {
+  display: grid;
+  grid-template-columns: minmax(0, var(--journey-company-ratio)) minmax(0, var(--journey-projects-ratio));
+  column-gap: var(--journey-col-gap);
+  align-items: start;
+  min-width: 0;
+}
+
+.companyCol {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: 0.1rem;
+}
+
+.org {
+  margin: 0;
+  font-size: var(--type-heading);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-heading);
+  color: var(--color-text-primary);
+}
+
+.role {
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.duration {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--type-metadata);
+  line-height: var(--leading-label);
+  color: var(--color-timeline-metadata);
+}
+
+.companyIntro {
+  margin: 0;
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.projectsCol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.projectItem,
+.contributionItem {
+  position: relative;
+  padding-left: calc(var(--space-4) + var(--journey-node-size) / 2);
+  padding-bottom: var(--gap-related);
+  min-width: 0;
+}
+
+.projectItem:last-child,
+.contributionItem:last-child {
+  padding-bottom: 0;
+}
+
+.projectItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  width: var(--journey-node-size);
+  height: var(--journey-node-size);
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--color-timeline-marker) 72%, transparent);
+  background: var(--color-bg-page);
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.contributionItem {
+  padding-left: calc(var(--space-4) + var(--journey-node-size) / 2);
+}
+
+.projectBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .projectItem:hover .projectBody {
+    background: color-mix(in srgb, var(--color-timeline-rail) 5%, transparent);
+  }
+
+  .projectItem:hover::before {
+    border-color: var(--color-timeline-marker);
+    transform: scale(1.06);
+  }
+}
+
+.projectTitle {
+  margin: 0;
+  font-size: var(--type-heading-sm, var(--type-heading));
+  line-height: var(--leading-heading);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.titleLink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  text-decoration-color: color-mix(in srgb, var(--color-text-primary) 35%, transparent);
+}
+
+.titleLink:hover {
+  color: var(--color-link-hover);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.bulletList {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.bulletList li + li {
+  margin-top: 2px;
+}
+
+.techRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.techTag {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-subtle);
+  font-family: var(--font-family-mono);
+  font-size: var(--type-metadata);
+  line-height: var(--leading-label);
+  color: var(--color-text-secondary);
+}
+
+.impactSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.impactGrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.impactMetric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 6.5rem;
+  max-width: 14rem;
+}
+
+.impactFigure {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--type-heading);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-heading);
+  color: var(--color-text-metric);
+}
+
+.impactLabel {
+  margin: 0;
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+.impactTextList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.impactTextItem {
+  margin: 0;
+  font-size: var(--type-body-sm);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 767px) {
+  .sequence {
+    --journey-col-gap: 0px;
+    gap: var(--gap-related);
+  }
+
+  .sequence::before {
+    left: var(--journey-timeline-inset);
+  }
+
+  .experienceRow {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-3);
+  }
+
+  .companyCol {
+    padding-left: calc(var(--space-4) + var(--journey-node-size) / 2);
+  }
+
+  .impactGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .impactMetric {
+    max-width: none;
+  }
+
+  .projectItem::before {
+    left: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sequence {
+    --journey-company-ratio: 2fr;
+    --journey-projects-ratio: 5fr;
+  }
+
+  .sequence::before {
+    left: calc(
+      (100% - var(--journey-col-gap)) * (2 / 7) + var(--journey-col-gap) + var(--journey-timeline-inset)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projectBody,
+  .projectItem::before {
+    transition: none;
+  }
+}
