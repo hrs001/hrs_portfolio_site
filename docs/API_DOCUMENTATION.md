@@ -189,7 +189,7 @@ When background refresh fails but a prior cache exists, responses remain **`200`
 - Keys with Level 2 not `SHOW` are **absent** from `components` (not `visible: false`).
 - Empty URLs stripped server-side for social items.
 - **`resume.file_url`:** from primary `personal_resources` row when Phase 8 cache is live; snapshot may set explicitly today.
-- **Contact section** uses **`availability`** from this endpoint today; social links on Contact come from **`GET /beyond`** (Phase 8: canonical `social_links` tab with `display_surfaces`).
+- **`availability`** remains on this Profile endpoint. Contact no longer renders it; Profile still consumes it. Social links on Contact come from **`GET /beyond`** (Phase 8: canonical `social_links` tab with `display_surfaces`).
 
 **Errors:** `503` when cache not ready (Phase 8). Section `profile` `HIDE`/`DRAFT` may yield empty `components` or `404` per implementation choice (documented in Phase 8 build).
 
@@ -216,12 +216,10 @@ When background refresh fails but a prior cache exists, responses remain **`200`
   "introduction": {
     "headline": "string",
     "introduction": "string",
-    "professional_summary": "string",
-    "about_me": "string"
+    "profile_content": "string"
   },
   "activity": {
     "currently_working_on": [{ "id": "string", "title": "string", "detail": "string | null" }],
-    "ongoing_projects": [{ "id": "string", "title": "string", "detail": "string | null" }],
     "upcoming_projects": [{ "id": "string", "title": "string", "detail": "string | null" }]
   },
   "image": {
@@ -422,11 +420,8 @@ Empty optional arrays/`null` are allowed; frontend hides empty Quick Overview se
     {
       "id": "string",
       "variant": "quote",
-      "title": "string | null",
       "body": "string",
       "emphasis": ["string"],
-      "image_url": "string | null",
-      "icon": "string | null",
       "sort_order": 0
     }
   ],
@@ -482,8 +477,7 @@ Empty optional arrays/`null` are allowed; frontend hides empty Quick Overview se
   "experience_background": {
     "image_url": "string | null",
     "image_alt": "string"
-  },
-  "contact_section_intro": "string | null"
+  }
 }
 ```
 
@@ -492,8 +486,9 @@ Empty optional arrays/`null` are allowed; frontend hides empty Quick Overview se
 **Phase 8 cache notes**
 
 - Beyond **section backdrop:** `experience_background` from `beyond_section_config` (`config_key=experience_background_image`).
-- **Contact intro:** `contact_section_intro` from `contact_copy` (`copy_key=section_intro`).
+- **`philosophy`:** quote entries only. `SHOW` rows with `variant=quote` are included, ascending by `sort_order`. `principle` rows remain in Sheets but are omitted from the API and snapshot.
 - **`social_links` / `personal_resources` / `contact.methods` / `terminal_closing`:** built from contact/beyond tabs; subject to section **`contact`** cascade for contact slices and **`beyond`** for philosophy/interests/inspiration.
+- **`inspiration`:** reading entries for the Beyond dock. `attribution` is the author. Only `SHOW` rows are included, ascending by `sort_order`. `url` is an absolute http(s) URL or `null`. Legacy fields (`category`, cover images, `description`, `reflection`) remain in the response for compatibility but are not rendered.
 - **`social_links`:** filtered from canonical tab where `display_surfaces` contains `contact`.
 
 **Errors:** `404` if section `beyond` not `SHOW` (philosophy/interests/inspiration); contact slices follow section `contact`; `503` when cache not ready.

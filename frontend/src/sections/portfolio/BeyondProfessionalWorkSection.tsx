@@ -5,9 +5,8 @@ import { resolveBeyondExperienceBackground } from "@/utils/beyondExperienceBackg
 import { isContentCacheNotReady } from "@/utils/cmsQuery";
 import { CmsSectionLoading } from "@/components/cms/CmsSectionLoading";
 import { ErrorState } from "@/components/ui/ErrorState";
-import { InterestsSection } from "./beyond/InterestsSection";
+import { BeyondDock } from "./beyond/BeyondDock";
 import { PhilosophySection } from "./beyond/PhilosophySection";
-import { ReadingInspirationSection } from "./beyond/ReadingInspirationSection";
 import styles from "./BeyondProfessionalWorkSection.module.css";
 
 export function BeyondProfessionalWorkSection() {
@@ -55,14 +54,16 @@ export function BeyondProfessionalWorkSection() {
     >
       <div
         className={`${styles.experienceArea} ${!hasPhotoBackground ? styles.experienceAreaPlain : ""}`}
-        style={
-          experienceBackground.url
-            ? { backgroundImage: `url(${experienceBackground.url})` }
-            : undefined
-        }
       >
-        <div className={styles.experienceScrimBase} aria-hidden />
-        <div className={styles.experienceScrim} aria-hidden />
+        {experienceBackground.url ? (
+          <img
+            className={styles.experiencePhoto}
+            src={experienceBackground.url}
+            alt={experienceBackground.alt}
+            decoding="async"
+          />
+        ) : null}
+        <div className={styles.scrim} aria-hidden />
         <Container width="wide" className={styles.experienceContainer}>
           <header className={`type-section-intro ${styles.sectionHeader}`}>
             <p className="type-label type-label--beyond">Beyond</p>
@@ -71,22 +72,9 @@ export function BeyondProfessionalWorkSection() {
             </h2>
           </header>
 
-          <div className={styles.experienceStack}>
-            <PhilosophySection items={data.philosophy} />
-            {data.inspiration.length > 0 || data.interests.length > 0 ? (
-              <div className={styles.readingInterestsRow}>
-                {data.inspiration.length > 0 ? (
-                  <div className={styles.experiencePanel}>
-                    <ReadingInspirationSection items={data.inspiration} />
-                  </div>
-                ) : null}
-                {data.interests.length > 0 ? (
-                  <div className={styles.experiencePanel}>
-                    <InterestsSection items={data.interests} />
-                  </div>
-                ) : null}
-              </div>
-            ) : null}
+          <PhilosophySection items={data.philosophy} />
+          <div className={styles.dockSlot}>
+            <BeyondDock interests={data.interests} inspiration={data.inspiration} />
           </div>
         </Container>
       </div>

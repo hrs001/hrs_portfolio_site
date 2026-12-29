@@ -39,21 +39,15 @@ export function mapProfileOverviewFromApi(api: ProfileOverviewContentApi): Profi
     introduction: {
       headline: api.introduction.headline,
       introduction: api.introduction.introduction,
-      professionalSummary: api.introduction.professional_summary,
-      aboutMe: api.introduction.about_me,
+      profileContent: api.introduction.profile_content ?? "",
     },
     activity: {
-      currentlyWorkingOn: api.activity.currently_working_on.map((item) => ({
+      currentlyWorkingOn: (api.activity.currently_working_on ?? []).map((item) => ({
         id: item.id,
         title: item.title,
         detail: item.detail ?? undefined,
       })),
-      ongoingProjects: api.activity.ongoing_projects.map((item) => ({
-        id: item.id,
-        title: item.title,
-        detail: item.detail ?? undefined,
-      })),
-      upcomingProjects: api.activity.upcoming_projects.map((item) => ({
+      upcomingProjects: (api.activity.upcoming_projects ?? []).map((item) => ({
         id: item.id,
         title: item.title,
         detail: item.detail ?? undefined,

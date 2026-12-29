@@ -1,102 +1,130 @@
-.panel {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  gap: var(--gap-related);
-  padding: var(--card-padding-mobile, 20px);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-on-identity);
-  background: var(--surface-identity);
-  color: var(--color-on-identity);
-  --color-text-primary: var(--color-on-identity);
-  --color-text-secondary: var(--color-on-identity-muted);
-  --color-text-muted: var(--color-on-identity-muted);
-  --color-link: var(--color-link-on-major-card);
-}
-
-@media (min-width: 1024px) {
-  .panel {
-    padding: var(--card-padding-desktop, 24px);
-  }
-}
-
-.photoFrame {
+.photoColumn {
   position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-md);
+  align-self: stretch;
   overflow: hidden;
-  border: 1px solid var(--border-on-identity);
-  background: color-mix(in srgb, var(--color-on-identity) 6%, var(--surface-identity));
+  background: color-mix(in srgb, var(--primitive-ink) 88%, var(--primitive-charcoal));
 }
 
-.photo {
+.photo,
+.placeholder {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
 .placeholder {
-  width: 100%;
-  height: 100%;
+  min-height: 168px;
   background: linear-gradient(
     160deg,
-    color-mix(in srgb, var(--primitive-orange) 18%, var(--surface-identity)),
-    color-mix(in srgb, var(--color-on-identity) 8%, var(--surface-identity))
+    color-mix(in srgb, var(--primitive-orange) 18%, var(--primitive-ink)),
+    var(--primitive-ink)
   );
 }
 
-.logo {
+.scrim {
   position: absolute;
-  top: var(--space-2);
-  left: var(--space-2);
-  width: 44px;
-  height: 44px;
-  padding: var(--space-1);
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--primitive-warm-white) 92%, transparent);
-  border: 1px solid var(--border-on-identity);
-  object-fit: contain;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--primitive-ink) 82%, transparent) 0%,
+    color-mix(in srgb, var(--primitive-ink) 28%, transparent) 42%,
+    transparent 68%
+  );
+  pointer-events: none;
 }
 
-.identity {
+.overlay {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-}
-
-.panel :global(.type-heading) {
-  color: var(--color-on-identity);
+  gap: 4px;
+  padding: 16px 16px 14px;
+  color: var(--primitive-cream);
 }
 
 .name {
   margin: 0;
+  font-family: var(--font-family-display);
+  font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--primitive-warm-white);
 }
 
-.tagline {
-  margin: 0;
-  font-size: var(--type-body);
-  line-height: var(--leading-body);
-  color: var(--color-on-identity-muted);
-}
-
+.role,
 .location {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-size: var(--type-secondary);
+  line-height: var(--leading-secondary);
+  color: color-mix(in srgb, var(--primitive-cream) 88%, transparent);
+}
+
+.specialisations {
   margin: 0;
   font-family: var(--font-family-mono);
   font-size: var(--type-label);
-  color: var(--color-on-identity-muted);
+  line-height: var(--leading-secondary);
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--primitive-cream) 78%, transparent);
 }
 
-.tags {
+.availability {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-1);
+  gap: 8px;
+  margin: 6px 0 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primitive-cream);
 }
 
-.tags :global(.badge) {
-  background: var(--tag-on-major-card-bg);
-  color: var(--tag-on-major-card-fg);
-  border-color: var(--tag-on-major-card-border);
+.availabilityLabel {
+  color: color-mix(in srgb, var(--primitive-cream) 70%, transparent);
+}
+
+@media (max-width: 767px) {
+  .photoColumn {
+    height: 168px;
+    min-height: 168px;
+  }
+
+  .overlay {
+    padding: 12px 14px 12px;
+  }
+
+  .name {
+    font-size: 1.15rem;
+  }
+
+  .specialisations {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 768px) {
+  .photoColumn {
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+  }
+
+  .photo,
+  .placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }

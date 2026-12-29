@@ -1,0 +1,288 @@
+.dock {
+  --dock-width: fit-content;
+  --dock-padding-y: 12px;
+  --dock-padding-x: 12px;
+  --dock-icon-size: 22px;
+  --dock-book-width: 26px;
+  --dock-book-height: 38px;
+  --dock-item-gap: 12px;
+  --dock-group-gap: 14px;
+  --dock-interest-width: 96px;
+  --dock-book-item-width: 108px;
+  --dock-label-size: 18px;
+  --dock-hover-lift: 8px;
+  --dock-hover-scale: 1.18;
+  --dock-neighbor-lift: 4px;
+  --dock-neighbor-scale: 1.08;
+  --dock-radius: 14px;
+  --dock-blur: 16px;
+  --dock-fill: color-mix(in srgb, var(--primitive-ink) 38%, transparent);
+  --dock-border: color-mix(in srgb, var(--color-on-beyond-contact) 16%, transparent);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border: 1px solid var(--dock-border);
+  border-radius: var(--dock-radius);
+  background-color: var(--dock-fill);
+  backdrop-filter: blur(var(--dock-blur)) saturate(130%);
+  -webkit-backdrop-filter: blur(var(--dock-blur)) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-on-beyond-contact) 12%, transparent),
+    0 8px 20px color-mix(in srgb, #000 18%, transparent);
+}
+
+:root.dark .dock {
+  --dock-fill: color-mix(in srgb, var(--primitive-dark-surface) 42%, transparent);
+}
+
+.dock::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: auto;
+  gap: var(--dock-group-gap);
+  width: max-content;
+  padding: calc(var(--dock-padding-y) + var(--dock-hover-lift) + 4px) var(--dock-padding-x) var(--dock-padding-y);
+  min-width: 0;
+}
+
+.layout[data-areas="both"] {
+  grid-template-columns: auto auto auto;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .dock {
+    --dock-width: fit-content;
+    --dock-padding-y: 14px;
+    --dock-padding-x: 14px;
+    --dock-icon-size: 24px;
+    --dock-book-width: 28px;
+    --dock-book-height: 40px;
+    --dock-item-gap: 14px;
+    --dock-group-gap: 16px;
+    --dock-interest-width: 108px;
+    --dock-book-item-width: 120px;
+    width: var(--dock-width);
+    overflow: visible;
+  }
+
+  .layout {
+    width: auto;
+    padding-top: calc(var(--dock-padding-y) + var(--dock-hover-lift));
+  }
+
+  .layout[data-areas="both"] {
+    grid-template-columns: auto auto auto;
+    align-items: stretch;
+  }
+}
+
+.area {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+}
+
+.categoryLabel {
+  flex: 0 0 var(--dock-label-size);
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-on-beyond-contact-muted);
+  white-space: nowrap;
+}
+
+.readingLabel {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2em;
+  white-space: nowrap;
+}
+
+.readingLabel span {
+  display: block;
+}
+
+.group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: var(--dock-item-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .group {
+    flex-wrap: wrap;
+  }
+}
+
+.divider {
+  width: 1px;
+  height: auto;
+  align-self: stretch;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in srgb, var(--color-on-beyond-contact) 32%, transparent) 12% 88%,
+    transparent
+  );
+}
+
+.item,
+.control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-on-beyond-contact);
+}
+
+.item {
+  flex: 0 0 auto;
+}
+
+.interest {
+  width: var(--dock-interest-width);
+}
+
+.bookItem {
+  width: var(--dock-book-item-width);
+}
+
+.control {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.control:hover {
+  color: var(--color-on-beyond-contact);
+}
+
+.control:focus-visible {
+  outline-offset: 3px;
+}
+
+.slot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: calc(var(--dock-book-height) + var(--dock-hover-lift));
+}
+
+.icon,
+.book {
+  transform-origin: 50% 100%;
+  transition: transform 180ms cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+.icon {
+  width: var(--dock-icon-size);
+  height: var(--dock-icon-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-beyond-contact);
+}
+
+.icon :global(svg) {
+  width: var(--dock-icon-size);
+  height: var(--dock-icon-size);
+}
+
+.item:hover .icon,
+.item:focus-within .icon,
+.control:hover .book,
+.control:focus-visible .book {
+  transform: translateY(calc(var(--dock-hover-lift) * -1)) scale(var(--dock-hover-scale));
+}
+
+.item:hover + .item .icon,
+.item:has(+ .item:hover) .icon,
+.item:hover + .item .book,
+.item:has(+ .item:hover) .book {
+  transform: translateY(calc(var(--dock-neighbor-lift) * -1)) scale(var(--dock-neighbor-scale));
+}
+
+.label,
+.bookTitle {
+  display: block;
+  max-width: 100%;
+  text-align: center;
+  text-wrap: balance;
+  font-family: var(--font-family-body);
+  font-size: var(--type-technical);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-label);
+  color: var(--color-on-beyond-contact);
+}
+
+.book {
+  display: block;
+  flex: none;
+  width: var(--dock-book-width);
+  height: var(--dock-book-height);
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.28));
+  --cover: color-mix(in srgb, var(--primitive-cream) 72%, var(--primitive-charcoal));
+}
+
+.bookCover {
+  fill: var(--cover);
+}
+
+.bookSpine {
+  fill: color-mix(in srgb, var(--cover) 72%, #000);
+}
+
+.bookDetail {
+  fill: var(--primitive-charcoal);
+}
+
+.bookPages {
+  fill: var(--primitive-ivory);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon,
+  .book {
+    transition: none;
+  }
+
+  .item:hover .icon,
+  .item:focus-within .icon,
+  .control:hover .book,
+  .control:focus-visible .book,
+  .item:hover + .item .icon,
+  .item:has(+ .item:hover) .icon,
+  .item:hover + .item .book,
+  .item:has(+ .item:hover) .book {
+    transform: none;
+  }
+}

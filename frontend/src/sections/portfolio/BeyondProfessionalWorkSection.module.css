@@ -6,11 +6,30 @@
 
 .experienceArea {
   position: relative;
+  display: flex;
+  flex-direction: column;
   padding-block: var(--section-padding-y);
+  overflow: hidden;
   background-color: var(--primitive-charcoal);
-  background-size: cover;
-  background-position: center 22%;
-  background-repeat: no-repeat;
+}
+
+.experiencePhoto {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+}
+
+/* Subtle black overlay across the photograph, matching the darkened Portfolio treatment. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgb(0 0 0 / 0.32);
+  pointer-events: none;
 }
 
 .experienceAreaPlain {
@@ -26,68 +45,26 @@
 @media (min-width: 768px) {
   .experienceArea {
     padding-block: var(--section-padding-y-desktop);
-    background-position: center 18%;
+  }
+
+  .experiencePhoto {
+    object-position: center 18%;
   }
 }
 
-@media (max-width: 767px) {
-  .experienceArea {
-    background-position: center 12%;
-  }
-}
-
-/* Neutral dark scrim over environmental photography for reliable WCAG AA contrast */
-.experienceScrimBase {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: color-mix(in srgb, var(--primitive-deep-charcoal) 48%, transparent);
-}
-
-.experienceScrim {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--primitive-deep-charcoal) 74%, transparent) 0%,
-    color-mix(in srgb, var(--primitive-deep-charcoal) 64%, transparent) 45%,
-    color-mix(in srgb, var(--primitive-deep-charcoal) 72%, transparent) 100%
-  );
-}
-
-:root.dark .experienceScrim {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--primitive-deep-charcoal) 78%, transparent) 0%,
-    color-mix(in srgb, var(--primitive-deep-charcoal) 68%, transparent) 45%,
-    color-mix(in srgb, var(--primitive-deep-charcoal) 76%, transparent) 100%
-  );
-}
-
-@media (max-width: 767px) {
-  .experienceScrim {
-    background: linear-gradient(
-      to top,
-      color-mix(in srgb, var(--primitive-deep-charcoal) 80%, transparent) 0%,
-      color-mix(in srgb, var(--primitive-deep-charcoal) 68%, transparent) 45%,
-      color-mix(in srgb, var(--primitive-deep-charcoal) 72%, transparent) 100%
-    );
-  }
-
-  :root.dark .experienceScrim {
-    background: linear-gradient(
-      to top,
-      color-mix(in srgb, var(--primitive-deep-charcoal) 84%, transparent) 0%,
-      color-mix(in srgb, var(--primitive-deep-charcoal) 72%, transparent) 45%,
-      color-mix(in srgb, var(--primitive-deep-charcoal) 76%, transparent) 100%
-    );
+@media (min-width: 1024px) {
+  .experiencePhoto {
+    object-position: center 22%;
   }
 }
 
 .experienceContainer {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
   /* Fixed light typography on photo area — same in Light and Dark theme */
   --experience-text-primary: var(--color-on-beyond-contact);
   --experience-text-secondary: var(--color-on-beyond-contact-muted);
@@ -118,51 +95,7 @@
   margin-bottom: var(--gap-desc-content);
 }
 
-.experienceStack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-major);
-}
-
-.readingInterestsRow {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--gap-major);
-  min-width: 0;
-}
-
-@media (min-width: 1024px) {
-  .readingInterestsRow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-  }
-}
-
-.experiencePanel {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-width: 0;
-  padding: var(--card-padding-mobile, 20px);
-  border-radius: var(--radius-lg);
-  border: 1px solid color-mix(in srgb, var(--experience-text-primary) 16%, transparent);
-  background: color-mix(in srgb, var(--primitive-ink) 64%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: var(--experience-text-primary);
-  --color-on-major-card: var(--experience-text-primary);
-  --color-on-major-card-muted: var(--experience-text-secondary);
-  --color-link-on-major-card: var(--experience-text-accent);
-  --color-emphasis-on-major-card: var(--experience-text-accent);
-  --border-major-card: color-mix(in srgb, var(--primitive-lighter-charcoal) 55%, transparent);
-}
-
-@media (min-width: 1024px) {
-  .experiencePanel {
-    padding: var(--card-padding-desktop, 24px);
-  }
-}
-
-:root.dark .experiencePanel {
-  background: color-mix(in srgb, var(--primitive-dark-surface) 66%, transparent);
+.dockSlot {
+  margin-top: auto;
+  padding-top: var(--gap-major);
 }

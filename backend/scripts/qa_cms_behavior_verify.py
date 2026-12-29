@@ -73,8 +73,6 @@ def main() -> int:
             body = beyond.json()
             if body.get("experience_background", {}).get("image_url") is None:
                 failures.append("beyond.experience_background missing")
-            if not body.get("contact_section_intro"):
-                failures.append("contact_section_intro missing")
             methods = body.get("contact", {}).get("methods") or []
             if not methods:
                 failures.append("contact methods empty")

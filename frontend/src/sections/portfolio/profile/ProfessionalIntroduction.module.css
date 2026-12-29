@@ -1,74 +1,52 @@
-.column {
+.story {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  gap: var(--gap-related);
-  padding: var(--card-padding-mobile, 20px);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-on-academic);
-  background: var(--surface-academic);
-  color: var(--color-on-academic);
-  --color-text-primary: var(--color-on-academic);
-  --color-text-secondary: var(--color-on-academic-muted);
-  --color-text-muted: var(--color-on-academic-muted);
-  --color-link: var(--color-link-on-major-card);
+  gap: var(--gap-desc-content);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
 }
 
-@media (min-width: 1024px) {
-  .column {
-    padding: var(--card-padding-desktop, 24px);
-  }
-}
-
-.column :global(.type-heading) {
-  color: var(--color-on-academic);
-}
-
-.editorial {
+.intro {
   display: flex;
   flex-direction: column;
   gap: var(--gap-heading-desc);
-  padding-bottom: var(--gap-heading-desc);
-  border-bottom: 1px solid var(--border-on-academic);
 }
 
 .headline {
   margin: 0;
+  max-width: 22ch;
 }
 
-.intro {
+.lead {
   margin: 0;
-  max-width: var(--width-prose, 65ch);
+  max-width: 62ch;
+  font-family: var(--font-family-body);
   font-size: var(--type-body);
   line-height: var(--leading-body);
-  color: var(--color-on-academic-muted);
+  color: var(--color-text-secondary);
 }
 
-.panel {
-  padding: 0;
-  border-radius: 0;
-  border: none;
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-related);
   background: transparent;
+  border: none;
+  padding: 0;
 }
 
-.panel + .panel {
-  padding-top: var(--gap-related);
-  border-top: 1px solid var(--border-on-academic);
-}
-
-.panelBody {
+.paragraph {
   margin: 0;
-  max-width: var(--width-prose, 65ch);
+  max-width: 68ch;
+  font-family: var(--font-family-body);
   font-size: var(--type-body);
   line-height: var(--leading-body);
-  color: var(--color-on-academic);
+  color: var(--color-text-primary);
 }
 
-.panelBody + .panelBody {
-  margin-top: var(--gap-heading-desc);
-}
-
-.panel :global(.type-heading) {
-  margin-bottom: var(--gap-heading-desc);
-  color: var(--color-on-academic);
+.paragraph + .paragraph {
+  padding-top: var(--gap-related);
+  border-top: 1px solid var(--color-border-subtle);
 }

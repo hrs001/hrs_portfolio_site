@@ -296,7 +296,7 @@ EXPECTED_SHEET_ORDER = list(SHEETS.keys())
 COLUMN_LISTS: dict[str, list[str]] = {
     "visibility_status": VISIBILITY,
     "section_id": ["hero", "profile", "journey", "work", "beyond", "contact"],
-    "list_key": ["currently_working_on", "ongoing_projects", "upcoming_projects"],
+    "list_key": ["currently_working_on", "upcoming_projects"],
     "media_id": ["portrait", "logo"],
     "component_id": ["resume", "social_links", "availability", "contact_cta"],
     "component_type": [

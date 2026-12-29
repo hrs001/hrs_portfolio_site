@@ -52,6 +52,10 @@ def test_profile_and_overview_are_distinct() -> None:
     assert "components" in profile
     assert "identity" in overview
     assert overview["identity"]["name"] == "Ada Lovelace"
+    assert overview["introduction"]["profile_content"] == "Unified profile story"
+    assert "professional_summary" not in overview["introduction"]
+    assert "about_me" not in overview["introduction"]
+    assert "ongoing_projects" not in overview["activity"]
 
 
 def test_featured_work_and_projects_are_distinct() -> None:

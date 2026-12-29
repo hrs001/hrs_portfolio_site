@@ -1,14 +1,12 @@
-import type {
-  BeyondContactInfo,
-  PersonalResourceItem,
-  SocialLinkItem,
-} from "@/types/beyond";
-import type { ProfileAvailabilityContent } from "@/types/profile";
+import { useState } from "react";
+import { Check, Copy, ExternalLink } from "lucide-react";
+import type { BeyondContactInfo, PersonalResourceItem, SocialLinkItem } from "@/types/beyond";
 import {
   resolveDirectContactMethods,
   sortResumeEntries,
   sortSocialLinks,
 } from "@/utils/beyondContactMethods";
+import { IconButton } from "@/components/ui/IconButton";
 import { ContactMethodIcon } from "./ContactMethodIcon";
 import { ContactForm } from "./ContactForm";
 import { ProfileLinkIcon } from "./ProfileLinkIcon";
@@ -18,16 +16,12 @@ type ContactConnectionSectionProps = {
   contact: BeyondContactInfo;
   socialLinks: SocialLinkItem[];
   resources: PersonalResourceItem[];
-  availability: ProfileAvailabilityContent | null;
-  contactSectionIntro?: string | null;
 };
 
 export function ContactConnectionSection({
   contact,
   socialLinks,
   resources,
-  availability,
-  contactSectionIntro,
 }: ContactConnectionSectionProps) {
   const directMethods = resolveDirectContactMethods(contact);
   const profiles = sortSocialLinks(socialLinks);
@@ -41,9 +35,6 @@ export function ContactConnectionSection({
           Contact &amp; Connection
         </h3>
       </header>
-      {contactSectionIntro?.trim() ? (
-        <p className={`type-body ${styles.intro}`}>{contactSectionIntro.trim()}</p>
-      ) : null}
 
       <div className={styles.layout}>
         <div className={styles.info}>
@@ -52,23 +43,8 @@ export function ContactConnectionSection({
               <p className={`type-label ${styles.groupTitle}`}>Direct Contact</p>
               <ul className={styles.methodList}>
                 {directMethods.map((method) => (
-                  <li key={method.id}>
-                    <a
-                      className={styles.methodLink}
-                      href={method.href}
-                      target={method.kind.toLowerCase() === "email" ? undefined : "_blank"}
-                      rel={
-                        method.kind.toLowerCase() === "email"
-                          ? undefined
-                          : "noopener noreferrer"
-                      }
-                    >
-                      <ContactMethodIcon kind={method.kind} />
-                      <span className={styles.methodCopy}>
-                        <span className={styles.methodLabel}>{method.label}</span>
-                        <span className={styles.methodValue}>{method.display}</span>
-                      </span>
-                    </a>
+                  <li key={method.id} className={styles.methodItem}>
+                    <DirectContactRow method={method} />
                   </li>
                 ))}
               </ul>
@@ -88,7 +64,13 @@ export function ContactConnectionSection({
                       rel="noopener noreferrer"
                     >
                       <ProfileLinkIcon platform={link.platform} />
-                      <span>{link.label}</span>
+                      <span className={styles.profileLabel}>{link.label}</span>
+                      <ExternalLink
+                        className={styles.externalIcon}
+                        size={14}
+                        aria-hidden
+                        strokeWidth={2}
+                      />
                     </a>
                   </li>
                 ))}
@@ -102,20 +84,18 @@ export function ContactConnectionSection({
               <ul className={styles.resumeList}>
                 {resumes.map((resume) => (
                   <li key={resume.id} className={styles.resumeItem}>
-                    <ResumeRow resume={resume} />
+                    <p className={styles.resumeTitle}>{resume.title}</p>
+                    <a
+                      className={styles.resumeAction}
+                      href={resume.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View Resume
+                    </a>
                   </li>
                 ))}
               </ul>
-            </div>
-          ) : null}
-
-          {availability ? (
-            <div className={styles.group}>
-              <p className={`type-label ${styles.groupTitle}`}>Availability</p>
-              <p className={styles.availabilityStatus}>{availability.status}</p>
-              {availability.detail ? (
-                <p className={styles.availabilityDetail}>{availability.detail}</p>
-              ) : null}
             </div>
           ) : null}
         </div>
@@ -128,24 +108,57 @@ export function ContactConnectionSection({
   );
 }
 
-function ResumeRow({ resume }: { resume: PersonalResourceItem }) {
+function DirectContactRow({
+  method,
+}: {
+  method: ReturnType<typeof resolveDirectContactMethods>[number];
+}) {
+  const kind = method.kind.toLowerCase();
+  const isEmail = kind === "email";
+  const canCopy = kind === "email" || kind === "phone" || kind === "whatsapp";
+
   return (
-    <>
-      <div className={styles.resumeMeta}>
-        <p className={styles.resumeTitle}>{resume.title}</p>
-        {resume.category ? <p className={styles.resumeCategory}>{resume.category}</p> : null}
-        {resume.description ? (
-          <p className={styles.resumeDesc}>{resume.description}</p>
-        ) : null}
-      </div>
+    <div className={styles.methodRow}>
       <a
-        className={styles.resumeAction}
-        href={resume.url}
-        target="_blank"
-        rel="noopener noreferrer"
+        className={styles.methodLink}
+        href={method.href}
+        target={isEmail ? undefined : "_blank"}
+        rel={isEmail ? undefined : "noopener noreferrer"}
       >
-        View Resume
+        <ContactMethodIcon kind={method.kind} />
+        <span className={styles.methodValue}>{method.display}</span>
       </a>
-    </>
+      {canCopy ? <CopyContactButton kind={kind} value={method.display} /> : null}
+    </div>
+  );
+}
+
+function copyActionLabel(kind: string, copied: boolean): string {
+  if (kind === "phone") return copied ? "Phone copied" : "Copy phone";
+  if (kind === "whatsapp") return copied ? "WhatsApp copied" : "Copy WhatsApp";
+  return copied ? "Email copied" : "Copy email";
+}
+
+function CopyContactButton({ kind, value }: { kind: string; value: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <IconButton
+      className={styles.copyButton}
+      label={copyActionLabel(kind, copied)}
+      onClick={() => void handleCopy()}
+    >
+      {copied ? <Check size={16} aria-hidden strokeWidth={2} /> : <Copy size={16} aria-hidden strokeWidth={2} />}
+    </IconButton>
   );
 }

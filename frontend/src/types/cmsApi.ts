@@ -49,12 +49,10 @@ export type ProfileOverviewContentApi = {
   introduction: {
     headline: string;
     introduction: string;
-    professional_summary: string;
-    about_me: string;
+    profile_content: string;
   };
   activity: {
     currently_working_on: ProfileActivityItemApi[];
-    ongoing_projects: ProfileActivityItemApi[];
     upcoming_projects: ProfileActivityItemApi[];
   };
   image: {

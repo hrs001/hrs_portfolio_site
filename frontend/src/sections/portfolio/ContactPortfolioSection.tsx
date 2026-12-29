@@ -3,7 +3,6 @@ import { CONTACT_SECTION_ID } from "@/config/contactSection";
 import { CmsSectionLoading } from "@/components/cms/CmsSectionLoading";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { useBeyondContent } from "@/hooks/useBeyondContent";
-import { resolveProfileConnections, useProfileConnections } from "@/hooks/useProfileConnections";
 import { isContentCacheNotReady } from "@/utils/cmsQuery";
 import { BeyondContactHealth } from "./beyond/BeyondContactHealth";
 import { ContactConnectionSection } from "./beyond/ContactConnectionSection";
@@ -12,10 +11,8 @@ import styles from "./ContactPortfolioSection.module.css";
 
 export function ContactPortfolioSection() {
   const beyond = useBeyondContent();
-  const profileQuery = useProfileConnections();
-  const profileAvailability = resolveProfileConnections(profileQuery).availability;
 
-  if ((beyond.isPending && !beyond.data) || (profileQuery.isPending && !profileQuery.data)) {
+  if (beyond.isPending && !beyond.data) {
     return (
       <section id={CONTACT_SECTION_ID} className={styles.section}>
         <CmsSectionLoading />
@@ -61,8 +58,6 @@ export function ContactPortfolioSection() {
           contact={data.contact}
           socialLinks={data.social_links}
           resources={data.personal_resources}
-          availability={profileAvailability}
-          contactSectionIntro={data.contact_section_intro}
         />
         <TerminalClosing content={data.terminal_closing} />
         <BeyondContactHealth />

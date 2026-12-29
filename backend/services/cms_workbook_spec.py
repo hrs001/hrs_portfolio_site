@@ -286,12 +286,10 @@ PROFILE_FIELD_KEYS = frozenset({
     "specialisations",
     "headline",
     "introduction",
-    "professional_summary",
-    "about_me",
+    "profile_content",
 })
 ACTIVITY_LIST_KEYS = frozenset({
     "currently_working_on",
-    "ongoing_projects",
     "upcoming_projects",
 })
 JOURNEY_INTRO_KEYS = frozenset({"professional", "academic", "technical"})

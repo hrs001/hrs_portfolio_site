@@ -1,48 +1,52 @@
-import { Badge } from "@/components/ui/Badge";
-import type { ProfileIdentityContent, ProfileImageConfig, ProfileLogoConfig } from "@/types/profile";
+import type {
+  ProfileAvailabilityContent,
+  ProfileIdentityContent,
+  ProfileImageConfig,
+} from "@/types/profile";
 import styles from "./ProfileIdentity.module.css";
 
 type ProfileIdentityProps = {
   identity: ProfileIdentityContent;
   image: ProfileImageConfig;
-  logo: ProfileLogoConfig;
+  availability: ProfileAvailabilityContent | null;
 };
 
-export function ProfileIdentity({ identity, image, logo }: ProfileIdentityProps) {
-  return (
-    <div className={styles.panel}>
-      <div className={styles.photoFrame}>
-        {image.src ? (
-          <img
-            className={styles.photo}
-            src={image.src}
-            alt={image.alt}
-            width={640}
-            height={800}
-            loading="lazy"
-            decoding="async"
-            style={{ objectPosition: image.objectPosition }}
-          />
-        ) : (
-          <div className={styles.placeholder} aria-hidden />
-        )}
-        {logo.src ? (
-          <img className={styles.logo} src={logo.src} alt={logo.alt} width={48} height={48} />
-        ) : null}
-      </div>
+export function ProfileIdentity({
+  identity,
+  image,
+  availability,
+}: ProfileIdentityProps) {
+  const objectPosition = image.objectPosition || "50% 12%";
 
-      <div className={styles.identity}>
-        <p className={`type-heading ${styles.name}`}>{identity.name}</p>
-        {identity.tagline ? <p className={styles.tagline}>{identity.tagline}</p> : null}
+  return (
+    <div className={styles.photoColumn}>
+      {image.src ? (
+        <img
+          className={styles.photo}
+          src={image.src}
+          alt={image.alt}
+          width={720}
+          height={960}
+          loading="lazy"
+          decoding="async"
+          style={{ objectPosition }}
+        />
+      ) : (
+        <div className={styles.placeholder} aria-hidden />
+      )}
+      <div className={styles.scrim} aria-hidden />
+      <div className={styles.overlay}>
+        {identity.name ? <p className={styles.name}>{identity.name}</p> : null}
+        {identity.tagline ? <p className={styles.role}>{identity.tagline}</p> : null}
         {identity.location ? <p className={styles.location}>{identity.location}</p> : null}
         {identity.specialisations.length > 0 ? (
-          <div className={styles.tags}>
-            {identity.specialisations.map((item) => (
-              <Badge key={item} accent="profile">
-                {item}
-              </Badge>
-            ))}
-          </div>
+          <p className={styles.specialisations}>{identity.specialisations.join(" · ")}</p>
+        ) : null}
+        {availability?.status ? (
+          <p className={styles.availability}>
+            <span className={styles.availabilityLabel}>Availability</span>
+            <span>{availability.status}</span>
+          </p>
         ) : null}
       </div>
     </div>

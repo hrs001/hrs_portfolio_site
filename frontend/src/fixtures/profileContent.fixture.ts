@@ -16,12 +16,10 @@ export const profileIdentityFixture: ProfileIdentityContent = {
 export const profileIntroductionFixture: ProfileIntroductionContent = {
   headline: "{{ professional headline }}",
   introduction: "{{ short professional introduction }}",
-  professionalSummary: "{{ professional summary paragraph }}",
-  aboutMe: "{{ detailed about me — longer form placeholder for API content. }}",
+  profileContent: "{{ unified profile content — replace via Google Sheets }}",
 };
 
 export const profileActivityFixture: ProfileActivityContent = {
   currentlyWorkingOn: [{ id: "c1", title: "{{ current focus }}", detail: "{{ detail }}" }],
-  ongoingProjects: [{ id: "o1", title: "{{ ongoing project }}" }],
   upcomingProjects: [{ id: "u1", title: "{{ upcoming project }}" }],
 };

@@ -63,8 +63,7 @@ def _minimal_valid_workbook() -> dict[str, CmsWorksheetData]:
         ("specialisations", "Math, Computing", "SHOW", "4"),
         ("headline", "Headline", "SHOW", "5"),
         ("introduction", "Intro", "SHOW", "6"),
-        ("professional_summary", "Summary", "SHOW", "7"),
-        ("about_me", "About", "SHOW", "8"),
+        ("profile_content", "Unified profile story", "SHOW", "7"),
     )
     data["profile_media"] = ws(
         CMS_REQUIRED_HEADERS["profile_media"],
@@ -207,6 +206,10 @@ def test_valid_complete_dataset() -> None:
     assert snap.hero.tagline == "Engineer"
     assert snap.profile_overview is not None
     assert snap.profile_overview.identity.location == "London"
+    assert snap.profile_overview.introduction.profile_content == "Unified profile story"
+    assert not hasattr(snap.profile_overview.introduction, "professional_summary")
+    assert not hasattr(snap.profile_overview.introduction, "about_me")
+    assert not hasattr(snap.profile_overview.activity, "ongoing_projects")
     assert snap.profile_components.social_links is not None
     assert len(snap.profile_components.social_links.items) == 1
     assert snap.featured_work is not None
@@ -218,13 +221,17 @@ def test_valid_complete_dataset() -> None:
     assert snap.journey is not None
     assert snap.beyond is not None
     assert snap.beyond.philosophy[0].body == "Plain text body"
-    assert snap.beyond.philosophy[0].image_alt == "Philosophy alt"
+    assert snap.beyond.philosophy[0].variant == "quote"
+    assert not hasattr(snap.beyond.philosophy[0], "image_alt")
+    assert not hasattr(snap.beyond.philosophy[0], "image_url")
+    assert not hasattr(snap.beyond.philosophy[0], "icon")
+    assert not hasattr(snap.beyond.philosophy[0], "title")
     assert snap.beyond.interests[0].image_alt == "Camera alt"
     assert snap.beyond.inspiration[0].cover_image_alt == "Book cover alt"
     assert len(snap.beyond_section_config) == 1
     assert snap.beyond_section_config[0].config_key == "experience_background_image"
     assert snap.beyond_section_config[0].image_url == "/images/beyond-backdrop.jpg"
-    assert snap.contact_section_intro == "Contact intro plain text"
+    assert not hasattr(snap, "contact_section_intro")
     assert snap.beyond.contact.methods[0].value == "ada@example.com"
 
 
@@ -509,3 +516,34 @@ def test_education_optional_end_date_may_be_empty() -> None:
     result = run_content_pipeline(raw)
     assert len(result.snapshot.journey.education) == 1
     assert result.snapshot.journey.education[0].end_date is None
+
+
+def test_obsolete_profile_fields_and_ongoing_projects_are_ignored() -> None:
+    raw = _minimal_valid_workbook()
+    raw["profile_fields"] = ws(
+        CMS_REQUIRED_HEADERS["profile_fields"],
+        ("name", "Ada Lovelace", "SHOW", "1"),
+        ("headline", "Headline", "SHOW", "5"),
+        ("introduction", "Intro", "SHOW", "6"),
+        ("profile_content", "Unified profile story", "SHOW", "7"),
+        ("professional_summary", "Old summary", "SHOW", "8"),
+        ("about_me", "Old about", "SHOW", "9"),
+    )
+    raw["profile_activity"] = ws(
+        CMS_REQUIRED_HEADERS["profile_activity"],
+        ("act-1", "currently_working_on", "CMS rebuild", "In progress", "SHOW", "1"),
+        ("act-2", "ongoing_projects", "Legacy ongoing", "Should be ignored", "SHOW", "2"),
+        ("act-3", "upcoming_projects", "Next launch", "Queued", "SHOW", "3"),
+    )
+    result = run_content_pipeline(raw)
+    assert result.ok is True
+    assert result.snapshot is not None
+    overview = result.snapshot.profile_overview
+    assert overview is not None
+    dumped = overview.model_dump()
+    assert dumped["introduction"]["profile_content"] == "Unified profile story"
+    assert "professional_summary" not in dumped["introduction"]
+    assert "about_me" not in dumped["introduction"]
+    assert "ongoing_projects" not in dumped["activity"]
+    assert [item["title"] for item in dumped["activity"]["currently_working_on"]] == ["CMS rebuild"]
+    assert [item["title"] for item in dumped["activity"]["upcoming_projects"]] == ["Next launch"]

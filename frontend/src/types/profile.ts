@@ -22,8 +22,7 @@ export type ProfileIdentityContent = {
 export type ProfileIntroductionContent = {
   headline: string;
   introduction: string;
-  professionalSummary: string;
-  aboutMe: string;
+  profileContent: string;
 };
 
 export type ProfileActivityItem = {
@@ -34,7 +33,6 @@ export type ProfileActivityItem = {
 
 export type ProfileActivityContent = {
   currentlyWorkingOn: ProfileActivityItem[];
-  ongoingProjects: ProfileActivityItem[];
   upcomingProjects: ProfileActivityItem[];
 };
 

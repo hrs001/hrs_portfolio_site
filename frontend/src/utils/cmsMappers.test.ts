@@ -35,20 +35,20 @@ describe("cmsMappers", () => {
       introduction: {
         headline: "H",
         introduction: "I",
-        professional_summary: "S",
-        about_me: "A",
+        profile_content: "Unified story",
       },
       activity: {
         currently_working_on: [{ id: "1", title: "Task", detail: null }],
-        ongoing_projects: [],
         upcoming_projects: [],
       },
       image: { src: null, alt: "", object_position: null },
       logo: { src: null, alt: "" },
     });
 
+    expect(mapped.identity.location).toBe("London");
+    expect(mapped.identity.specialisations).toEqual(["ML"]);
     expect(mapped.activity.currentlyWorkingOn).toHaveLength(1);
-    expect(mapped.introduction.professionalSummary).toBe("S");
+    expect(mapped.introduction.profileContent).toBe("Unified story");
   });
 
   it("maps featured work API rows", () => {

@@ -1,24 +1,12 @@
-import {
-  BookOpen,
-  Camera,
-  Compass,
-  Music,
-  type LucideIcon,
-} from "lucide-react";
-
-const iconMap: Record<string, LucideIcon> = {
-  camera: Camera,
-  music: Music,
-  "book-open": BookOpen,
-  compass: Compass,
-};
+import { resolveInterestIcon } from "@/utils/interestIcons";
 
 type InterestIconProps = {
-  name: string;
-  size?: number;
+  name: string | null;
+  title: string;
 };
 
-export function InterestIcon({ name, size = 22 }: InterestIconProps) {
-  const Icon = iconMap[name] ?? Compass;
-  return <Icon size={size} aria-hidden />;
+/** Matches the line style of `ContactMethodIcon`. Size is driven by CSS. */
+export function InterestIcon({ name, title }: InterestIconProps) {
+  const Icon = resolveInterestIcon(name, title);
+  return <Icon aria-hidden strokeWidth={1.75} />;
 }

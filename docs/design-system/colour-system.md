@@ -109,11 +109,11 @@ Used inside Profile columns, featured project cards, reading cards, interest til
 | Featured project cards | Ink + major border | Dark Surface | `--card-bg` → `--surface-major-card` | On-card link tokens |
 | Achievement metrics | Darker Orange | Lighter Orange | `--color-text-metric` | |
 | Certification verify link | Link tokens | Link tokens | `--color-link` | |
-| Philosophy quote bar | Orange accent | Orange accent | `--color-accent` | |
-| Interest icon badge | Accent text | Accent text | `--color-text-accent` | |
-| Reading / inspiration cards | Ink body | Dark Surface | `ReadingInspirationSection.module.css` | Major card |
-| Interest content tiles | Ink body | Dark Surface | `InterestsSection.module.css` | Major card |
-| Reading cover placeholders | Orange/Cream gradient | semantic mixes | `CoverImage.module.css` | Image area only |
+| Philosophy quote accent | Orange accent | Orange accent | `--color-accent` | Left vertical rule |
+| Philosophy quote panel | Hero dark scrim + warm wash | Hero dark scrim + warm wash | `PhilosophySection.module.css` | 105deg charcoal fade |
+| Interest icons | Cream monochrome | Cream monochrome | `BeyondDock.module.css` | Lucide line icons |
+| Beyond dock | Translucent Ink | Translucent Dark Surface | `BeyondDock.module.css` | Frosted content-sized dock |
+| Book illustrations | Single cream cover | Single cream cover | `BeyondDock.module.css` | Shared SVG for every entry |
 | Terminal window | Elevated + border; title bar orange tint | same | `--color-bg-elevated`, mixes | |
 | Contact inputs | Warm White | Dark Surface | `--input-bg`, `--input-text`, `--input-border` | |
 | Contact textarea | same as input | same | `--input-bg` in module | |

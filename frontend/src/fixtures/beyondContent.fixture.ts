@@ -7,22 +7,9 @@ export const beyondContentFixture: BeyondContent = {
     {
       id: "phil-quote-1",
       variant: "quote",
-      title: null,
       body: "{{ A personal belief or perspective placeholder — replace via Google Sheets. }}",
       emphasis: ["{{ emphasis }}"],
-      image_url: null,
-      icon: null,
       sort_order: 1,
-    },
-    {
-      id: "phil-principle-1",
-      variant: "principle",
-      title: "{{ Principle title }}",
-      body: "{{ Concise explanation of a personal principle. }}",
-      emphasis: [],
-      image_url: null,
-      icon: "compass",
-      sort_order: 2,
     },
   ],
   interests: [

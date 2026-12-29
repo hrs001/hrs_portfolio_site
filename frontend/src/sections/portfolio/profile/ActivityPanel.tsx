@@ -7,21 +7,20 @@ type ActivityPanelProps = {
 };
 
 export function ActivityPanel({ title, items }: ActivityPanelProps) {
+  const headingId = `activity-${title.replace(/\s+/g, "-").toLowerCase()}`;
+
   return (
-    <section className={styles.panel} aria-labelledby={`activity-${title.replace(/\s+/g, "-").toLowerCase()}`}>
-      <h3
-        id={`activity-${title.replace(/\s+/g, "-").toLowerCase()}`}
-        className={`type-heading ${styles.title}`}
-      >
+    <section className={styles.panel} aria-labelledby={headingId}>
+      <h3 id={headingId} className={styles.title}>
         {title}
       </h3>
       {items.length === 0 ? (
-        <p className={styles.empty}>—</p>
+        <p className={styles.empty}>No entries published yet.</p>
       ) : (
         <ul className={styles.list}>
           {items.map((item) => (
-            <li key={item.id}>
-              <p className={styles.itemTitle}>{item.title}</p>
+            <li key={item.id} className={styles.item}>
+              {item.title ? <p className={styles.itemTitle}>{item.title}</p> : null}
               {item.detail ? <p className={styles.itemDetail}>{item.detail}</p> : null}
             </li>
           ))}

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
+from urllib.parse import urlsplit
 
 from integrations.google_sheets_cms import CMS_WORKSHEET_NAMES, CmsWorksheetData
 from schemas.beyond import (
@@ -132,7 +133,7 @@ def run_content_pipeline(
     featured_work = _build_featured_work(ctx, sections.work)
     journey = _build_journey(ctx, sections.journey, projects)
     beyond_config = _build_beyond_section_config(ctx, sections.beyond)
-    beyond, contact_intro = _build_beyond_and_contact(ctx, sections, profile_components)
+    beyond = _build_beyond_and_contact(ctx, sections, profile_components)
 
     if any(i.severity == IssueSeverity.FATAL for i in ctx.issues):
         return ContentPipelineResult(ok=False, snapshot=None, issues=ctx.issues)
@@ -148,7 +149,6 @@ def run_content_pipeline(
         journey=journey,
         beyond=beyond,
         beyond_section_config=beyond_config,
-        contact_section_intro=contact_intro if sections.contact else None,
     )
     return ContentPipelineResult(ok=True, snapshot=snapshot, issues=ctx.issues)
 
@@ -415,8 +415,7 @@ def _build_profile_overview(ctx: _Ctx, profile_show: bool) -> ProfileOverviewCon
     introduction = ProfileIntroduction(
         headline=ctx.profile_fields.get("headline", "").strip(),
         introduction=ctx.profile_fields.get("introduction", "").strip(),
-        professional_summary=ctx.profile_fields.get("professional_summary", "").strip(),
-        about_me=ctx.profile_fields.get("about_me", "").strip(),
+        profile_content=ctx.profile_fields.get("profile_content", "").strip(),
     )
 
     activity_buckets: dict[str, list[tuple[int, ProfileActivityItem]]] = {
@@ -1459,11 +1458,43 @@ def _build_beyond_section_config(
     return items
 
 
+def _inspiration_issue(
+    ctx: _Ctx,
+    severity: IssueSeverity,
+    row_number: int,
+    field_name: str,
+    code: str,
+    message: str,
+) -> None:
+    ctx.issues.append(
+        ContentPipelineIssue(
+            severity=severity,
+            worksheet="beyond_inspiration",
+            row_number=row_number,
+            field=field_name,
+            code=code,
+            message=message,
+        )
+    )
+
+
+def _is_http_url(value: str) -> bool:
+    if not value.lower().startswith(("http://", "https://")):
+        return False
+    if any(ch.isspace() or ord(ch) < 32 for ch in value):
+        return False
+    try:
+        parts = urlsplit(value)
+    except ValueError:
+        return False
+    return parts.scheme in ("http", "https") and bool(parts.hostname)
+
+
 def _build_beyond_and_contact(
     ctx: _Ctx,
     sections: SectionVisibility,
     profile_components: ProfileComponents,
-) -> tuple[BeyondResponse | None, str | None]:
+) -> BeyondResponse | None:
     philosophy: list[PhilosophyItem] = []
     interests: list[InterestItem] = []
     inspiration: list[InspirationItem] = []
@@ -1493,6 +1524,8 @@ def _build_beyond_and_contact(
                     )
                 )
                 continue
+            if variant != "quote":
+                continue
             sort_order, _ = parse_int(
                 row.get("sort_order", ""),
                 worksheet="beyond_philosophy",
@@ -1503,13 +1536,9 @@ def _build_beyond_and_contact(
             philosophy.append(
                 PhilosophyItem(
                     id=row.get("id", "").strip(),
-                    variant=variant,  # type: ignore[arg-type]
-                    title=optional_str(row.get("title", "")),
+                    variant="quote",
                     body=row.get("body", "").strip(),
                     emphasis=split_csv(row.get("emphasis", "")),
-                    image_url=optional_str(row.get("image_url", "")),
-                    image_alt=optional_str(row.get("image_alt", "")),
-                    icon=optional_str(row.get("icon", "")),
                     sort_order=sort_order or 0,
                 )
             )
@@ -1571,17 +1600,51 @@ def _build_beyond_and_contact(
                 if issue:
                     ctx.issues.append(issue)
                 continue
-            sort_order, _ = parse_int(
+            title = row.get("title", "").strip()
+            if not title:
+                _inspiration_issue(
+                    ctx,
+                    IssueSeverity.ROW_SKIP,
+                    row_number,
+                    "title",
+                    "missing_title",
+                    "reading item title is empty",
+                )
+                continue
+            item_id = row.get("id", "").strip()
+            if item_id and not _track_id(ctx, "beyond_inspiration", "id", item_id, row_number):
+                continue
+            sort_order, so_issue = parse_int(
                 row.get("sort_order", ""),
                 worksheet="beyond_inspiration",
                 row_number=row_number,
                 field="sort_order",
                 required=False,
             )
+            if so_issue:
+                _inspiration_issue(
+                    ctx,
+                    IssueSeverity.WARNING,
+                    row_number,
+                    "sort_order",
+                    so_issue.code,
+                    so_issue.message,
+                )
+            url = optional_str(row.get("url", ""))
+            if url and not _is_http_url(url):
+                _inspiration_issue(
+                    ctx,
+                    IssueSeverity.WARNING,
+                    row_number,
+                    "url",
+                    "invalid_url",
+                    "reading item url must be an absolute http(s) URL; ignored",
+                )
+                url = None
             inspiration.append(
                 InspirationItem(
-                    id=row.get("id", "").strip(),
-                    title=row.get("title", "").strip(),
+                    id=item_id,
+                    title=title,
                     category=row.get("category", "").strip(),
                     attribution=optional_str(row.get("attribution", "")),
                     cover_image_url=optional_str(row.get("cover_image_url", "")),
@@ -1589,13 +1652,12 @@ def _build_beyond_and_contact(
                     display_cover_url=optional_str(row.get("display_cover_url", "")),
                     description=optional_str(row.get("description", "")),
                     reflection=optional_str(row.get("reflection", "")),
-                    url=optional_str(row.get("url", "")),
+                    url=url,
                     sort_order=sort_order or 0,
                 )
             )
         inspiration.sort(key=lambda item: item.sort_order)
 
-    contact_intro: str | None = None
     methods: list[ContactMethodItem] = []
     personal_resources: list[PersonalResourceItem] = []
     social_contact: list[SocialLinkItem] = []
@@ -1605,21 +1667,6 @@ def _build_beyond_and_contact(
     social_component_show = is_show(ctx.component_visibility.get("social_links"))
 
     if sections.contact:
-        for idx, row in enumerate(_sheet_rows(ctx, "contact_copy")):
-            row_number = _row_num(idx)
-            if row.get("copy_key", "").strip() != "section_intro":
-                continue
-            visibility, issue = parse_visibility(
-                row.get("visibility_status", ""),
-                worksheet="contact_copy",
-                row_number=row_number,
-            )
-            if issue:
-                ctx.issues.append(issue)
-                continue
-            if is_show(visibility):
-                contact_intro = row.get("body", "").strip() or None
-
         for idx, row in enumerate(_sheet_rows(ctx, "contact_methods")):
             row_number = _row_num(idx)
             visibility, issue = parse_visibility(
@@ -1728,17 +1775,14 @@ def _build_beyond_and_contact(
             )
 
     if not sections.beyond and not sections.contact:
-        return None, None
+        return None
 
-    return (
-        BeyondResponse(
-            philosophy=philosophy,
-            interests=interests,
-            inspiration=inspiration,
-            contact=BeyondContactInfo(email=email, methods=methods),
-            social_links=social_contact,
-            personal_resources=personal_resources,
-            terminal_closing=terminal,
-        ),
-        contact_intro,
+    return BeyondResponse(
+        philosophy=philosophy,
+        interests=interests,
+        inspiration=inspiration,
+        contact=BeyondContactInfo(email=email, methods=methods),
+        social_links=social_contact,
+        personal_resources=personal_resources,
+        terminal_closing=terminal,
     )

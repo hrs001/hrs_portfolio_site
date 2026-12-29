@@ -1,69 +1,51 @@
 import type { InspirationItem } from "@/types/beyond";
-import { CoverImage } from "./CoverImage";
-import styles from "./ReadingInspirationSection.module.css";
+import { bookAccessibleName, safeExternalUrl, sortByOrder } from "@/utils/beyondDock";
+import styles from "./BeyondDock.module.css";
+import { BookIllustration } from "./BookIllustration";
 
 type ReadingInspirationSectionProps = {
   items: InspirationItem[];
+  labelledBy: string;
 };
 
-export function ReadingInspirationSection({ items }: ReadingInspirationSectionProps) {
-  if (items.length === 0) return null;
+export function ReadingInspirationSection({ items, labelledBy }: ReadingInspirationSectionProps) {
+  const books = sortByOrder(items);
+  if (books.length === 0) return null;
 
   return (
-    <section className={styles.section} aria-labelledby="inspiration-heading">
-      <h3 id="inspiration-heading" className="type-heading">
-        Reading &amp; Inspiration
-      </h3>
-      <ul className={styles.shelf}>
-        {items.map((item) => {
-          const cover = item.display_cover_url ?? item.cover_image_url;
-          const coverAlt =
-            item.cover_image_alt?.trim() ||
-            (item.attribution
-              ? `Cover for ${item.title} by ${item.attribution}`
-              : `Visual for ${item.title}`);
-          const inner = (
-            <>
-              <div className={styles.coverFrame}>
-                <CoverImage
-                  src={cover}
-                  alt={coverAlt}
-                  category={item.category}
-                  className={styles.cover}
-                />
-              </div>
-              <div className={styles.meta}>
-                <p className={styles.category}>{item.category}</p>
-                <p className={styles.titleRow}>
-                  <span className={`type-heading ${styles.title}`}>{item.title}</span>
-                  {item.attribution ? (
-                    <span className={styles.attributionInline}>{item.attribution}</span>
-                  ) : null}
-                </p>
-                {item.description ? <p className={styles.description}>{item.description}</p> : null}
-                {item.reflection ? <p className={styles.reflection}>{item.reflection}</p> : null}
-              </div>
-            </>
-          );
+    <ul className={`${styles.group} ${styles.readingGroup}`} aria-labelledby={labelledBy}>
+      {books.map((item, index) => {
+        const href = safeExternalUrl(item.url);
+        const name = bookAccessibleName(item.title, item.attribution);
+        const inner = (
+          <>
+            <span className={styles.slot}>
+              <BookIllustration />
+            </span>
+            <span className={styles.bookTitle}>{item.title}</span>
+          </>
+        );
 
-          return (
-            <li key={item.id} className={styles.item}>
-              {item.url ? (
-                <a
-                  className={styles.itemLink}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {inner}
-                </a>
-              ) : (
-                <div className={styles.itemStatic}>{inner}</div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+        return (
+          <li key={`${item.id}-${index}`} className={`${styles.item} ${styles.bookItem}`}>
+            {href ? (
+              <a
+                className={styles.control}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${name} (opens in new tab)`}
+              >
+                {inner}
+              </a>
+            ) : (
+              <span className={styles.control} tabIndex={0} aria-label={name}>
+                {inner}
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }

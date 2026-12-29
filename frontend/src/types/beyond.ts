@@ -5,12 +5,8 @@ export type PhilosophyVariant = "quote" | "principle";
 export type PhilosophyItem = {
   id: string;
   variant: PhilosophyVariant;
-  title: string | null;
   body: string;
   emphasis: string[];
-  image_url: string | null;
-  image_alt?: string | null;
-  icon: string | null;
   sort_order: number;
 };
 
@@ -92,7 +88,6 @@ export type BeyondContent = {
   personal_resources: PersonalResourceItem[];
   terminal_closing: TerminalClosing;
   experience_background?: BeyondExperienceBackground | null;
-  contact_section_intro?: string | null;
 };
 
 export type ContactMessagePayload = {

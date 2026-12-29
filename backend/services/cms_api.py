@@ -194,12 +194,9 @@ def get_beyond(snapshot: CmsContentSnapshot) -> BeyondResponse | None:
         experience_background = _experience_background_from_config(
             snapshot.beyond_section_config,
         )
-    contact_section_intro = (
-        snapshot.contact_section_intro if snapshot.section_visibility.contact else None
-    )
     return base.model_copy(
         update={
             "experience_background": experience_background,
-            "contact_section_intro": contact_section_intro,
+            "philosophy": [item for item in base.philosophy if item.variant == "quote"],
         },
     )

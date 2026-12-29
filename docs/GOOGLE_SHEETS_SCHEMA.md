@@ -94,7 +94,7 @@ Dropdown on every visibility-controlled row:
 | --- | --- |
 | `visibility_status` (all CMS tabs) | `SHOW`, `HIDE`, `DRAFT` |
 | `sections.section_id` | `hero`, `profile`, `journey`, `work`, `beyond`, `contact` |
-| `profile_activity.list_key` | `currently_working_on`, `ongoing_projects`, `upcoming_projects` |
+| `profile_activity.list_key` | `currently_working_on`, `upcoming_projects` |
 | `profile_media.media_id` | `portrait`, `logo` |
 | `profile_components.component_id` | `resume`, `social_links`, `availability`, `contact_cta` |
 | `profile_components.component_type` | `ResumeButton`, `SocialLinks`, `AvailabilityIndicator`, `ContactCta` |
@@ -273,8 +273,8 @@ flowchart TB
 | 25 | `skills` | `id` | `id` R, `visibility_status` R, `name` R, `sort_order` R |
 | 26 | `beyond_section_config` | `config_key` | `config_key` R, `visibility_status` R, `image_url` R, `image_alt` R, `sort_order` R |
 | 27 | `beyond_philosophy` | `id` | `id` R, `visibility_status` R, `variant` R, `title` O, `body` R, `emphasis` O, `image_url` O, `image_alt` O, `icon` O, `sort_order` R |
-| 28 | `beyond_interests` | `interest_id` | `interest_id` R, `visibility_status` R, `title` R, `description` R, `image_url` O, `image_alt` O, `icon` R, `layout_variant` R, `sort_order` R |
-| 29 | `beyond_inspiration` | `id` | `id` R, `visibility_status` R, `title` R, `category` R, `attribution` O, `cover_image_url` O, `cover_image_alt` O, `display_cover_url` O, `description` O, `reflection` O, `url` O, `sort_order` R |
+| 28 | `beyond_interests` | `interest_id` | `interest_id` R, `visibility_status` R, `title` R, `description` O, `image_url` O, `image_alt` O, `icon` O, `layout_variant` O, `sort_order` R |
+| 29 | `beyond_inspiration` | `id` | `id` R, `visibility_status` R, `title` R, `category` O, `attribution` O, `cover_image_url` O, `cover_image_alt` O, `display_cover_url` O, `description` O, `reflection` O, `url` O, `sort_order` R |
 | 30 | `beyond_terminal` | `entry_id` | `entry_id` R, `visibility_status` R, `sign_off` R, `command_line` R, `sort_order` R |
 | 31 | `contact_copy` | `copy_key` | `copy_key` R, `visibility_status` R, `body` R, `sort_order` R |
 | 32 | `contact_methods` | `id` | `id` R, `visibility_status` R, `kind` R, `label` R, `value` R, `sort_order` R |
@@ -396,8 +396,7 @@ Canonical identity and Profile Overview copy. One row per `field_key`.
 | `specialisations` | Comma-separated → badges |
 | `headline` | Professional introduction headline |
 | `introduction` | Short intro paragraph |
-| `professional_summary` | Summary block |
-| `about_me` | Longer about copy |
+| `profile_content` | Unified Profile body copy (plain text; paragraphs separated by blank lines) |
 
 **Example**
 
@@ -408,6 +407,8 @@ Canonical identity and Profile Overview copy. One row per `field_key`.
 | location | India | SHOW | 3 |
 | specialisations | Machine Learning, Full-stack | SHOW | 4 |
 | headline | … | SHOW | 5 |
+| introduction | … | SHOW | 6 |
+| profile_content | … | SHOW | 7 |
 
 ---
 
@@ -416,7 +417,7 @@ Canonical identity and Profile Overview copy. One row per `field_key`.
 | Column | Required | Notes |
 | --- | --- | --- |
 | `entry_id` | yes | |
-| `list_key` | yes | `currently_working_on` \| `ongoing_projects` \| `upcoming_projects` |
+| `list_key` | yes | `currently_working_on` \| `upcoming_projects` |
 | `title` | yes | |
 | `detail` | no | |
 | `visibility_status` | yes | |
@@ -777,15 +778,15 @@ Replaces env-only `VITE_BEYOND_EXPERIENCE_IMAGE_SRC` when cache is live.
 | `id` | yes | |
 | `visibility_status` | yes | |
 | `variant` | yes | `quote` \| `principle` |
-| `title` | no | |
-| `body` | yes | **Plain text only (v1)** — no Markdown |
+| `title` | no | Retained in Sheets; not published |
+| `body` | yes | **Plain text only (v1)**: no Markdown |
 | `emphasis` | no | Comma-separated phrases |
-| `image_url` | no | |
-| `image_alt` | no | |
-| `icon` | no | Lucide name |
+| `image_url` | no | Retained in Sheets; quote and principle images are not displayed |
+| `image_alt` | no | Retained in Sheets; not published |
+| `icon` | no | Retained in Sheets; not published |
 | `sort_order` | yes | |
 
-→ `BeyondResponse.philosophy` (`backend/schemas/beyond.py`).
+→ `BeyondResponse.philosophy` (`backend/schemas/beyond.py`). The site shows a single quote: the `SHOW` row with `variant=quote` and the lowest `sort_order`. `principle` rows stay in the sheet and are omitted from the API, snapshot, and Beyond section.
 
 ---
 
@@ -795,32 +796,38 @@ Replaces env-only `VITE_BEYOND_EXPERIENCE_IMAGE_SRC` when cache is live.
 | --- | --- | --- |
 | `interest_id` | yes | |
 | `visibility_status` | yes | |
-| `title` | yes | |
-| `description` | yes | |
-| `image_url` | no | |
-| `image_alt` | no | |
-| `icon` | yes | Lucide name |
-| `layout_variant` | yes | `default` \| `wide` \| `tall` \| `feature` |
+| `title` | yes | Name shown under the icon |
+| `description` | no | Not displayed |
+| `image_url` | no | Not displayed |
+| `image_alt` | no | Not displayed |
+| `icon` | no | Lucide name (see below) |
+| `layout_variant` | no | Not used by the dock. Blank or `default` \| `wide` \| `tall` \| `feature`; other values skip the row |
 | `sort_order` | yes | |
+
+Supported `icon` names: `aperture`, `bike`, `book`, `book-open`, `bot`, `brain`, `brush`, `camera`, `chef-hat`, `chess-knight`, `clapperboard`, `code`, `coffee`, `compass`, `cpu`, `drama`, `dumbbell`, `feather`, `film`, `flask-conical`, `footprints`, `gamepad-2`, `globe`, `goal`, `graduation-cap`, `guitar`, `hand-heart`, `headphones`, `languages`, `leaf`, `lightbulb`, `mic`, `mountain`, `music`, `newspaper`, `palette`, `paw-print`, `pen-line`, `piano`, `plane`, `podcast`, `puzzle`, `rocket`, `sigma`, `sparkles`, `star`, `telescope`, `tent`, `terminal`, `trending-up`, `trophy`, `tv`, `waves`. If the value is blank or unrecognised, the site infers an icon from the title and otherwise uses `compass`. Keep every column header in the sheet even when cells are blank.
 
 ---
 
 ### `beyond_inspiration` (Level 3)
 
+Each `SHOW` row is one book in the Beyond dock, in ascending `sort_order`.
+
 | Column | Required | Notes |
 | --- | --- | --- |
-| `id` | yes | |
-| `visibility_status` | yes | |
-| `title` | yes | |
-| `category` | yes | e.g. `book`, `article` |
-| `attribution` | no | Author |
-| `cover_image_url` | no | |
-| `cover_image_alt` | no | |
-| `display_cover_url` | no | Optional override |
-| `description` | no | |
-| `reflection` | no | |
-| `url` | no | External link |
+| `id` | yes | Duplicate ids are skipped |
+| `visibility_status` | yes | `SHOW` \| `HIDE` \| `DRAFT` |
+| `title` | yes | Shown under the book icon. Blank titles are skipped |
+| `category` | no | Not displayed |
+| `attribution` | no | Author, shown under the title |
+| `cover_image_url` | no | Not displayed |
+| `cover_image_alt` | no | Not displayed |
+| `display_cover_url` | no | Not displayed |
+| `description` | no | Not displayed |
+| `reflection` | no | Not displayed |
+| `url` | no | Absolute `http(s)` link opened in a new tab. Other values are ignored; rows without a link are not clickable |
 | `sort_order` | yes | |
+
+Keep every column header in the sheet even when cells are blank.
 
 ---
 
@@ -842,11 +849,13 @@ Terminal block at bottom of Contact section (still gated by section `contact`).
 
 ### `contact_copy` (Level 3, section `contact`)
 
+The worksheet remains in the CMS workbook so existing sheet data is preserved. The Contact UI no longer displays a section intro, so this tab is not mapped into `GET /beyond` or the public snapshot.
+
 | Column | Required | Notes |
 | --- | --- | --- |
 | `copy_key` | yes | `section_intro` |
 | `visibility_status` | yes | |
-| `body` | yes | **Plain text only (v1)** — Contact section intro |
+| `body` | yes | **Plain text only (v1)** — retained sheet copy; not served on the Contact API |
 | `sort_order` | yes | |
 
 ---
@@ -887,9 +896,9 @@ Append-only; written by `POST /contact/messages` when `CONTACT_STORAGE_MODE=goog
 | Profile portrait | `profile_media` (`portrait`) | `image_url`, `image_alt`, `object_position` |
 | Profile logo | `profile_media` (`logo`) | `image_url`, `image_alt` |
 | Beyond section backdrop | `beyond_section_config` | `image_url`, `image_alt` |
-| Philosophy | `beyond_philosophy` | `image_url`, `image_alt` |
-| Interests | `beyond_interests` | `image_url`, `image_alt` |
-| Reading / inspiration | `beyond_inspiration` | `cover_image_url`, `cover_image_alt`, `display_cover_url` |
+| Philosophy (not displayed) | `beyond_philosophy` | `image_url`, `image_alt` |
+| Interests (not displayed) | `beyond_interests` | `image_url`, `image_alt` |
+| Reading / inspiration (not displayed) | `beyond_inspiration` | `cover_image_url`, `cover_image_alt`, `display_cover_url` |
 | Project thumbnail | `projects` | `thumbnail_url` (optional metadata) |
 | Resumes / PDFs | `personal_resources` | `url` (not an image cell) |
 

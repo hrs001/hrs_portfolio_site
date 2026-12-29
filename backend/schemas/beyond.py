@@ -6,12 +6,8 @@ from pydantic import BaseModel, Field
 class PhilosophyItem(BaseModel):
     id: str
     variant: Literal["quote", "principle"]
-    title: str | None = None
     body: str
     emphasis: list[str] = Field(default_factory=list)
-    image_url: str | None = None
-    image_alt: str | None = None
-    icon: str | None = None
     sort_order: int = 0
 
 
@@ -93,4 +89,3 @@ class BeyondResponse(BaseModel):
     personal_resources: list[PersonalResourceItem]
     terminal_closing: TerminalClosing
     experience_background: BeyondExperienceBackground | None = None
-    contact_section_intro: str | None = None

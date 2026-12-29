@@ -58,13 +58,11 @@ class ProfileIdentity(BaseModel):
 class ProfileIntroduction(BaseModel):
     headline: str = ""
     introduction: str = ""
-    professional_summary: str = ""
-    about_me: str = ""
+    profile_content: str = ""
 
 
 class ProfileActivityPanels(BaseModel):
     currently_working_on: list[ProfileActivityItem] = Field(default_factory=list)
-    ongoing_projects: list[ProfileActivityItem] = Field(default_factory=list)
     upcoming_projects: list[ProfileActivityItem] = Field(default_factory=list)
 
 
@@ -218,4 +216,3 @@ class CmsContentSnapshot(BaseModel):
     journey: JourneyContent | None = None
     beyond: BeyondResponse | None = None
     beyond_section_config: list[BeyondSectionConfigItem] = Field(default_factory=list)
-    contact_section_intro: str | None = None

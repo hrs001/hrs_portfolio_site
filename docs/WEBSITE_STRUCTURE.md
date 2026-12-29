@@ -25,8 +25,8 @@ Sections in **this order**:
 | 2 | `#profile` | Profile Overview |
 | 3 | `#journey` | Professional & Academic Journey |
 | 4 | `#work` | Featured Work & Impact |
-| 5 | `#beyond` | Beyond Professional Work (philosophy, reading, interests) |
-| 6 | `#contact` | Contact & Connection (form, direct/social links from Beyond API, availability from Profile API, terminal closing) |
+| 5 | `#beyond` | Beyond Professional Work (quote and a dock of interests and reading) |
+| 6 | `#contact` | Contact & Connection (form, direct/social links and resume library from Beyond API, terminal closing) |
 
 ### Featured Work
 
@@ -42,14 +42,22 @@ Sections in **this order**:
 
 ### Beyond
 
-- **`GET /api/v1/beyond`** snapshot (with fixture placeholder on load/error).
+- Content comes from the published CMS snapshot (`content.beyond`, same shape as **`GET /api/v1/beyond`**).
+- The section keeps the **Beyond** eyebrow and **Beyond Professional Work** heading.
+- One quote (first visible `quote` entry) sits above the dock, with a left accent line and the Hero dark-theme gradient. Quote images are not shown.
+- Interests and reading share one floating dock (`BeyondDock`) with dedicated **Interests** and **Reading & Inspiration** areas and vertical side labels.
+- Interests stay on the left and Reading & Inspiration on the right at every width, with a vertical divider and vertically rotated labels. The Reading label is two lines: **Reading &** / **Inspiration**.
+- On small screens the Dock scrolls horizontally inside its container so every interest and book stays in a single row.
+- Interests show a monochrome icon and name only.
+- Reading items show the same book icon, with title and author (`attribution`) underneath. Clicking opens the item's URL in a new tab.
+- The dock expands as interests or books are added. Desktop items wrap within the content width; mobile keeps a single horizontal row.
 
 ### Contact & Connection
 
 - Section id **`contact`** (`ContactPortfolioSection`).
 - Contact form → **`POST /api/v1/contact/messages`**.
 - Direct contact methods, “Find me online” social links, resume library → **`GET /api/v1/beyond`** (`contact`, `social_links`, `personal_resources`).
-- Professional availability → **`GET /api/v1/profile`** (`components.availability`), shared with profile snapshot / future Sheets cache.
+- Professional availability remains on **`GET /api/v1/profile`** (`components.availability`) for Profile. Contact no longer renders it.
 - Hero **Get in Touch** and header **Contact** smooth-scroll to `#contact`.
 
 ---

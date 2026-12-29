@@ -1,5 +1,9 @@
 import { Container } from "@/components/layout/Container";
 import { PROFILE_SECTION_ID } from "@/config/profile";
+import {
+  resolveProfileConnections,
+  useProfileConnections,
+} from "@/hooks/useProfileConnections";
 import type { ProfileOverviewData } from "@/types/profile";
 import { ActivityPanel } from "./profile/ActivityPanel";
 import { ProfessionalIntroduction } from "./profile/ProfessionalIntroduction";
@@ -11,6 +15,8 @@ export type ProfileOverviewSectionProps = {
 };
 
 export function ProfileOverviewSection({ data }: ProfileOverviewSectionProps) {
+  const connections = resolveProfileConnections(useProfileConnections());
+
   return (
     <section
       id={PROFILE_SECTION_ID}
@@ -19,29 +25,26 @@ export function ProfileOverviewSection({ data }: ProfileOverviewSectionProps) {
     >
       <div className={styles.inner}>
         <Container width="wide">
-          <header className={`type-section-intro ${styles.sectionHeader}`}>
-            <p className="type-label type-label--profile">Profile</p>
-            <h2 id="profile-overview-label" className="type-heading">
-              Profile Overview
-            </h2>
-          </header>
-
-          <div className={styles.grid}>
+          <div className={styles.layout}>
             <ProfileIdentity
               identity={data.identity}
               image={data.image}
-              logo={data.logo}
+              availability={connections.availability}
             />
 
-            <ProfessionalIntroduction content={data.introduction} />
+            <div className={styles.content}>
+              <ProfessionalIntroduction content={data.introduction} />
 
-            <div className={styles.activityStack}>
-              <ActivityPanel
-                title="Currently Working On"
-                items={data.activity.currentlyWorkingOn}
-              />
-              <ActivityPanel title="Ongoing Projects" items={data.activity.ongoingProjects} />
-              <ActivityPanel title="Upcoming Projects" items={data.activity.upcomingProjects} />
+              <div className={styles.activityPanel}>
+                <ActivityPanel
+                  title="Currently Working On"
+                  items={data.activity.currentlyWorkingOn}
+                />
+                <ActivityPanel
+                  title="Upcoming Projects"
+                  items={data.activity.upcomingProjects}
+                />
+              </div>
             </div>
           </div>
         </Container>
