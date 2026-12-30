@@ -2,12 +2,27 @@
   --detail-bg: var(--primitive-charcoal);
   --detail-hero-bg: var(--primitive-deep-charcoal);
   --detail-fg: var(--primitive-cream);
-  --detail-fg-muted: color-mix(in srgb, var(--primitive-cream) 74%, var(--primitive-charcoal));
+  --detail-fg-muted: var(--primitive-darker-cream);
   --detail-border: color-mix(in srgb, var(--primitive-cream) 14%, transparent);
   --detail-accent: var(--card-accent);
-  --detail-surface: color-mix(in srgb, var(--primitive-cream) 6%, var(--primitive-charcoal));
+  --detail-surface: color-mix(in srgb, var(--primitive-cream) 9%, var(--primitive-charcoal));
   --detail-heading-col: 27%;
   --detail-body-col: 73%;
+
+  /* Cinema shell: block page-theme text tokens from overriding on-dark copy */
+  --color-text-primary: var(--detail-fg);
+  --color-text-secondary: var(--detail-fg-muted);
+  --color-text-muted: var(--detail-fg-muted);
+  --color-text-description: var(--detail-fg-muted);
+  --color-text-link: var(--primitive-lighter-orange);
+  --color-link: var(--primitive-lighter-orange);
+  --color-link-hover: var(--detail-accent);
+  --color-text-metric: var(--detail-accent);
+  --card-role-title: var(--primitive-cream);
+  --card-role-body: var(--detail-fg);
+  --card-role-muted: var(--detail-fg-muted);
+  --card-role-metric: var(--detail-accent);
+  --card-role-category: var(--detail-fg-muted);
 
   min-width: 0;
   max-width: 100%;
@@ -15,6 +30,7 @@
   background: var(--detail-bg);
   border-radius: var(--radius-lg);
   overflow: hidden;
+  isolation: isolate;
 }
 
 :root.dark .root {
@@ -78,12 +94,12 @@
 
 .category {
   composes: card-type-category from global;
-  color: var(--detail-accent);
+  color: var(--detail-fg-muted);
 }
 
 .heroTitle {
   composes: card-type-hero-title from global;
-  color: var(--primitive-warm-white);
+  color: var(--primitive-cream);
 }
 
 .heroYear {
@@ -100,7 +116,7 @@
   font-family: var(--font-family-body);
   font-size: var(--type-body);
   line-height: var(--leading-body);
-  color: color-mix(in srgb, var(--primitive-warm-white) 88%, var(--detail-fg-muted));
+  color: var(--detail-fg);
 }
 
 /* —— Content sections —— */
@@ -167,7 +183,7 @@
   font-size: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
   font-weight: var(--font-weight-semibold);
   line-height: 1.25;
-  color: var(--primitive-warm-white);
+  color: var(--primitive-cream);
 }
 
 .prose {
@@ -175,7 +191,7 @@
   max-width: var(--width-prose, 65ch);
   font-size: var(--type-body);
   line-height: var(--leading-body);
-  color: var(--detail-fg-muted);
+  color: var(--detail-fg);
 }
 
 .factEmphasis {
@@ -356,8 +372,8 @@
 
 .metricCardHighlight {
   grid-column: 1 / -1;
-  border-style: dotted;
-  border-color: color-mix(in srgb, var(--detail-accent) 72%, var(--detail-border));
+  border-color: color-mix(in srgb, var(--detail-accent) 55%, var(--detail-border));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--detail-accent) 22%, transparent);
 }
 
 @media (min-width: 768px) {

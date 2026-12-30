@@ -14,8 +14,13 @@
   font-weight: var(--font-weight-regular);
   line-height: var(--leading-label);
   color: var(--tag-on-major-card-fg);
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
   cursor: default;
+  box-sizing: border-box;
   transition:
     color 0.15s ease,
     border-color 0.15s ease,

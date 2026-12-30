@@ -19,6 +19,9 @@
   margin: 0;
   padding: var(--space-2) var(--space-3) 0;
   color: var(--card-role-category, var(--color-on-major-card));
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .skillTags {
@@ -28,7 +31,11 @@
   align-content: flex-start;
   align-items: flex-start;
   padding: var(--space-2) var(--space-3) var(--space-3);
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .tabList {
@@ -117,10 +124,12 @@
     --skills-column-min: 10.5rem;
 
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--skills-column-min)), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--skills-column-min)), minmax(0, 1fr)));
     grid-auto-rows: auto;
     align-items: stretch;
     gap: 0;
+    width: 100%;
+    max-width: 100%;
     min-width: 0;
     border: 1px solid var(--tag-on-major-card-border);
     border-radius: var(--card-radius-nested);
@@ -131,10 +140,16 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
+    max-width: 100%;
     height: 100%;
+    overflow: hidden;
     border-right: 1px solid var(--tag-on-major-card-border);
     border-bottom: 1px solid var(--tag-on-major-card-border);
     box-sizing: border-box;
+  }
+
+  .desktopColumn:last-child {
+    border-right: none;
   }
 
   .desktopColumn .skillTags {

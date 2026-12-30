@@ -20,16 +20,17 @@
 
 @media (min-width: 768px) {
   .layout {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-5);
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.88fr);
+    column-gap: var(--space-6);
     row-gap: var(--gap-major);
+    align-items: start;
   }
 }
 
 .info {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-major);
+  gap: var(--space-5);
   min-width: 0;
 }
 
@@ -45,8 +46,12 @@
 }
 
 .groupTitle {
-  margin: 0 0 var(--gap-heading-desc);
+  margin: 0 0 var(--space-3);
   color: var(--color-on-beyond-contact-muted);
+}
+
+.group + .group {
+  margin-top: var(--space-1);
 }
 
 .methodList,
@@ -58,7 +63,9 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border-beyond-contact);
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--color-on-beyond-contact) 4%, var(--surface-beyond-contact));
+  overflow: hidden;
 }
 
 .methodItem + .methodItem,
@@ -71,8 +78,9 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  min-height: var(--touch-min);
-  padding: 0 var(--space-3);
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-3);
+  box-sizing: border-box;
 }
 
 .methodLink {
@@ -113,7 +121,7 @@
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
+  gap: var(--space-2) var(--space-3);
 }
 
 @media (min-width: 1024px) {
@@ -128,9 +136,9 @@
   align-items: center;
   gap: var(--space-2);
   width: 100%;
-  min-height: var(--touch-min);
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-md);
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-beyond-contact);
   color: var(--color-on-beyond-contact);
   background: color-mix(in srgb, var(--color-on-beyond-contact) 6%, var(--surface-beyond-contact));
@@ -142,9 +150,9 @@
 .profileLabel {
   flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: var(--leading-label);
 }
 
 .externalIcon {
@@ -162,8 +170,9 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2) var(--gap-related);
-  min-height: var(--touch-min);
+  min-height: 3rem;
   padding: var(--space-2) var(--space-3);
+  box-sizing: border-box;
 }
 
 .resumeTitle {
@@ -184,7 +193,7 @@
   min-height: 36px;
   padding: 0 var(--space-3);
   border: 1px solid var(--border-beyond-contact);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   font-size: var(--type-interactive);
   color: var(--color-link-beyond-contact);
   text-decoration: none;
