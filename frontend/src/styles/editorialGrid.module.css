@@ -1,10 +1,6 @@
 /**
- * Reusable Tall Vertical Rectangular Editorial Grid — Radial Grid Fade Only.
- *
- * - Cell geometry: var(--editorial-grid-cell-width) × var(--editorial-grid-cell-height) (responsive tokens)
- * - Radial section fade via CSS mask-image; terracotta grid-line highlight on desktop (editorialGridMagnetic.ts)
- * - Context-aware colour & opacity driven by section-level --editorial-grid-color and --editorial-grid-opacity
- * - Isolated z-index (-1) with pointer-events: none so cards, text, scrolling, and interactions remain unaffected
+ * Editorial grid surface marker — geometry from design tokens; lines drawn only by
+ * editorialGridMagnetic.ts (invisible by default, cursor-revealed on desktop).
  */
 
 .editorialGridSurface {
@@ -12,49 +8,10 @@
   isolation: isolate;
 }
 
+/* Permanent static grid removed — no background pattern by default. */
 .editorialGridSurface::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  --_editorial-grid-line: color-mix(
-    in srgb,
-    var(--editorial-grid-color) var(--editorial-grid-opacity),
-    transparent
-  );
-  background-image:
-    linear-gradient(to right, var(--_editorial-grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--_editorial-grid-line) 1px, transparent 1px);
-  background-size: var(--editorial-grid-cell-width) var(--editorial-grid-cell-height);
-  background-position: top center;
-  -webkit-mask-image: radial-gradient(
-    ellipse 82% 76% at 50% 46%,
-    #000 34%,
-    rgba(0, 0, 0, 0.55) 64%,
-    rgba(0, 0, 0, 0.12) 92%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 82% 76% at 50% 46%,
-    #000 34%,
-    rgba(0, 0, 0, 0.55) 64%,
-    rgba(0, 0, 0, 0.12) 92%,
-    transparent 100%
-  );
-}
-
-/**
- * Interactive cursor grid (canvas overlay). Static ::after hidden while canvas draws
- * the same geometry with terracotta line illumination only (editorialGridMagnetic.ts).
- */
-/**
- * Must not chain a local `.editorialGridSurface` hash here: composes on sections and
- * the TS import both load this file under different module hashes, so a hashed
- * selector would not match the class actually on the DOM.
- */
-:global(.editorialGridSurface--magnetic[class*="editorialGridSurface"])::after {
-  opacity: 0;
+  content: none;
+  display: none;
 }
 
 :global(.editorialGridMagneticCanvas) {
@@ -63,18 +20,4 @@
   z-index: -1;
   pointer-events: none;
   display: block;
-  -webkit-mask-image: radial-gradient(
-    ellipse 82% 76% at 50% 46%,
-    #000 34%,
-    rgba(0, 0, 0, 0.55) 64%,
-    rgba(0, 0, 0, 0.12) 92%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 82% 76% at 50% 46%,
-    #000 34%,
-    rgba(0, 0, 0, 0.55) 64%,
-    rgba(0, 0, 0, 0.12) 92%,
-    transparent 100%
-  );
 }
