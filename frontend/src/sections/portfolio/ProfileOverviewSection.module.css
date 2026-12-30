@@ -24,7 +24,7 @@
 }
 
 .activityPanel {
-  composes: card-glow-hover card-surface-primary from global;
+  composes: card-glow-hover card-surface-portfolio-ink from global;
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--gap-related);

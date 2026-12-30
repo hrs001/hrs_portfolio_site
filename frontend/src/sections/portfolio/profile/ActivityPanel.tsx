@@ -1,4 +1,5 @@
 import type { ProfileActivityItem } from "@/types/profile";
+import { renderActivityDetail } from "./activityDetailNumerics";
 import styles from "./ActivityPanel.module.css";
 
 type ActivityPanelProps = {
@@ -21,7 +22,11 @@ export function ActivityPanel({ title, items }: ActivityPanelProps) {
           {items.map((item) => (
             <li key={item.id} className={styles.item}>
               {item.title ? <p className={styles.itemTitle}>{item.title}</p> : null}
-              {item.detail ? <p className={styles.itemDetail}>{item.detail}</p> : null}
+              {item.detail ? (
+                <p className={styles.itemDetail}>
+                  {renderActivityDetail(item.detail, styles.detailMetric)}
+                </p>
+              ) : null}
             </li>
           ))}
         </ul>

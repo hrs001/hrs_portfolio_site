@@ -1,3 +1,7 @@
+.metric {
+  composes: card-ink-metric from global;
+}
+
 .tag {
   display: inline-flex;
   align-items: center;

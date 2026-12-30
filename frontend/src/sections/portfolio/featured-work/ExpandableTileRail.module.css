@@ -86,7 +86,7 @@
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
-  color: var(--card-role-metric, var(--color-emphasis-on-major-card));
+  color: var(--card-role-metric, var(--featured-work-card-metric));
   transition: font-size var(--rail-duration) var(--rail-ease);
 }
 
@@ -98,8 +98,9 @@
   color: var(--color-on-major-card);
 }
 
+.root[data-variant="achievement"] .tile[data-kind="figure"] .identifier,
 .root[data-variant="achievement"] .tile[data-kind="words"] .identifier {
-  color: var(--color-emphasis-on-major-card);
+  color: var(--card-role-metric, var(--featured-work-card-metric));
 }
 
 .suffix,

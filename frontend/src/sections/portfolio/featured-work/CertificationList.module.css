@@ -63,7 +63,7 @@
   font-size: clamp(1.3125rem, 0.5vw + 1.05rem, 1.5rem);
   font-weight: var(--font-weight-semibold);
   line-height: 1.2;
-  color: var(--color-emphasis-on-major-card);
+  color: var(--color-on-major-card);
 }
 
 .verify {

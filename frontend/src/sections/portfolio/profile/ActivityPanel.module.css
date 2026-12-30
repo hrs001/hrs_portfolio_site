@@ -52,6 +52,10 @@
   color: var(--card-role-body);
 }
 
+.detailMetric {
+  composes: card-ink-metric from global;
+}
+
 .empty {
   composes: card-type-metadata from global;
   margin: 0;

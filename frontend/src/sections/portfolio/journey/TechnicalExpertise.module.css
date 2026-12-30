@@ -18,7 +18,7 @@
   composes: card-type-category from global;
   margin: 0;
   padding: var(--space-2) var(--space-3) 0;
-  color: var(--card-role-category, var(--color-on-major-card-muted));
+  color: var(--card-role-category, var(--color-on-major-card));
 }
 
 .skillTags {

@@ -73,6 +73,12 @@ a:hover {
   border: 0;
 }
 
+/* Dark mode page canvas only — Normal Charcoal (#292524). Card/utility tokens unchanged. */
+:root.dark {
+  --color-canvas: #292524;
+  --color-bg-page: #292524;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,3 +1,4 @@
+import { renderActivityDetail } from "@/sections/portfolio/profile/activityDetailNumerics";
 import styles from "./SkillTag.module.css";
 
 type SkillTagProps = {
@@ -5,5 +6,11 @@ type SkillTagProps = {
 };
 
 export function SkillTag({ label }: SkillTagProps) {
-  return <span className={styles.tag}>{label}</span>;
+  const hasProgressPercent = /\d+(?:\.\d+)?%/.test(label);
+
+  return (
+    <span className={styles.tag}>
+      {hasProgressPercent ? renderActivityDetail(label, styles.metric) : label}
+    </span>
+  );
 }
