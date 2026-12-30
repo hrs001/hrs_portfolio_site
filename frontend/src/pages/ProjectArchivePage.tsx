@@ -74,6 +74,14 @@ export function ProjectArchivePage() {
 
   const showFilteredEmpty = projects.length > 0 && filteredProjects.length === 0;
 
+  const handleBackToProjects = () => {
+    setMobileTab("projects");
+    document.getElementById("archive-project-explorer")?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      block: "nearest",
+    });
+  };
+
   return (
     <div className={styles.archiveSurface}>
       <Container width="wide" className={styles.page}>
@@ -106,7 +114,7 @@ export function ProjectArchivePage() {
             <WorkspaceLoadingSkeleton isDesktop={isDesktop} />
           ) : isDesktop ? (
             <div className={styles.desktopLayout}>
-              <div className={styles.desktopExplorerColumn}>
+              <div id="archive-project-explorer" className={styles.desktopExplorerColumn}>
                 <ProjectExplorer
                   filteredProjects={filteredProjects}
                   selectedId={selectedId}
@@ -127,6 +135,7 @@ export function ProjectArchivePage() {
                 selected={selected}
                 contributionBullets={contributionBullets}
                 scrollClassName={styles.archiveScrollRegion}
+                onBackToProjects={handleBackToProjects}
               />
             </div>
           ) : (
@@ -177,6 +186,7 @@ export function ProjectArchivePage() {
                   showFilteredEmpty={showFilteredEmpty}
                   selected={selected}
                   contributionBullets={contributionBullets}
+                  onBackToProjects={handleBackToProjects}
                 />
               </div>
             </div>
@@ -193,6 +203,7 @@ type ArchiveOverviewPaneProps = {
   selected: ProjectPublic | null;
   contributionBullets: string[];
   scrollClassName?: string;
+  onBackToProjects?: () => void;
 };
 
 function ArchiveOverviewPane({
@@ -200,6 +211,7 @@ function ArchiveOverviewPane({
   selected,
   contributionBullets,
   scrollClassName,
+  onBackToProjects,
 }: ArchiveOverviewPaneProps) {
   const overviewScrollRef = useRef<HTMLDivElement>(null);
   const scrollClasses = scrollClassName
@@ -231,6 +243,7 @@ function ArchiveOverviewPane({
           <ProjectQuickOverview
             project={selected}
             contributionBullets={contributionBullets}
+            onBackToProjects={onBackToProjects}
           />
         ) : (
           <EmptyState title="No project selected" message="Choose a project from the explorer." />
