@@ -145,3 +145,47 @@
   font-size: var(--type-metadata);
   color: var(--color-text-muted);
 }
+
+/* Light mode — Ink card parity (Project Archive filter panel only) */
+:global(:root:not(.dark)) .panel {
+  background: #292923;
+  border-color: #57504c;
+  color: #f5e6cc;
+  --color-text-primary: #f5e6cc;
+  --color-text-secondary: #dcc7a7;
+  --color-text-muted: #dcc7a7;
+  --color-text-eyebrow: #f5e6cc;
+  --color-focus: #f97316;
+  --input-bg: color-mix(in srgb, #f5e6cc 8%, #292923);
+  --input-border: #57504c;
+  --input-text: #f5e6cc;
+}
+
+:global(:root:not(.dark)) .panel .clearButton {
+  color: #fdba74;
+}
+
+:global(:root:not(.dark)) .panel .clearButton:hover:not(:disabled) {
+  color: #f97316;
+}
+
+:global(:root:not(.dark)) .panel .searchClear:hover {
+  color: #f97316;
+}
+
+:global(:root:not(.dark)) .panel .filterChip {
+  border-color: #57504c;
+  background: color-mix(in srgb, #f5e6cc 10%, #292923);
+  color: #f5e6cc;
+}
+
+:global(:root:not(.dark)) .panel .filterChip:hover:not(:disabled) {
+  border-color: #f97316;
+  background: color-mix(in srgb, #f97316 18%, #292923);
+}
+
+:global(:root:not(.dark)) .panel .filterChip[aria-pressed="true"] {
+  border-color: #f97316;
+  background: color-mix(in srgb, #f97316 26%, #292923);
+  color: #f5e6cc;
+}

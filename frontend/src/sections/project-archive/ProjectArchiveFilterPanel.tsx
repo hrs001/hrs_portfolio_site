@@ -92,6 +92,7 @@ export function ProjectArchiveFilterPanel({
             categoryOptions.map((category) => (
               <FilterChip
                 key={category}
+                className={styles.filterChip}
                 selected={filters.categories.includes(category)}
                 onClick={() =>
                   onFiltersChange({
@@ -156,6 +157,7 @@ export function ProjectArchiveFilterPanel({
             visibleTechOptions.map((tech) => (
               <FilterChip
                 key={tech}
+                className={styles.filterChip}
                 selected={filters.technologies.includes(tech)}
                 onClick={() =>
                   onFiltersChange({
