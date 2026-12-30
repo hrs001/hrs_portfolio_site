@@ -1,5 +1,5 @@
 /**
- * Subtle magnetic cursor distortion for `.editorialGridSurface` decorative grids.
+ * Terracotta cursor glow + line illumination for `.editorialGridSurface` decorative grids.
  * Vanilla rAF driver — no React re-renders on pointer move.
  */
 
@@ -14,21 +14,23 @@ const CELL_W_VAR = "--editorial-grid-cell-width";
 const CELL_H_VAR = "--editorial-grid-cell-height";
 const GRID_COLOR_VAR = "--editorial-grid-color";
 const GRID_OPACITY_VAR = "--editorial-grid-opacity";
+const GLOW_COLOR_VAR = "--editorial-grid-glow-color";
+const GLOW_RADIUS_VAR = "--editorial-grid-glow-radius";
+const GLOW_PEAK_VAR = "--editorial-grid-glow-peak";
+const LINE_GLOW_RADIUS_VAR = "--editorial-grid-line-glow-radius";
+const LINE_GLOW_BOOST_VAR = "--editorial-grid-line-glow-boost";
 
-const ATTRACT_RADIUS = 150;
 const MAX_INFLUENCE = 1;
-const MAX_DISPLACE_PX = 12;
-const DISPLACE_INFLUENCE = 0.38;
-const LINE_STEP = 6;
-const POINTER_SMOOTH = 0.28;
-const INFLUENCE_SMOOTH = 0.18;
-/** Accent disc at the pointer (hidden by default; displacement tracking unchanged). */
-const SHOW_POINTER_ACCENT_DISC = false;
+const LINE_STEP = 8;
+const POINTER_SMOOTH = 0.26;
+const INFLUENCE_SMOOTH = 0.16;
 
 let running = false;
 let disabled = false;
 let rafId = 0;
 let colorProbe: HTMLDivElement | null = null;
+
+type Rgba = { r: number; g: number; b: number; a: number };
 
 type PointerState = {
   x: number;
@@ -45,6 +47,12 @@ type GridSurfaceState = {
   smoothY: number;
   influence: number;
   lineColor: string;
+  lineRgba: Rgba;
+  glowRgba: Rgba;
+  glowRadius: number;
+  glowPeak: number;
+  lineGlowRadius: number;
+  lineGlowBoost: number;
   cellW: number;
   cellH: number;
   width: number;
@@ -65,7 +73,7 @@ function isInteractionDisabled(): boolean {
   );
 }
 
-function resolveAccentColor(): string {
+function ensureColorProbe(): HTMLDivElement {
   if (!colorProbe) {
     colorProbe = document.createElement("div");
     colorProbe.style.position = "absolute";
@@ -73,34 +81,103 @@ function resolveAccentColor(): string {
     colorProbe.style.visibility = "hidden";
     document.body.appendChild(colorProbe);
   }
-  colorProbe.style.color = "var(--color-timeline-rail)";
-  return getComputedStyle(colorProbe).color || "rgb(194, 65, 12)";
+  return colorProbe;
+}
+
+function parseCssColor(cssColor: string): Rgba {
+  const probe = ensureColorProbe();
+  probe.style.color = cssColor;
+  const computed = getComputedStyle(probe).color;
+  const match = computed.match(
+    /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/,
+  );
+  if (!match) {
+    return { r: 217, g: 119, b: 87, a: 1 };
+  }
+  return {
+    r: Number(match[1]),
+    g: Number(match[2]),
+    b: Number(match[3]),
+    a: match[4] !== undefined ? Number(match[4]) : 1,
+  };
+}
+
+function rgbaToCss({ r, g, b, a }: Rgba): string {
+  return `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, ${a})`;
+}
+
+function mixRgba(base: Rgba, accent: Rgba, t: number): Rgba {
+  const clamped = Math.max(0, Math.min(1, t));
+  return {
+    r: base.r + (accent.r - base.r) * clamped,
+    g: base.g + (accent.g - base.g) * clamped,
+    b: base.b + (accent.b - base.b) * clamped,
+    a: base.a + (accent.a - base.a) * clamped,
+  };
+}
+
+function parsePercent(value: string, fallback: number): number {
+  const trimmed = value.trim();
+  if (!trimmed) return fallback;
+  if (trimmed.endsWith("%")) {
+    return Number.parseFloat(trimmed) / 100;
+  }
+  const n = Number.parseFloat(trimmed);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function parseLengthPx(value: string, fallback: number): number {
+  const n = Number.parseFloat(value);
+  return Number.isFinite(n) ? n : fallback;
 }
 
 function resolveLineColor(el: HTMLElement): string {
   const styles = getComputedStyle(el);
   const gridColor = styles.getPropertyValue(GRID_COLOR_VAR).trim() || "currentColor";
   const gridOpacity = styles.getPropertyValue(GRID_OPACITY_VAR).trim() || "11%";
-  if (!colorProbe) {
-    colorProbe = document.createElement("div");
-    colorProbe.style.position = "absolute";
-    colorProbe.style.pointerEvents = "none";
-    colorProbe.style.visibility = "hidden";
-    document.body.appendChild(colorProbe);
-  }
-  colorProbe.style.color = `color-mix(in srgb, ${gridColor} ${gridOpacity}, transparent)`;
-  const resolved = getComputedStyle(colorProbe).color;
+  const probe = ensureColorProbe();
+  probe.style.color = `color-mix(in srgb, ${gridColor} ${gridOpacity}, transparent)`;
+  const resolved = getComputedStyle(probe).color;
   if (!resolved || resolved === "rgba(0, 0, 0, 0)") {
     return getComputedStyle(el).color;
   }
   return resolved;
 }
 
-function readGridMetrics(el: HTMLElement): { cellW: number; cellH: number; lineColor: string } {
+function resolveGlowColor(): string {
   const root = getComputedStyle(document.documentElement);
-  const cellW = parseFloat(root.getPropertyValue(CELL_W_VAR)) || 32;
-  const cellH = parseFloat(root.getPropertyValue(CELL_H_VAR)) || 60;
-  return { cellW, cellH, lineColor: resolveLineColor(el) };
+  const glowColor = root.getPropertyValue(GLOW_COLOR_VAR).trim() || "var(--primitive-terracotta)";
+  const peak = root.getPropertyValue(GLOW_PEAK_VAR).trim() || "11%";
+  const probe = ensureColorProbe();
+  probe.style.color = `color-mix(in srgb, ${glowColor} ${peak}, transparent)`;
+  return getComputedStyle(probe).color;
+}
+
+function readGridMetrics(el: HTMLElement): {
+  cellW: number;
+  cellH: number;
+  lineColor: string;
+  glowRadius: number;
+  glowPeak: number;
+  lineGlowRadius: number;
+  lineGlowBoost: number;
+} {
+  const root = getComputedStyle(document.documentElement);
+  const cellW = parseLengthPx(root.getPropertyValue(CELL_W_VAR), 40);
+  const cellH = parseLengthPx(root.getPropertyValue(CELL_H_VAR), 75);
+  const glowRadius = parseLengthPx(root.getPropertyValue(GLOW_RADIUS_VAR), 240);
+  const glowPeak = parsePercent(root.getPropertyValue(GLOW_PEAK_VAR), 0.11);
+  const lineGlowRadius = parseLengthPx(root.getPropertyValue(LINE_GLOW_RADIUS_VAR), 200);
+  const lineGlowBoost = parsePercent(root.getPropertyValue(LINE_GLOW_BOOST_VAR), 0.72);
+  return {
+    cellW,
+    cellH,
+    lineColor: resolveLineColor(el),
+    glowRadius,
+    glowPeak,
+    lineGlowRadius,
+    lineGlowBoost,
+  };
 }
 
 function resizeSurface(state: GridSurfaceState): void {
@@ -121,84 +198,103 @@ function resizeSurface(state: GridSurfaceState): void {
   state.dirty = true;
 }
 
-function lineDisplacement(
+function lineGlowFalloff(
   px: number,
   py: number,
   cx: number,
   cy: number,
+  radius: number,
   influence: number,
-  axis: "x" | "y",
 ): number {
   if (influence <= 0.001) return 0;
-  const dx = cx - px;
-  const dy = cy - py;
-  const distance = Math.hypot(dx, dy);
-  if (distance >= ATTRACT_RADIUS) return 0;
-  const falloff = (1 - distance / ATTRACT_RADIUS) ** 2;
-  const strength = falloff * influence * DISPLACE_INFLUENCE;
-  const component = axis === "x" ? dx : dy;
-  const raw = component * strength;
-  const cap = MAX_DISPLACE_PX * falloff * influence;
-  return Math.sign(raw) * Math.min(Math.abs(raw), cap);
+  const distance = Math.hypot(cx - px, cy - py);
+  if (distance >= radius) return 0;
+  const t = 1 - distance / radius;
+  return t * t * influence;
 }
 
-function drawGrid(state: GridSurfaceState): void {
-  const { ctx, width, height, cellW, cellH, lineColor } = state;
-  const cx = state.smoothX;
-  const cy = state.smoothY;
-  const influence = state.influence;
+function drawBaseGrid(state: GridSurfaceState, cx: number, cy: number, influence: number): void {
+  const { ctx, width, height, cellW, cellH, lineColor, lineRgba, glowRgba, lineGlowRadius, lineGlowBoost } =
+    state;
 
-  ctx.clearRect(0, 0, width, height);
-
-  if (SHOW_POINTER_ACCENT_DISC && influence > 0.02 && state.pointer.active) {
-    const accent = resolveAccentColor();
-    ctx.save();
-    ctx.globalAlpha = 0.14 * influence;
-    ctx.fillStyle = accent;
-    ctx.beginPath();
-    ctx.arc(cx, cy, ATTRACT_RADIUS * 0.55, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  ctx.strokeStyle = lineColor;
   ctx.lineWidth = 1;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
 
   const centerX = width / 2;
   const startX = centerX - Math.ceil(width / 2 / cellW) * cellW;
-  for (let x = startX; x <= width + cellW; x += cellW) {
-    ctx.beginPath();
-    let moved = false;
-    for (let y = 0; y <= height; y += LINE_STEP) {
-      const ox = lineDisplacement(x, y, cx, cy, influence, "x");
-      const drawX = x + ox;
-      if (!moved) {
-        ctx.moveTo(drawX, y);
-        moved = true;
-      } else {
-        ctx.lineTo(drawX, y);
-      }
+
+  const strokeSegment = (x1: number, y1: number, x2: number, y2: number): void => {
+    const midX = (x1 + x2) / 2;
+    const midY = (y1 + y2) / 2;
+    const falloff = lineGlowFalloff(midX, midY, cx, cy, lineGlowRadius, influence);
+    const boost = falloff * lineGlowBoost;
+    if (boost > 0.004) {
+      const mixed = mixRgba(lineRgba, glowRgba, boost);
+      ctx.strokeStyle = rgbaToCss(mixed);
+    } else {
+      ctx.strokeStyle = lineColor;
     }
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
     ctx.stroke();
+  };
+
+  for (let x = startX; x <= width + cellW; x += cellW) {
+    for (let y = 0; y < height; y += LINE_STEP) {
+      const y2 = Math.min(y + LINE_STEP, height);
+      strokeSegment(x, y, x, y2);
+    }
+    if (height > 0) {
+      strokeSegment(x, height - 1, x, height);
+    }
   }
 
   for (let y = 0; y <= height + cellH; y += cellH) {
-    ctx.beginPath();
-    let moved = false;
-    for (let x = 0; x <= width; x += LINE_STEP) {
-      const oy = lineDisplacement(x, y, cx, cy, influence, "y");
-      const drawY = y + oy;
-      if (!moved) {
-        ctx.moveTo(x, drawY);
-        moved = true;
-      } else {
-        ctx.lineTo(x, drawY);
-      }
+    for (let x = 0; x < width; x += LINE_STEP) {
+      const x2 = Math.min(x + LINE_STEP, width);
+      strokeSegment(x, y, x2, y);
     }
-    ctx.stroke();
+    if (width > 0) {
+      strokeSegment(width - 1, y, width, y);
+    }
   }
+}
+
+function drawTerracottaGlow(state: GridSurfaceState): void {
+  const { ctx, width, height, smoothX: cx, smoothY: cy, influence, glowRgba, glowRadius, glowPeak } =
+    state;
+  if (influence <= 0.02) return;
+
+  const peakAlpha = glowRgba.a > 0 ? glowRgba.a : glowPeak;
+  const { r, g, b } = glowRgba;
+
+  const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, glowRadius);
+  gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${peakAlpha * 0.95 * influence})`);
+  gradient.addColorStop(0.28, `rgba(${r}, ${g}, ${b}, ${peakAlpha * 0.42 * influence})`);
+  gradient.addColorStop(0.58, `rgba(${r}, ${g}, ${b}, ${peakAlpha * 0.12 * influence})`);
+  gradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+  ctx.save();
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, width, height);
+  ctx.restore();
+}
+
+function drawGrid(state: GridSurfaceState): void {
+  const { ctx, width, height } = state;
+  const cx = state.smoothX;
+  const cy = state.smoothY;
+  const influence = state.influence;
+
+  ctx.clearRect(0, 0, width, height);
+
+  if (influence > 0.02 && state.pointer.active) {
+    drawTerracottaGlow(state);
+  }
+
+  drawBaseGrid(state, cx, cy, influence);
 }
 
 function stepSurface(state: GridSurfaceState): boolean {
@@ -287,10 +383,24 @@ function onPointerLeave(): void {
   ensureRunning();
 }
 
+function syncThemeMetrics(state: GridSurfaceState): void {
+  const metrics = readGridMetrics(state.el);
+  state.cellW = metrics.cellW;
+  state.cellH = metrics.cellH;
+  state.lineColor = metrics.lineColor;
+  state.lineRgba = parseCssColor(metrics.lineColor);
+  state.glowRgba = parseCssColor(resolveGlowColor());
+  state.glowRadius = metrics.glowRadius;
+  state.glowPeak = metrics.glowPeak;
+  state.lineGlowRadius = metrics.lineGlowRadius;
+  state.lineGlowBoost = metrics.lineGlowBoost;
+  state.dirty = true;
+}
+
 function attachSurface(el: HTMLElement): void {
   if (el.querySelector(`.${CANVAS_CLASS}`)) return;
 
-  const { cellW, cellH, lineColor } = readGridMetrics(el);
+  const metrics = readGridMetrics(el);
   const canvas = document.createElement("canvas");
   canvas.className = CANVAS_CLASS;
   canvas.setAttribute("aria-hidden", "true");
@@ -318,9 +428,15 @@ function attachSurface(el: HTMLElement): void {
     smoothX: 0,
     smoothY: 0,
     influence: 0,
-    lineColor,
-    cellW,
-    cellH,
+    lineColor: metrics.lineColor,
+    lineRgba: parseCssColor(metrics.lineColor),
+    glowRgba: parseCssColor(resolveGlowColor()),
+    glowRadius: metrics.glowRadius,
+    glowPeak: metrics.glowPeak,
+    lineGlowRadius: metrics.lineGlowRadius,
+    lineGlowBoost: metrics.lineGlowBoost,
+    cellW: metrics.cellW,
+    cellH: metrics.cellH,
     width: 0,
     height: 0,
     dpr: 1,
@@ -334,13 +450,10 @@ function attachSurface(el: HTMLElement): void {
   if (!resizeObserver) {
     resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
-        for (const state of surfaces) {
-          if (state.el === entry.target) {
-            const metrics = readGridMetrics(state.el);
-            state.cellW = metrics.cellW;
-            state.cellH = metrics.cellH;
-            state.lineColor = metrics.lineColor;
-            resizeSurface(state);
+        for (const surface of surfaces) {
+          if (surface.el === entry.target) {
+            syncThemeMetrics(surface);
+            resizeSurface(surface);
             ensureRunning();
           }
         }
@@ -396,8 +509,7 @@ function disableMagnetic(): void {
 
 function refreshThemeColors(): void {
   for (const state of surfaces) {
-    state.lineColor = resolveLineColor(state.el);
-    state.dirty = true;
+    syncThemeMetrics(state);
   }
   ensureRunning();
 }
