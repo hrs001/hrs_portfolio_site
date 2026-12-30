@@ -46,7 +46,7 @@
 }
 
 .groupTitle {
-  margin: 0 0 calc(var(--gap-heading-desc) + var(--space-2));
+  margin: 0 0 calc(var(--gap-heading-desc) + var(--space-4));
   color: var(--color-on-beyond-contact-muted);
 }
 

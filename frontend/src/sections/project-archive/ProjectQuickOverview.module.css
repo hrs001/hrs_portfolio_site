@@ -33,12 +33,13 @@
   isolation: isolate;
 }
 
-:root.dark .root {
-  --detail-bg: var(--primitive-dark-surface);
-  --detail-hero-bg: var(--primitive-deep-charcoal);
-  --detail-fg-muted: color-mix(in srgb, var(--primitive-darker-cream) 88%, var(--primitive-dark-surface));
+:global(:root.dark) .root {
+  --detail-bg: #35302d;
+  --detail-hero-bg: #1c1917;
+  --detail-fg-muted: color-mix(in srgb, var(--primitive-darker-cream) 88%, #35302d);
   --detail-border: color-mix(in srgb, var(--primitive-darker-cream) 18%, transparent);
-  --detail-surface: color-mix(in srgb, var(--primitive-cream) 6%, var(--primitive-dark-surface));
+  --detail-surface: color-mix(in srgb, var(--primitive-cream) 6%, #35302d);
+  background-color: #35302d;
 }
 
 /* —— Hero —— */
@@ -124,7 +125,9 @@
   display: flex;
   flex-direction: column;
   gap: 0;
+  flex: 1 1 auto;
   padding: var(--space-2) var(--card-padding-mobile, 20px) var(--space-4);
+  background-color: var(--detail-bg);
 }
 
 @media (min-width: 1024px) {

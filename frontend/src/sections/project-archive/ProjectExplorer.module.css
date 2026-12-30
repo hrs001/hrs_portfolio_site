@@ -41,6 +41,36 @@
   padding-inline: var(--space-3);
 }
 
+:global(:root:not(.dark)) .headerActions .filterButton {
+  border-color: var(--color-border-default);
+  background: #292923;
+  color: #f5e6cc;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+:global(:root:not(.dark)) .headerActions .filterButton:hover:not(:disabled) {
+  background: #f97316;
+  border-color: #f97316;
+  color: #292524;
+}
+
+:global(:root:not(.dark)) .headerActions .filterButton:focus-visible {
+  background: #f97316;
+  border-color: #f97316;
+  color: #292524;
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(:root:not(.dark)) .headerActions .filterButton {
+    transition: none;
+  }
+}
+
 .matchCount {
   margin: 0;
   display: flex;
