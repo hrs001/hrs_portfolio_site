@@ -15,7 +15,7 @@
   width: min(100%, 640px);
   max-height: min(90vh, 900px);
   overflow: auto;
-  border-radius: var(--radius-lg);
+  border-radius: var(--card-radius-outer);
   border: 1px solid var(--color-border-default);
   background: var(--color-bg-elevated);
   box-shadow: var(--shadow-md);

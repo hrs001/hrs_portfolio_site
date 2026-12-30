@@ -3,42 +3,51 @@
  */
 
 :root {
-  /* Standard Cream panels (utility surfaces) */
-  --palette-surface-fill-light: var(--primitive-cream);
-  --palette-text-on-surface-light: var(--primitive-charcoal);
-  --palette-text-on-surface-muted-light: var(--primitive-lighter-charcoal);
-  --palette-border-on-surface-light: var(--primitive-soft-border);
+  /* Standard utility panels */
+  --palette-surface-fill-light: var(--card-nested-bg);
+  --palette-text-on-surface-light: var(--card-on-neutral-fg-body);
+  --palette-text-on-surface-muted-light: var(--card-on-neutral-fg-muted);
+  --palette-border-on-surface-light: var(--card-on-neutral-border);
 
-  /* Major content cards — Ink (light) */
-  --palette-major-card-fill-light: var(--primitive-ink);
-  --palette-text-on-major-card-light: var(--primitive-cream);
-  --palette-text-on-major-card-muted-light: var(--primitive-darker-cream);
-  --palette-link-on-major-card-light: var(--primitive-lighter-orange);
-  --palette-emphasis-on-major-card-light: var(--primitive-lighter-orange);
-  --palette-border-on-major-card-light: color-mix(
-    in srgb,
-    var(--primitive-lighter-charcoal) 55%,
-    var(--primitive-ink)
-  );
+  /* Major (primary) content cards */
+  --palette-major-card-fill-light: var(--card-primary-bg);
+  --palette-text-on-major-card-light: var(--card-on-primary-fg-title);
+  --palette-text-on-major-card-muted-light: var(--card-on-primary-fg-muted);
+  --palette-link-on-major-card-light: var(--card-on-primary-fg-link);
+  --palette-emphasis-on-major-card-light: var(--card-on-primary-fg-emphasis);
+  --palette-border-on-major-card-light: var(--card-on-primary-border);
+
+  /* Secondary featured cards */
+  --palette-secondary-card-fill-light: var(--card-secondary-bg);
+  --palette-text-on-secondary-card-light: var(--card-on-secondary-fg-title);
+  --palette-text-on-secondary-card-muted-light: var(--card-on-secondary-fg-muted);
+  --palette-link-on-secondary-card-light: var(--card-on-secondary-fg-link);
+  --palette-emphasis-on-secondary-card-light: var(--card-on-secondary-fg-emphasis);
+  --palette-border-on-secondary-card-light: var(--card-on-secondary-border);
+
+  --palette-neutral-card-fill-light: var(--card-neutral-bg);
+  --palette-neutral-card-fill-dark: var(--card-neutral-bg);
 
   --palette-text-on-accent-fill: var(--primitive-charcoal);
 }
 
 :root.dark {
-  --palette-surface-fill-dark: var(--primitive-deep-charcoal);
-  --palette-text-on-surface-dark: var(--primitive-cream);
-  --palette-text-on-surface-muted-dark: var(--primitive-darker-cream);
-  --palette-border-on-surface-dark: var(--primitive-lighter-charcoal);
+  --palette-surface-fill-dark: var(--card-page-bg);
+  --palette-text-on-surface-dark: var(--card-on-neutral-fg-body);
+  --palette-text-on-surface-muted-dark: var(--card-on-neutral-fg-muted);
+  --palette-border-on-surface-dark: var(--card-on-neutral-border);
 
-  /* Major content cards — Dark Surface */
-  --palette-major-card-fill-dark: var(--primitive-dark-surface);
-  --palette-text-on-major-card-dark: var(--primitive-cream);
-  --palette-text-on-major-card-muted-dark: var(--primitive-darker-cream);
-  --palette-link-on-major-card-dark: var(--primitive-lighter-orange);
-  --palette-emphasis-on-major-card-dark: var(--primitive-lighter-orange);
-  --palette-border-on-major-card-dark: color-mix(
-    in srgb,
-    var(--primitive-lighter-charcoal) 70%,
-    var(--primitive-dark-surface)
-  );
+  --palette-major-card-fill-dark: var(--card-primary-bg);
+  --palette-text-on-major-card-dark: var(--card-on-primary-fg-title);
+  --palette-text-on-major-card-muted-dark: var(--card-on-primary-fg-muted);
+  --palette-link-on-major-card-dark: var(--card-on-primary-fg-link);
+  --palette-emphasis-on-major-card-dark: var(--card-on-primary-fg-emphasis);
+  --palette-border-on-major-card-dark: var(--card-on-primary-border);
+
+  --palette-secondary-card-fill-dark: var(--card-secondary-bg);
+  --palette-text-on-secondary-card-dark: var(--card-on-secondary-fg-title);
+  --palette-text-on-secondary-card-muted-dark: var(--card-on-secondary-fg-muted);
+  --palette-link-on-secondary-card-dark: var(--card-on-secondary-fg-link);
+  --palette-emphasis-on-secondary-card-dark: var(--card-on-secondary-fg-emphasis);
+  --palette-border-on-secondary-card-dark: var(--card-on-secondary-border);
 }

@@ -6,10 +6,10 @@
 :root {
   color-scheme: light;
 
-  --color-canvas: var(--primitive-ivory);
+  --color-canvas: var(--card-page-bg);
   --color-bg-page: var(--color-canvas);
   --color-bg-surface: var(--palette-surface-fill-light);
-  --color-bg-elevated: var(--primitive-warm-white);
+  --color-bg-elevated: var(--card-neutral-bg);
   --color-bg-subtle: var(--palette-surface-fill-light);
   --color-bg-highlight: color-mix(
     in srgb,
@@ -92,8 +92,19 @@
   --color-on-major-card: var(--palette-text-on-major-card-light);
   --color-on-major-card-muted: var(--palette-text-on-major-card-muted-light);
   --color-link-on-major-card: var(--palette-link-on-major-card-light);
-  --color-link-hover-on-major-card: var(--primitive-orange);
+  --color-link-hover-on-major-card: var(--card-on-primary-fg-link-hover);
   --color-emphasis-on-major-card: var(--palette-emphasis-on-major-card-light);
+
+  --surface-secondary-card: var(--palette-secondary-card-fill-light);
+  --border-secondary-card: var(--palette-border-on-secondary-card-light);
+  --color-on-secondary-card: var(--palette-text-on-secondary-card-light);
+  --color-on-secondary-card-muted: var(--palette-text-on-secondary-card-muted-light);
+  --color-link-on-secondary-card: var(--palette-link-on-secondary-card-light);
+  --color-link-hover-on-secondary-card: var(--card-on-secondary-fg-link-hover);
+  --color-emphasis-on-secondary-card: var(--palette-emphasis-on-secondary-card-light);
+
+  --surface-nested-card: var(--card-nested-bg);
+  --border-nested-card: var(--card-on-nested-border);
 
   /* Standard Cream utility panels */
   --surface-panel: var(--color-bg-surface);
@@ -108,12 +119,26 @@
   --surface-profile: var(--surface-major-card);
   --surface-profile-soft: var(--surface-major-card);
   --surface-projects: var(--surface-major-card);
-  --surface-projects-alt: var(--surface-major-card);
+  --surface-projects-alt: var(--surface-secondary-card);
   --surface-technical: transparent;
   --surface-highlight: transparent;
   --surface-achievements: transparent;
   --surface-forest: var(--primitive-orange);
   --surface-neutral: transparent;
+
+  --border-on-projects: var(--border-major-card);
+  --color-on-projects: var(--color-on-major-card);
+  --color-on-projects-muted: var(--color-on-major-card-muted);
+  --color-link-on-projects: var(--color-link-on-major-card);
+  --color-link-hover-on-projects: var(--color-link-hover-on-major-card);
+  --color-emphasis-on-projects: var(--color-emphasis-on-major-card);
+
+  --border-on-projects-alt: var(--border-secondary-card);
+  --color-on-projects-alt: var(--color-on-secondary-card);
+  --color-on-projects-alt-muted: var(--color-on-secondary-card-muted);
+  --color-link-on-projects-alt: var(--color-link-on-secondary-card);
+  --color-link-hover-on-projects-alt: var(--color-link-hover-on-secondary-card);
+  --color-emphasis-on-projects-alt: var(--color-emphasis-on-secondary-card);
 
   --color-on-identity: var(--color-on-major-card);
   --color-on-identity-muted: var(--color-on-major-card-muted);
@@ -132,8 +157,8 @@
   --border-on-highlight: var(--color-border-subtle);
 
   --surface-border-profile: var(--border-major-card);
-  --surface-border-projects: var(--color-border-default);
-  --surface-border-projects-alt: var(--color-border-default);
+  --surface-border-projects: var(--border-on-projects);
+  --surface-border-projects-alt: var(--border-on-projects-alt);
   --surface-border-achievements: var(--color-border-subtle);
   --surface-border-technical: var(--color-border-subtle);
 
@@ -200,10 +225,10 @@
 :root.dark {
   color-scheme: dark;
 
-  --color-canvas: var(--primitive-charcoal);
+  --color-canvas: var(--card-page-bg);
   --color-bg-page: var(--color-canvas);
   --color-bg-surface: var(--palette-surface-fill-dark);
-  --color-bg-elevated: var(--primitive-dark-surface);
+  --color-bg-elevated: var(--card-neutral-bg);
   --color-bg-subtle: var(--palette-surface-fill-dark);
   --color-bg-highlight: color-mix(
     in srgb,
@@ -280,8 +305,19 @@
   --color-on-major-card: var(--palette-text-on-major-card-dark);
   --color-on-major-card-muted: var(--palette-text-on-major-card-muted-dark);
   --color-link-on-major-card: var(--palette-link-on-major-card-dark);
-  --color-link-hover-on-major-card: var(--primitive-orange);
+  --color-link-hover-on-major-card: var(--card-on-primary-fg-link-hover);
   --color-emphasis-on-major-card: var(--palette-emphasis-on-major-card-dark);
+
+  --surface-secondary-card: var(--palette-secondary-card-fill-dark);
+  --border-secondary-card: var(--palette-border-on-secondary-card-dark);
+  --color-on-secondary-card: var(--palette-text-on-secondary-card-dark);
+  --color-on-secondary-card-muted: var(--palette-text-on-secondary-card-muted-dark);
+  --color-link-on-secondary-card: var(--palette-link-on-secondary-card-dark);
+  --color-link-hover-on-secondary-card: var(--card-on-secondary-fg-link-hover);
+  --color-emphasis-on-secondary-card: var(--palette-emphasis-on-secondary-card-dark);
+
+  --surface-nested-card: var(--card-nested-bg);
+  --border-nested-card: var(--card-on-nested-border);
 
   --surface-panel: var(--color-bg-surface);
   --surface-panel-border: var(--color-border-default);
@@ -294,12 +330,26 @@
   --surface-profile: var(--surface-major-card);
   --surface-profile-soft: var(--surface-major-card);
   --surface-projects: var(--surface-major-card);
-  --surface-projects-alt: var(--surface-major-card);
+  --surface-projects-alt: var(--surface-secondary-card);
   --surface-technical: transparent;
   --surface-highlight: transparent;
   --surface-achievements: transparent;
   --surface-forest: var(--primitive-orange);
   --surface-neutral: transparent;
+
+  --border-on-projects: var(--border-major-card);
+  --color-on-projects: var(--color-on-major-card);
+  --color-on-projects-muted: var(--color-on-major-card-muted);
+  --color-link-on-projects: var(--color-link-on-major-card);
+  --color-link-hover-on-projects: var(--color-link-hover-on-major-card);
+  --color-emphasis-on-projects: var(--color-emphasis-on-major-card);
+
+  --border-on-projects-alt: var(--border-secondary-card);
+  --color-on-projects-alt: var(--color-on-secondary-card);
+  --color-on-projects-alt-muted: var(--color-on-secondary-card-muted);
+  --color-link-on-projects-alt: var(--color-link-on-secondary-card);
+  --color-link-hover-on-projects-alt: var(--color-link-hover-on-secondary-card);
+  --color-emphasis-on-projects-alt: var(--color-emphasis-on-secondary-card);
 
   --color-on-identity: var(--color-on-major-card);
   --color-on-identity-muted: var(--color-on-major-card-muted);
@@ -318,8 +368,8 @@
   --border-on-highlight: var(--color-border-subtle);
 
   --surface-border-profile: var(--border-major-card);
-  --surface-border-projects: var(--color-border-default);
-  --surface-border-projects-alt: var(--color-border-default);
+  --surface-border-projects: var(--border-on-projects);
+  --surface-border-projects-alt: var(--border-on-projects-alt);
   --surface-border-achievements: var(--color-border-subtle);
   --surface-border-technical: var(--color-border-subtle);
 

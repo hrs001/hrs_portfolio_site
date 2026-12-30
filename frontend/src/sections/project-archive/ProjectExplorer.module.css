@@ -120,26 +120,22 @@
 }
 
 .rowActive {
-  border-left-color: var(--primitive-terracotta);
-  background: color-mix(in srgb, var(--primitive-terracotta) 9%, var(--color-bg-page));
+  border-left-color: var(--card-accent);
+  background: color-mix(in srgb, var(--card-accent) 9%, var(--color-bg-page));
 }
 
 .rowActive:hover {
-  background: color-mix(in srgb, var(--primitive-terracotta) 11%, var(--color-bg-page));
+  background: color-mix(in srgb, var(--card-accent) 11%, var(--color-bg-page));
 }
 
 .rowCategory {
-  font-family: var(--font-family-mono);
+  composes: card-type-category from global;
   font-size: var(--type-metadata);
-  font-weight: 500;
-  line-height: 1.25;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-text-muted);
 }
 
 .rowActive .rowCategory {
-  color: color-mix(in srgb, var(--color-text-muted) 88%, var(--primitive-terracotta));
+  color: color-mix(in srgb, var(--color-text-muted) 88%, var(--card-accent));
 }
 
 .rowTitle {
@@ -192,7 +188,7 @@
   }
 
   .rowActive {
-    background: color-mix(in srgb, var(--primitive-terracotta) 12%, var(--color-bg-page));
+    background: color-mix(in srgb, var(--card-accent) 12%, var(--color-bg-page));
   }
 }
 

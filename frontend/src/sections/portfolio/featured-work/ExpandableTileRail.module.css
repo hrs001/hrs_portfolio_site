@@ -30,12 +30,10 @@
 }
 
 .tile {
-  composes: card-glow-hover from global;
+  composes: card-glow-hover card-surface-primary from global;
   min-width: 0;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-major-card);
-  background: var(--surface-major-card);
-  color: var(--color-on-major-card);
+  border-radius: var(--card-radius-outer);
+  border: var(--card-border-width) solid var(--card-surface-border);
   --color-text-primary: var(--color-on-major-card);
   --color-text-secondary: var(--color-on-major-card-muted);
   --color-text-muted: var(--color-on-major-card-muted);
@@ -83,14 +81,12 @@
 }
 
 .identifier {
-  font-family: var(--font-family-display);
-  font-size: var(--id-size);
-  font-weight: var(--font-weight-semibold);
+  composes: card-type-tile-identifier from global;
   font-variant-numeric: lining-nums;
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
-  color: var(--color-emphasis-on-major-card);
+  color: var(--card-role-metric, var(--color-emphasis-on-major-card));
   transition: font-size var(--rail-duration) var(--rail-ease);
 }
 
@@ -133,11 +129,7 @@
 }
 
 .title {
-  font-family: var(--font-family-display);
-  font-size: var(--type-h3);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--leading-h3);
-  color: var(--color-on-major-card);
+  composes: card-type-entity-title from global;
 }
 
 .scroller:focus-visible,

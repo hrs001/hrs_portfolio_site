@@ -6,7 +6,7 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-lg);
+  border-radius: var(--card-radius-outer);
   border: 1px solid var(--color-border-subtle);
   background: color-mix(in srgb, var(--color-bg-surface) 70%, transparent);
 }

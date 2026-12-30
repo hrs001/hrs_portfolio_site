@@ -4,7 +4,7 @@
   --detail-fg: var(--primitive-cream);
   --detail-fg-muted: color-mix(in srgb, var(--primitive-cream) 74%, var(--primitive-charcoal));
   --detail-border: color-mix(in srgb, var(--primitive-cream) 14%, transparent);
-  --detail-accent: var(--primitive-terracotta);
+  --detail-accent: var(--card-accent);
   --detail-surface: color-mix(in srgb, var(--primitive-cream) 6%, var(--primitive-charcoal));
   --detail-heading-col: 27%;
   --detail-body-col: 73%;
@@ -77,21 +77,12 @@
 }
 
 .category {
-  font-family: var(--font-family-mono);
-  font-size: var(--type-metadata);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  composes: card-type-category from global;
   color: var(--detail-accent);
 }
 
 .heroTitle {
-  margin: 0;
-  font-family: var(--font-family-display);
-  font-size: clamp(1.65rem, 1.4vw + 1.2rem, 2.35rem);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  composes: card-type-hero-title from global;
   color: var(--primitive-warm-white);
 }
 
@@ -280,7 +271,7 @@
   align-items: center;
   padding: 5px 12px;
   border: 1px solid var(--detail-border);
-  border-radius: 999px;
+  border-radius: var(--card-radius-pill);
   background: color-mix(in srgb, var(--detail-surface) 80%, transparent);
   font-family: var(--font-family-mono);
   font-size: var(--type-metadata);
@@ -318,7 +309,7 @@
   min-height: 100%;
   padding: var(--space-3);
   border: 1px solid var(--detail-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--card-radius-nested);
   background: var(--detail-surface);
 }
 
@@ -359,7 +350,7 @@
   min-height: 5.5rem;
   padding: var(--space-3);
   border: 1px solid var(--detail-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--card-radius-nested);
   background: var(--detail-surface);
 }
 
@@ -376,11 +367,8 @@
 }
 
 .metricValue {
+  composes: card-type-metric-display from global;
   margin: 0;
-  font-family: var(--font-family-display);
-  font-size: clamp(1.65rem, 1vw + 1.25rem, 2.25rem);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.05;
   color: var(--detail-accent);
 }
 

@@ -6,17 +6,12 @@
 
 .panel + .panel {
   padding-top: var(--gap-related);
-  border-top: 1px solid color-mix(in srgb, var(--primitive-cream) 18%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--card-role-muted) 22%, transparent);
 }
 
 .title {
+  composes: card-type-field-label from global;
   margin: 0 0 10px;
-  font-family: var(--font-family-mono);
-  font-size: var(--type-label);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--primitive-cream) 78%, transparent);
 }
 
 .list {
@@ -30,7 +25,7 @@
 .item + .item {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid color-mix(in srgb, var(--primitive-cream) 12%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--card-role-muted) 14%, transparent);
 }
 
 .itemTitle,
@@ -39,34 +34,30 @@
 }
 
 .itemTitle {
+  composes: card-type-description from global;
   margin: 0;
-  font-family: var(--font-family-body);
-  font-size: var(--type-body);
   font-weight: var(--font-weight-medium);
-  line-height: var(--leading-body);
-  color: var(--primitive-warm-white);
+  color: var(--card-role-body);
 }
 
 .itemDetail {
+  composes: card-type-supporting from global;
   margin: 4px 0 0;
-  font-family: var(--font-family-body);
-  font-size: var(--type-secondary);
-  line-height: var(--leading-secondary);
-  color: color-mix(in srgb, var(--primitive-cream) 74%, transparent);
 }
 
 .item:not(:has(.itemTitle)) .itemDetail {
   margin-top: 0;
   font-size: var(--type-body);
   line-height: var(--leading-body);
-  color: var(--primitive-warm-white);
+  color: var(--card-role-body);
 }
 
 .empty {
+  composes: card-type-metadata from global;
   margin: 0;
-  font-family: var(--font-family-mono);
-  font-size: var(--type-label);
-  color: color-mix(in srgb, var(--primitive-cream) 62%, transparent);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--card-role-muted);
 }
 
 @media (min-width: 768px) {
@@ -74,6 +65,6 @@
     padding-top: 0;
     padding-left: var(--gap-major);
     border-top: none;
-    border-left: 1px solid color-mix(in srgb, var(--primitive-cream) 18%, transparent);
+    border-left: 1px solid color-mix(in srgb, var(--card-role-muted) 22%, transparent);
   }
 }

@@ -18,7 +18,7 @@
   --dock-hover-scale: 1.18;
   --dock-neighbor-lift: 4px;
   --dock-neighbor-scale: 1.08;
-  --dock-radius: 14px;
+  --dock-radius: var(--card-radius-dock);
   --dock-blur: 16px;
   --dock-fill: color-mix(in srgb, var(--primitive-ink) 38%, transparent);
   --dock-border: color-mix(in srgb, var(--color-on-beyond-contact) 16%, transparent);

@@ -3,7 +3,7 @@
   --card-elevation-shadow: var(--shadow-sm);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--card-radius-outer);
   box-shadow: var(--shadow-sm);
   padding: var(--space-4);
 }

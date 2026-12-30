@@ -1,9 +1,8 @@
 .root {
-  composes: card-glow-hover from global;
-  padding: var(--space-4);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-surface);
+  composes: card-glow-hover card-surface-neutral from global;
+  padding: var(--card-padding-md);
+  border: var(--card-border-width) solid var(--card-surface-border);
+  border-radius: var(--card-radius-outer);
 }
 
 .title {

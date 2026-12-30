@@ -139,11 +139,8 @@
 }
 
 .projectTitle {
+  composes: card-type-entity-subtitle from global;
   margin: 0;
-  font-family: var(--font-family-display);
-  font-size: var(--type-heading-sm, var(--type-heading));
-  line-height: var(--leading-heading);
-  font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
 }
 
@@ -187,13 +184,11 @@
 }
 
 .techTag {
+  composes: card-type-tag from global;
   display: inline-flex;
   padding: 2px 8px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--card-radius-control);
   border: 1px solid var(--color-border-subtle);
-  font-family: var(--font-family-mono);
-  font-size: var(--type-metadata);
-  line-height: var(--leading-label);
   color: var(--color-text-secondary);
 }
 

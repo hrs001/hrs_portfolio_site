@@ -1,8 +1,10 @@
 @import "./fonts.css";
 @import "./tokens/primitives.css";
+@import "./tokens/card-system.css";
 @import "./tokens/palette-variants.css";
 @import "./tokens/semantic.css";
 @import "./tokens/components.css";
 @import "./typography.css";
+@import "./cardTypography.css";
 @import "./cardGlowHover.css";
 @import "./global.css";

@@ -1,13 +1,12 @@
 .panel {
-  composes: card-glow-hover from global;
+  composes: card-glow-hover card-surface-neutral from global;
   --card-elevation-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-3);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border-subtle);
-  background: color-mix(in srgb, var(--color-bg-surface) 70%, var(--color-bg-page));
+  padding: var(--card-padding-nested-lg);
+  border-radius: var(--card-radius-nested);
+  border: var(--card-border-width) solid var(--card-surface-border);
   box-shadow: var(--shadow-sm);
 }
 

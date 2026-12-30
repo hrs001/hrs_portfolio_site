@@ -1,0 +1,154 @@
+/**
+ * Semantic card typography — use inside .card-surface-* scopes for role colours.
+ */
+
+.card-type-entity-title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--type-h3);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-h3);
+  letter-spacing: -0.01em;
+  color: var(--card-role-title, var(--color-text-primary));
+}
+
+.card-type-entity-subtitle {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: clamp(1.0625rem, 0.25vw + 1rem, 1.1875rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.25;
+  color: var(--card-role-title-secondary, var(--color-text-accent));
+}
+
+.card-type-category {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--card-role-category, var(--color-text-muted));
+}
+
+.card-type-section-heading {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.25;
+  color: var(--card-role-title, var(--color-text-primary));
+}
+
+.card-type-description {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-body);
+  letter-spacing: 0.01em;
+  color: var(--card-role-muted, var(--color-text-secondary));
+}
+
+.card-type-supporting {
+  margin: 0;
+  font-family: var(--font-family-body);
+  font-size: var(--type-secondary);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-secondary);
+  letter-spacing: 0.01em;
+  color: var(--card-role-muted, var(--color-text-secondary));
+}
+
+.card-type-field-label {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--card-role-label, var(--color-text-muted));
+}
+
+.card-type-metadata {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--card-role-metadata, var(--color-text-muted));
+}
+
+.card-type-metric {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--type-heading);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-heading);
+  color: var(--card-role-metric, var(--color-text-metric));
+}
+
+.card-type-metric-display {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: clamp(1.65rem, 1vw + 1.25rem, 2.25rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.05;
+  color: var(--card-role-metric, var(--color-text-metric));
+}
+
+.card-type-tag {
+  font-family: var(--font-family-mono);
+  font-size: var(--type-metadata);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-label);
+  letter-spacing: 0.02em;
+}
+
+.card-type-status {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-label);
+  letter-spacing: 0.04em;
+  color: var(--card-role-status, var(--color-text-muted));
+}
+
+.card-type-action {
+  font-family: var(--font-family-body);
+  font-size: var(--type-interactive);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-interactive);
+  letter-spacing: 0.02em;
+  color: var(--card-role-link, var(--color-link));
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.card-type-action:hover {
+  color: var(--card-role-link-hover, var(--color-link-hover));
+}
+
+.card-type-tile-identifier {
+  font-family: var(--font-family-display);
+  font-size: var(--id-size, var(--type-h3));
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--card-role-title, var(--color-on-major-card));
+}
+
+.card-type-hero-title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: clamp(1.65rem, 1.4vw + 1.2rem, 2.35rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--card-role-title, var(--color-text-primary));
+}

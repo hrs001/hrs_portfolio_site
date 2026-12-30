@@ -1,0 +1,234 @@
+/**
+ * Unified card design system — surfaces, geometry, glow, semantic foreground roles.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Page */
+  --card-page-bg: #f8f5ee;
+
+  /* Surfaces */
+  --card-primary-bg: #292923;
+  --card-secondary-bg: #d97757;
+  --card-neutral-bg: #ffffff;
+  --card-nested-bg: #f0ebe2;
+  --card-immersive-bg: #1c1917;
+  --card-accent: #f97316;
+
+  /* Text on primary (ink / deep terracotta) */
+  --card-on-primary-fg-title: #f5e6cc;
+  --card-on-primary-fg-body: #f5e6cc;
+  --card-on-primary-fg-muted: #dcc7a7;
+  --card-on-primary-fg-label: #dcc7a7;
+  --card-on-primary-fg-category: #dcc7a7;
+  --card-on-primary-fg-metadata: #dcc7a7;
+  --card-on-primary-fg-metric: #f97316;
+  --card-on-primary-fg-emphasis: #fdba74;
+  --card-on-primary-fg-link: #fdba74;
+  --card-on-primary-fg-link-hover: #f97316;
+  --card-on-primary-fg-status: #dcc7a7;
+  --card-on-primary-fg-icon: #f97316;
+
+  /* Text on secondary (terracotta / orange) */
+  --card-on-secondary-fg-title: #292923;
+  --card-on-secondary-fg-body: #292923;
+  --card-on-secondary-fg-muted: #494039;
+  --card-on-secondary-fg-label: #494039;
+  --card-on-secondary-fg-category: #494039;
+  --card-on-secondary-fg-metadata: #494039;
+  --card-on-secondary-fg-metric: #1c1917;
+  --card-on-secondary-fg-emphasis: #1c1917;
+  --card-on-secondary-fg-link: #1c1917;
+  --card-on-secondary-fg-link-hover: #292524;
+  --card-on-secondary-fg-status: #494039;
+  --card-on-secondary-fg-icon: #1c1917;
+
+  /* Text on neutral (white / charcoal card on page) */
+  --card-on-neutral-fg-title: #292524;
+  --card-on-neutral-fg-body: #292524;
+  --card-on-neutral-fg-muted: #57504c;
+  --card-on-neutral-fg-label: #57504c;
+  --card-on-neutral-fg-category: #57504c;
+  --card-on-neutral-fg-metadata: #57504c;
+  --card-on-neutral-fg-metric: #c2410c;
+  --card-on-neutral-fg-emphasis: #c2410c;
+  --card-on-neutral-fg-link: #c2410c;
+  --card-on-neutral-fg-link-hover: #f97316;
+  --card-on-neutral-fg-status: #57504c;
+  --card-on-neutral-fg-icon: #f97316;
+
+  /* Borders */
+  --card-on-primary-border: color-mix(in srgb, #57504c 55%, #292923);
+  --card-on-secondary-border: color-mix(in srgb, #494039 35%, #d97757);
+  --card-on-neutral-border: #ded1be;
+  --card-on-nested-border: color-mix(in srgb, #57504c 28%, #f0ebe2);
+
+  /* Geometry */
+  --card-radius-outer: 16px;
+  --card-radius-nested: 10px;
+  --card-radius-control: 6px;
+  --card-radius-dock: 14px;
+  --card-radius-pill: 999px;
+  --card-padding-md: 20px;
+  --card-padding-lg: 24px;
+  --card-padding-nested: 12px;
+  --card-padding-nested-lg: 16px;
+  --card-border-width: 1px;
+
+  /* Glow — orange */
+  --card-glow-color: #f97316;
+  --card-glow-opacity-rest: 0;
+  --card-glow-opacity-hover: 22%;
+  --card-glow-blur: 24px;
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  --card-page-bg: #1c1917;
+
+  --card-primary-bg: #713d30;
+  --card-secondary-bg: #f97316;
+  --card-neutral-bg: #292524;
+  --card-nested-bg: #35302d;
+
+  --card-on-primary-fg-title: #ffffff;
+  --card-on-primary-fg-body: #ffffff;
+  --card-on-primary-fg-muted: #f5d9ca;
+  --card-on-primary-fg-label: #f5d9ca;
+  --card-on-primary-fg-category: #f5d9ca;
+  --card-on-primary-fg-metadata: #f5d9ca;
+  --card-on-primary-fg-metric: #f97316;
+  --card-on-primary-fg-emphasis: #fdba74;
+  --card-on-primary-fg-link: #fdba74;
+  --card-on-primary-fg-link-hover: #f97316;
+  --card-on-primary-fg-status: #f5d9ca;
+  --card-on-primary-fg-icon: #f97316;
+
+  --card-on-secondary-fg-title: #1c1917;
+  --card-on-secondary-fg-body: #1c1917;
+  --card-on-secondary-fg-muted: #292524;
+  --card-on-secondary-fg-label: #292524;
+  --card-on-secondary-fg-category: #292524;
+  --card-on-secondary-fg-metadata: #292524;
+  --card-on-secondary-fg-metric: #1c1917;
+  --card-on-secondary-fg-emphasis: #1c1917;
+  --card-on-secondary-fg-link: #1c1917;
+  --card-on-secondary-fg-link-hover: #292524;
+  --card-on-secondary-fg-status: #292524;
+  --card-on-secondary-fg-icon: #1c1917;
+
+  --card-on-neutral-fg-title: #f5e6cc;
+  --card-on-neutral-fg-body: #f5e6cc;
+  --card-on-neutral-fg-muted: #dcc7a7;
+  --card-on-neutral-fg-label: #dcc7a7;
+  --card-on-neutral-fg-category: #dcc7a7;
+  --card-on-neutral-fg-metadata: #dcc7a7;
+  --card-on-neutral-fg-metric: #fdba74;
+  --card-on-neutral-fg-emphasis: #fdba74;
+  --card-on-neutral-fg-link: #fdba74;
+  --card-on-neutral-fg-link-hover: #f97316;
+  --card-on-neutral-fg-status: #dcc7a7;
+  --card-on-neutral-fg-icon: #f97316;
+
+  --card-on-primary-border: color-mix(in srgb, #f5d9ca 22%, #713d30);
+  --card-on-secondary-border: color-mix(in srgb, #1c1917 18%, #f97316);
+  --card-on-neutral-border: #57504c;
+  --card-on-nested-border: color-mix(in srgb, #57504c 45%, #35302d);
+
+  --card-glow-opacity-hover: 20%;
+}
+
+/* Surface scopes — set role foreground + bg on card roots */
+.card-surface-primary {
+  --card-surface-bg: var(--card-primary-bg);
+  --card-surface-border: var(--card-on-primary-border);
+  --card-role-title: var(--card-on-primary-fg-title);
+  --card-role-title-secondary: var(--card-on-primary-fg-emphasis);
+  --card-role-body: var(--card-on-primary-fg-body);
+  --card-role-muted: var(--card-on-primary-fg-muted);
+  --card-role-label: var(--card-on-primary-fg-label);
+  --card-role-category: var(--card-on-primary-fg-category);
+  --card-role-metadata: var(--card-on-primary-fg-metadata);
+  --card-role-metric: var(--card-on-primary-fg-metric);
+  --card-role-link: var(--card-on-primary-fg-link);
+  --card-role-link-hover: var(--card-on-primary-fg-link-hover);
+  --card-role-status: var(--card-on-primary-fg-status);
+  --card-role-icon: var(--card-on-primary-fg-icon);
+  background: var(--card-surface-bg);
+  border-color: var(--card-surface-border);
+  color: var(--card-role-body);
+}
+
+.card-surface-secondary {
+  --card-surface-bg: var(--card-secondary-bg);
+  --card-surface-border: var(--card-on-secondary-border);
+  --card-role-title: var(--card-on-secondary-fg-title);
+  --card-role-title-secondary: var(--card-on-secondary-fg-emphasis);
+  --card-role-body: var(--card-on-secondary-fg-body);
+  --card-role-muted: var(--card-on-secondary-fg-muted);
+  --card-role-label: var(--card-on-secondary-fg-label);
+  --card-role-category: var(--card-on-secondary-fg-category);
+  --card-role-metadata: var(--card-on-secondary-fg-metadata);
+  --card-role-metric: var(--card-on-secondary-fg-metric);
+  --card-role-link: var(--card-on-secondary-fg-link);
+  --card-role-link-hover: var(--card-on-secondary-fg-link-hover);
+  --card-role-status: var(--card-on-secondary-fg-status);
+  --card-role-icon: var(--card-on-secondary-fg-icon);
+  background: var(--card-surface-bg);
+  border-color: var(--card-surface-border);
+  color: var(--card-role-body);
+}
+
+.card-surface-neutral {
+  --card-surface-bg: var(--card-neutral-bg);
+  --card-surface-border: var(--card-on-neutral-border);
+  --card-role-title: var(--card-on-neutral-fg-title);
+  --card-role-title-secondary: var(--card-on-neutral-fg-emphasis);
+  --card-role-body: var(--card-on-neutral-fg-body);
+  --card-role-muted: var(--card-on-neutral-fg-muted);
+  --card-role-label: var(--card-on-neutral-fg-label);
+  --card-role-category: var(--card-on-neutral-fg-category);
+  --card-role-metadata: var(--card-on-neutral-fg-metadata);
+  --card-role-metric: var(--card-on-neutral-fg-metric);
+  --card-role-link: var(--card-on-neutral-fg-link);
+  --card-role-link-hover: var(--card-on-neutral-fg-link-hover);
+  --card-role-status: var(--card-on-neutral-fg-status);
+  --card-role-icon: var(--card-on-neutral-fg-icon);
+  background: var(--card-surface-bg);
+  border-color: var(--card-surface-border);
+  color: var(--card-role-body);
+}
+
+.card-surface-nested {
+  --card-surface-bg: var(--card-nested-bg);
+  --card-surface-border: var(--card-on-nested-border);
+  --card-role-title: var(--card-on-neutral-fg-title);
+  --card-role-title-secondary: var(--card-on-neutral-fg-emphasis);
+  --card-role-body: var(--card-on-neutral-fg-body);
+  --card-role-muted: var(--card-on-neutral-fg-muted);
+  --card-role-label: var(--card-on-neutral-fg-label);
+  --card-role-category: var(--card-on-neutral-fg-category);
+  --card-role-metadata: var(--card-on-neutral-fg-metadata);
+  --card-role-metric: var(--card-on-neutral-fg-metric);
+  --card-role-link: var(--card-on-neutral-fg-link);
+  --card-role-link-hover: var(--card-on-neutral-fg-link-hover);
+  --card-role-status: var(--card-on-neutral-fg-status);
+  --card-role-icon: var(--card-on-neutral-fg-icon);
+  background: var(--card-surface-bg);
+  border-color: var(--card-surface-border);
+  color: var(--card-role-body);
+}
+
+:root.dark .card-surface-nested {
+  --card-role-title: var(--card-on-neutral-fg-title);
+  --card-role-body: var(--card-on-neutral-fg-body);
+  --card-role-muted: var(--card-on-neutral-fg-muted);
+  --card-role-label: var(--card-on-neutral-fg-label);
+  --card-role-category: var(--card-on-neutral-fg-category);
+  --card-role-metadata: var(--card-on-neutral-fg-metadata);
+  --card-role-metric: var(--card-on-neutral-fg-metric);
+  --card-role-link: var(--card-on-neutral-fg-link);
+  --card-role-link-hover: var(--card-on-neutral-fg-link-hover);
+}

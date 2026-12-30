@@ -24,13 +24,13 @@
 }
 
 .activityPanel {
-  composes: card-glow-hover from global;
+  composes: card-glow-hover card-surface-primary from global;
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--gap-related);
-  padding: 20px;
-  background: var(--primitive-ink);
-  color: var(--primitive-cream);
+  padding: var(--card-padding-md);
+  border: var(--card-border-width) solid var(--card-surface-border);
+  border-radius: var(--card-radius-outer);
 }
 
 @media (min-width: 768px) {
@@ -62,7 +62,7 @@
   .activityPanel {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 0;
-    padding: 24px;
+    padding: var(--card-padding-lg);
   }
 }
 

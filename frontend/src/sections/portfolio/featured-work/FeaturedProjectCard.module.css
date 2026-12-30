@@ -7,7 +7,7 @@
   min-height: 100%;
   gap: var(--space-3);
   padding: var(--card-padding-mobile, 20px);
-  border-radius: var(--radius-lg);
+  border-radius: var(--card-radius-outer);
   border: 1px solid var(--card-border);
   background: var(--card-bg);
   color: var(--color-on-major-card);
@@ -30,9 +30,31 @@
   }
 }
 
-.cardSage,
+.cardSage {
+  --card-bg: var(--surface-major-card);
+  --card-border: var(--border-major-card);
+}
+
 .cardAlt {
-  border-color: var(--card-border);
+  --card-bg: var(--surface-secondary-card);
+  --card-border: var(--border-secondary-card);
+  color: var(--color-on-secondary-card);
+  --color-on-major-card: var(--color-on-secondary-card);
+  --color-on-major-card-muted: var(--color-on-secondary-card-muted);
+  --color-link-on-major-card: var(--color-link-on-secondary-card);
+  --color-link-hover-on-major-card: var(--color-link-hover-on-secondary-card);
+  --color-text-primary: var(--color-on-secondary-card);
+  --color-text-secondary: var(--color-on-secondary-card-muted);
+  --color-text-muted: var(--color-on-secondary-card-muted);
+  --color-text-description: var(--color-on-secondary-card-muted);
+  --color-text-eyebrow: var(--color-on-secondary-card);
+  --color-text-link: var(--color-link-on-secondary-card);
+  --color-link: var(--color-link-on-secondary-card);
+  --color-link-hover: var(--color-link-hover-on-secondary-card);
+}
+
+.cardAlt .actions {
+  border-top-color: var(--border-secondary-card);
 }
 
 .card :global(.type-heading),
@@ -45,6 +67,7 @@
 }
 
 .title {
+  composes: card-type-entity-title from global;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -53,6 +76,7 @@
 }
 
 .description {
+  composes: card-type-description from global;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
