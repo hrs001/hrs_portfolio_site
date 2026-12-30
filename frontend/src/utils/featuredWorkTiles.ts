@@ -55,6 +55,8 @@ export function parseRank(rank: string | null | undefined): TileIdentifier | nul
 
 export const RAIL_GAP = 12;
 export const RAIL_HEIGHT = 288;
+/** Certification tiles on desktop row layout (half of default rail height). */
+export const CERTIFICATION_RAIL_HEIGHT_LAPTOP = RAIL_HEIGHT / 2;
 export const MIN_RAIL_WIDTH = 600;
 export const MIN_RESTING = 150;
 export const MIN_COMPRESSED = 64;

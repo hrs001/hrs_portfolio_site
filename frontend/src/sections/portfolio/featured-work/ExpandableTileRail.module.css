@@ -557,6 +557,22 @@
   transition: opacity 260ms ease 80ms;
 }
 
+@media (min-width: 1024px) {
+  .root[data-variant="certification"][data-layout="row"]
+    .tile:not([data-expanded="true"])[data-kind="words"]
+    .identifier,
+  .root[data-variant="certification"][data-layout="scroll"]
+    .tile:not([data-expanded="true"])[data-kind="words"]
+    .identifier {
+    -webkit-line-clamp: 3;
+  }
+
+  .root[data-variant="certification"][data-layout="row"] .tile[data-vertical="true"] .identifier,
+  .root[data-variant="certification"][data-layout="scroll"] .tile[data-vertical="true"] .identifier {
+    max-height: 118px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .root *,
   .root *::before,

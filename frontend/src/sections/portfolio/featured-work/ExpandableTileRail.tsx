@@ -22,6 +22,7 @@ import {
   fitIdentifier,
   harmonizeSizes,
   isHorizontalRailGeometry,
+  CERTIFICATION_RAIL_HEIGHT_LAPTOP,
   RAIL_GAP,
   RAIL_HEIGHT,
   type MeasureEm,
@@ -44,6 +45,7 @@ type ExpandableTileRailProps = {
 };
 
 const HOVER_QUERY = "(hover: hover) and (pointer: fine)";
+const LAPTOP_QUERY = "(min-width: 1024px)";
 const BORDER = 2;
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -141,6 +143,9 @@ export function ExpandableTileRail({ items, label, variant }: ExpandableTileRail
   );
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const hoverCapable = useMediaQuery(HOVER_QUERY, true);
+  const laptopUp = useMediaQuery(LAPTOP_QUERY, false);
+  const railHeight =
+    variant === "certification" && laptopUp ? CERTIFICATION_RAIL_HEIGHT_LAPTOP : RAIL_HEIGHT;
 
   /** Tile that currently holds keyboard focus. */
   const keyboardId = useRef<string | null>(null);
@@ -354,7 +359,7 @@ export function ExpandableTileRail({ items, label, variant }: ExpandableTileRail
 
     const pad = geometry.resting < 280 ? 20 : 24;
     const compressedPad = geometry.compressed < 160 ? 12 : geometry.compressed < 240 ? 16 : 24;
-    const innerH = RAIL_HEIGHT - BORDER - pad * 2;
+    const innerH = railHeight - BORDER - pad * 2;
     const companionH = railHasCompanion ? (anyQualifier ? 112 : 90) : 0;
     const restW = geometry.resting - BORDER - pad * 2;
     const tightW = geometry.compressed - BORDER - compressedPad * 2;
@@ -412,12 +417,12 @@ export function ExpandableTileRail({ items, label, variant }: ExpandableTileRail
     const expanded = opened.map((size, i) => (ids[i].kind === "figure" ? sharedFigure : size));
 
     return { pad, compressedPad, figureColumn: 0, anyQualifier, railHasCompanion, resting, compressed, expanded, vertical };
-  }, [geometry, items, width, measure]);
+  }, [geometry, items, width, measure, railHeight]);
 
   const rootStyle: Record<string, string> = isHorizontal
     ? {
         "--rail-gap": px(RAIL_GAP),
-        "--rail-height": px(RAIL_HEIGHT),
+        "--rail-height": px(railHeight),
         "--expanded-width": px(geometry.expanded),
         "--lead-width": px(geometry.lead),
         ...(isScroll ? { "--track-width": px(geometry.trackWidth) } : {}),
@@ -489,7 +494,7 @@ export function ExpandableTileRail({ items, label, variant }: ExpandableTileRail
             style["--id-w"] = px(idW);
             style["--tile-pad"] = px(type.pad);
             if (isFigure && !expanded) {
-              style["--track-y"] = px(Math.max(pad - 4, (RAIL_HEIGHT - 2 - blockH) / 2));
+              style["--track-y"] = px(Math.max(pad - 4, (railHeight - 2 - blockH) / 2));
             }
           }
 
