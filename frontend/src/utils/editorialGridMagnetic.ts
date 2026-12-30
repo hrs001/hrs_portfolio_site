@@ -24,6 +24,7 @@ let running = false;
 let disabled = false;
 let rafId = 0;
 let colorProbe: HTMLDivElement | null = null;
+let sizeProbe: HTMLSpanElement | null = null;
 
 type Rgba = { r: number; g: number; b: number; a: number };
 
@@ -67,12 +68,34 @@ function isInteractionDisabled(): boolean {
 function ensureColorProbe(): HTMLDivElement {
   if (!colorProbe) {
     colorProbe = document.createElement("div");
-    colorProbe.style.position = "absolute";
-    colorProbe.style.pointerEvents = "none";
-    colorProbe.style.visibility = "hidden";
+    colorProbe.setAttribute("aria-hidden", "true");
+    Object.assign(colorProbe.style, {
+      position: "fixed",
+      top: "0",
+      left: "0",
+      width: "0",
+      height: "0",
+      overflow: "hidden",
+      clipPath: "inset(50%)",
+      pointerEvents: "none",
+      visibility: "hidden",
+      border: "0",
+      padding: "0",
+      margin: "0",
+    });
     document.body.appendChild(colorProbe);
   }
   return colorProbe;
+}
+
+function ensureSizeProbe(): HTMLSpanElement {
+  const host = ensureColorProbe();
+  if (!sizeProbe) {
+    sizeProbe = document.createElement("span");
+    sizeProbe.style.display = "block";
+    host.appendChild(sizeProbe);
+  }
+  return sizeProbe;
 }
 
 function parseCssColor(cssColor: string): Rgba {
@@ -121,7 +144,7 @@ function resolveLineAccentColor(): string {
 }
 
 function readResolvedCellSize(): { cellW: number; cellH: number } {
-  const probe = ensureColorProbe();
+  const probe = ensureSizeProbe();
   probe.style.width = "var(--editorial-grid-cell-width)";
   probe.style.height = "var(--editorial-grid-cell-height)";
   const computed = getComputedStyle(probe);
@@ -558,5 +581,6 @@ export function initEditorialGridMagnetic(): () => void {
     disableInteractiveGrid();
     colorProbe?.remove();
     colorProbe = null;
+    sizeProbe = null;
   };
 }
