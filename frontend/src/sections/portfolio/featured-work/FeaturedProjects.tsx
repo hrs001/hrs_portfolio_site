@@ -42,12 +42,8 @@ export function FeaturedProjects({ projects, isLoading = false }: FeaturedProjec
           label="Featured projects"
           className={cn(scrollStyles.stripFlexible)}
         >
-          {projects.map((project, index) => (
-            <FeaturedProjectCard
-              key={project.project_id}
-              project={project}
-              surface={index % 2 === 0 ? "projects" : "projects-alt"}
-            />
+          {projects.map((project) => (
+            <FeaturedProjectCard key={project.project_id} project={project} />
           ))}
         </HorizontalScroll>
       ) : null}

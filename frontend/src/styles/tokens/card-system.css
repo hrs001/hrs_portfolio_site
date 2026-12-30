@@ -64,6 +64,17 @@
   --card-on-neutral-border: #ded1be;
   --card-on-nested-border: color-mix(in srgb, #57504c 28%, #f0ebe2);
 
+  /**
+   * Featured work cards — projects, achievements, certifications only.
+   */
+  --featured-work-card-bg: #faf8f4;
+  --featured-work-card-fg-primary: #292923;
+  --featured-work-card-fg-secondary: #716b62;
+  --featured-work-card-border: color-mix(in srgb, #716b62 32%, #e8e0d4);
+  --featured-work-card-link: #c2410c;
+  --featured-work-card-link-hover: #f97316;
+  --featured-work-card-emphasis: #f97316;
+
   /* Geometry */
   --card-radius-outer: 16px;
   --card-radius-nested: 10px;
@@ -136,6 +147,14 @@
   --card-on-secondary-border: color-mix(in srgb, #1c1917 18%, #f97316);
   --card-on-neutral-border: #57504c;
   --card-on-nested-border: color-mix(in srgb, #57504c 45%, #35302d);
+
+  --featured-work-card-bg: #302d2a;
+  --featured-work-card-fg-primary: #f5f0e8;
+  --featured-work-card-fg-secondary: #c9bfb3;
+  --featured-work-card-border: color-mix(in srgb, #c9bfb3 24%, #3d3935);
+  --featured-work-card-link: #fdba74;
+  --featured-work-card-link-hover: #f97316;
+  --featured-work-card-emphasis: #f97316;
 
   --card-glow-opacity-hover: 20%;
 }
@@ -231,4 +250,30 @@
   --card-role-metric: var(--card-on-neutral-fg-metric);
   --card-role-link: var(--card-on-neutral-fg-link);
   --card-role-link-hover: var(--card-on-neutral-fg-link-hover);
+}
+
+.card-surface-featured-work {
+  --card-surface-bg: var(--featured-work-card-bg);
+  --card-surface-border: var(--featured-work-card-border);
+  --card-role-title: var(--featured-work-card-fg-primary);
+  --card-role-title-secondary: var(--featured-work-card-emphasis);
+  --card-role-body: var(--featured-work-card-fg-primary);
+  --card-role-muted: var(--featured-work-card-fg-secondary);
+  --card-role-label: var(--featured-work-card-fg-secondary);
+  --card-role-category: var(--featured-work-card-fg-secondary);
+  --card-role-metadata: var(--featured-work-card-fg-secondary);
+  --card-role-metric: var(--featured-work-card-emphasis);
+  --card-role-link: var(--featured-work-card-link);
+  --card-role-link-hover: var(--featured-work-card-link-hover);
+  --card-role-status: var(--featured-work-card-fg-secondary);
+  --card-role-icon: var(--featured-work-card-emphasis);
+  --color-on-major-card: var(--featured-work-card-fg-primary);
+  --color-on-major-card-muted: var(--featured-work-card-fg-secondary);
+  --color-link-on-major-card: var(--featured-work-card-link);
+  --color-link-hover-on-major-card: var(--featured-work-card-link-hover);
+  --color-emphasis-on-major-card: var(--featured-work-card-emphasis);
+  --border-major-card: var(--featured-work-card-border);
+  background: var(--card-surface-bg);
+  border-color: var(--card-surface-border);
+  color: var(--card-role-body);
 }

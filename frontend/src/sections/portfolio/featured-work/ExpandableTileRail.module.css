@@ -30,7 +30,7 @@
 }
 
 .tile {
-  composes: card-glow-hover card-surface-primary from global;
+  composes: card-glow-hover card-surface-featured-work from global;
   min-width: 0;
   border-radius: var(--card-radius-outer);
   border: var(--card-border-width) solid var(--card-surface-border);
@@ -44,7 +44,7 @@
 }
 
 .tile[data-expanded="true"] {
-  border-color: color-mix(in srgb, var(--primitive-orange) 42%, var(--border-major-card));
+  border-color: color-mix(in srgb, var(--card-accent) 38%, var(--border-major-card));
 }
 
 .trigger {

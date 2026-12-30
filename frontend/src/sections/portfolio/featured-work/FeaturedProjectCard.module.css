@@ -1,5 +1,5 @@
 .card {
-  composes: card-glow-hover from global;
+  composes: card-glow-hover card-surface-featured-work from global;
   display: flex;
   flex-direction: column;
   align-self: stretch;
@@ -8,12 +8,9 @@
   gap: var(--space-3);
   padding: var(--card-padding-mobile, 20px);
   border-radius: var(--card-radius-outer);
-  border: 1px solid var(--card-border);
-  background: var(--card-bg);
-  color: var(--color-on-major-card);
+  border: 1px solid var(--card-surface-border);
   box-shadow: none;
 
-  /* Scope foreground/link tokens so .type-heading / .type-link never fall back to light-canvas hues */
   --color-text-primary: var(--color-on-major-card);
   --color-text-secondary: var(--color-on-major-card-muted);
   --color-text-muted: var(--color-on-major-card-muted);
@@ -28,33 +25,6 @@
   .card {
     padding: var(--card-padding-desktop, 24px);
   }
-}
-
-.cardSage {
-  --card-bg: var(--surface-major-card);
-  --card-border: var(--border-major-card);
-}
-
-.cardAlt {
-  --card-bg: var(--surface-secondary-card);
-  --card-border: var(--border-secondary-card);
-  color: var(--color-on-secondary-card);
-  --color-on-major-card: var(--color-on-secondary-card);
-  --color-on-major-card-muted: var(--color-on-secondary-card-muted);
-  --color-link-on-major-card: var(--color-link-on-secondary-card);
-  --color-link-hover-on-major-card: var(--color-link-hover-on-secondary-card);
-  --color-text-primary: var(--color-on-secondary-card);
-  --color-text-secondary: var(--color-on-secondary-card-muted);
-  --color-text-muted: var(--color-on-secondary-card-muted);
-  --color-text-description: var(--color-on-secondary-card-muted);
-  --color-text-eyebrow: var(--color-on-secondary-card);
-  --color-text-link: var(--color-link-on-secondary-card);
-  --color-link: var(--color-link-on-secondary-card);
-  --color-link-hover: var(--color-link-hover-on-secondary-card);
-}
-
-.cardAlt .actions {
-  border-top-color: var(--border-secondary-card);
 }
 
 .card :global(.type-heading),

@@ -1,19 +1,17 @@
 import type { ProjectPublic } from "@/types/project";
-import { cn } from "@/utils/cn";
 import styles from "./FeaturedProjectCard.module.css";
 
 type FeaturedProjectCardProps = {
   project: ProjectPublic;
-  surface?: "projects" | "projects-alt";
 };
 
-export function FeaturedProjectCard({ project, surface = "projects" }: FeaturedProjectCardProps) {
+export function FeaturedProjectCard({ project }: FeaturedProjectCardProps) {
   const hasGithub = Boolean(project.github_url?.trim());
   const hasDemo = Boolean(project.demo_url?.trim());
 
   return (
     <article
-      className={cn(styles.card, surface === "projects-alt" ? styles.cardAlt : styles.cardSage)}
+      className={styles.card}
       aria-labelledby={`featured-${project.project_id}-title`}
     >
       <h3 id={`featured-${project.project_id}-title`} className={`type-heading ${styles.title}`}>
