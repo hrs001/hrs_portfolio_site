@@ -1,5 +1,6 @@
 .card {
-  composes: card-dotted-hover from global;
+  composes: card-glow-hover from global;
+  --card-elevation-shadow: var(--shadow-sm);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--radius-lg);
@@ -11,9 +12,11 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.interactive:hover {
-  border-color: var(--color-border-default);
-  box-shadow: var(--shadow-md);
+@media (hover: hover) and (pointer: fine) {
+  .interactive:hover {
+    --card-elevation-shadow: var(--shadow-md);
+    border-color: var(--color-border-default);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

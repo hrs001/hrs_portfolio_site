@@ -1,5 +1,6 @@
 .panel {
-  composes: card-dotted-hover from global;
+  composes: card-glow-hover from global;
+  --card-elevation-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);

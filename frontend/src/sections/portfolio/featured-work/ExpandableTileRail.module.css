@@ -30,7 +30,7 @@
 }
 
 .tile {
-  composes: card-dotted-hover from global;
+  composes: card-glow-hover from global;
   min-width: 0;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-major-card);

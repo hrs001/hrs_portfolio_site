@@ -10,7 +10,8 @@
 }
 
 .dialog {
-  composes: card-dotted-hover from global;
+  composes: card-glow-hover from global;
+  --card-elevation-shadow: var(--shadow-md);
   width: min(100%, 640px);
   max-height: min(90vh, 900px);
   overflow: auto;

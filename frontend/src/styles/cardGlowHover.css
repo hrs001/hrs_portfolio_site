@@ -1,0 +1,49 @@
+/**
+ * Shared terracotta gradient glow behind cards — hover (fine pointer) and focus-within.
+ * Composed via `composes: card-glow-hover from global`.
+ *
+ * Optional: set --card-elevation-shadow on a card to preserve its resting box-shadow on hover/focus.
+ */
+
+:root {
+  --card-glow-color: var(--primitive-terracotta);
+  --card-glow-warm: color-mix(in srgb, var(--primitive-terracotta) 55%, var(--primitive-orange));
+  --card-glow-duration: 0.28s;
+  --card-glow-shadow-hover:
+    0 0 20px -3px color-mix(in srgb, var(--card-glow-warm) 26%, transparent),
+    0 0 36px -6px color-mix(in srgb, var(--card-glow-color) 14%, transparent),
+    0 12px 32px -14px color-mix(in srgb, var(--card-glow-color) 20%, transparent);
+}
+
+:root.dark {
+  --card-glow-shadow-hover:
+    0 0 22px -3px color-mix(in srgb, var(--card-glow-warm) 20%, transparent),
+    0 0 40px -6px color-mix(in srgb, var(--card-glow-color) 11%, transparent),
+    0 12px 34px -14px color-mix(in srgb, var(--card-glow-color) 15%, transparent);
+}
+
+.card-glow-hover {
+  position: relative;
+  transition: box-shadow var(--card-glow-duration) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-glow-hover:hover {
+    box-shadow:
+      var(--card-elevation-shadow, 0 0 0 0 transparent),
+      var(--card-glow-shadow-hover);
+  }
+}
+
+.card-glow-hover:focus-visible,
+.card-glow-hover:has(:focus-visible) {
+  box-shadow:
+    var(--card-elevation-shadow, 0 0 0 0 transparent),
+    var(--card-glow-shadow-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-glow-hover {
+    transition: none;
+  }
+}

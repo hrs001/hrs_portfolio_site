@@ -67,7 +67,7 @@
 }
 
 .verify {
-  composes: card-dotted-hover from global;
+  composes: card-glow-hover from global;
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);

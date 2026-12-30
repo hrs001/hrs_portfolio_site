@@ -3,8 +3,8 @@ import {
   useEffect,
   useId,
   useMemo,
-  useRef,
   useState,
+  type CSSProperties,
   type KeyboardEvent,
 } from "react";
 
@@ -25,9 +25,6 @@ export function TechnicalExpertise({ categories, skills }: TechnicalExpertisePro
   );
   const tablistId = useId();
   const [selectedId, setSelectedId] = useState(() => panels[0]?.id ?? "");
-  const mobileScrollRef = useRef<HTMLDivElement>(null);
-  const mobileScrollTops = useRef(new Map<string, number>());
-  const desktopScrollRefs = useRef(new Map<string, HTMLDivElement | null>());
 
   useEffect(() => {
     if (panels.length === 0) return;
@@ -36,26 +33,8 @@ export function TechnicalExpertise({ categories, skills }: TechnicalExpertisePro
     }
   }, [panels, selectedId]);
 
-  const selectCategory = useCallback(
-    (categoryId: string) => {
-      if (categoryId === selectedId) return;
-      const host = mobileScrollRef.current;
-      if (host) {
-        mobileScrollTops.current.set(selectedId, host.scrollTop);
-      }
-      setSelectedId(categoryId);
-    },
-    [selectedId],
-  );
-
-  useEffect(() => {
-    const host = mobileScrollRef.current;
-    if (!host || !selectedId) return;
-    host.scrollTop = mobileScrollTops.current.get(selectedId) ?? 0;
-  }, [selectedId]);
-
-  const registerDesktopScrollRef = useCallback((categoryId: string, node: HTMLDivElement | null) => {
-    desktopScrollRefs.current.set(categoryId, node);
+  const selectCategory = useCallback((categoryId: string) => {
+    setSelectedId(categoryId);
   }, []);
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -82,10 +61,18 @@ export function TechnicalExpertise({ categories, skills }: TechnicalExpertisePro
   if (panels.length === 0) return null;
 
   const selectedPanel = panels.find((panel) => panel.id === selectedId) ?? panels[0];
+  const gridVars = {
+    "--skills-category-count": String(panels.length),
+  } as CSSProperties;
 
   return (
     <div className={styles.root}>
-      <div className={styles.desktopStrip} role="presentation">
+      <div
+        className={styles.desktopStrip}
+        role="presentation"
+        style={gridVars}
+        data-category-count={panels.length}
+      >
         {panels.map((panel) => (
           <section
             key={panel.id}
@@ -95,13 +82,7 @@ export function TechnicalExpertise({ categories, skills }: TechnicalExpertisePro
             <h4 id={`${tablistId}-heading-${panel.id}`} className={styles.categoryHeading}>
               {panel.title}
             </h4>
-            <div
-              ref={(node) => registerDesktopScrollRef(panel.id, node)}
-              className={styles.skillScroll}
-              tabIndex={0}
-              role="list"
-              aria-label={panel.title}
-            >
+            <div className={styles.skillTags} role="list" aria-label={panel.title}>
               {panel.skills.map((skill) => (
                 <span key={skill.id} role="listitem">
                   <SkillTag label={skill.name} />
@@ -147,14 +128,12 @@ export function TechnicalExpertise({ categories, skills }: TechnicalExpertisePro
           className={styles.mobilePanel}
           aria-labelledby={`${tablistId}-tab-${selectedPanel.id}`}
         >
-          <div ref={mobileScrollRef} className={`${styles.skillScroll} ${styles.mobileSkillScroll}`}>
-            <div className={styles.mobileFade} role="list" aria-label={selectedPanel.title}>
-              {selectedPanel.skills.map((skill) => (
-                <span key={skill.id} role="listitem">
-                  <SkillTag label={skill.name} />
-                </span>
-              ))}
-            </div>
+          <div className={styles.mobileFade} role="list" aria-label={selectedPanel.title}>
+            {selectedPanel.skills.map((skill) => (
+              <span key={skill.id} role="listitem">
+                <SkillTag label={skill.name} />
+              </span>
+            ))}
           </div>
         </div>
       </div>

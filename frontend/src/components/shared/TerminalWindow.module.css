@@ -1,5 +1,5 @@
 .frame {
-  composes: card-dotted-hover from global;
+  composes: card-glow-hover from global;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border-default);
   background: color-mix(in srgb, var(--color-bg-muted) 55%, var(--color-bg-elevated));

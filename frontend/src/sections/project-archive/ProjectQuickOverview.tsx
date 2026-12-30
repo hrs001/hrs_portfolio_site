@@ -107,7 +107,6 @@ export function ProjectQuickOverview({
   const overviewText = hasText(project.overview) ? project.overview.trim() : null;
   const shortText = hasText(project.short_description) ? project.short_description.trim() : null;
   const links = projectLinks(project);
-  const hasThumbnail = hasText(project.thumbnail_url);
 
   const showShortInHero =
     shortText !== null && (overviewText === null || shortText !== overviewText);
@@ -115,46 +114,34 @@ export function ProjectQuickOverview({
   return (
     <article className={styles.root} aria-labelledby="project-detail-title">
       <header className={styles.hero}>
-        <div className={styles.heroContent}>
-          {onBackToProjects ? (
-            <button type="button" className={styles.backLink} onClick={onBackToProjects}>
-              <ArrowLeft size={16} aria-hidden />
-              <span>Back to projects</span>
-            </button>
-          ) : null}
+        {onBackToProjects ? (
+          <button type="button" className={styles.backLink} onClick={onBackToProjects}>
+            <ArrowLeft size={16} aria-hidden />
+            <span>Back to projects</span>
+          </button>
+        ) : null}
 
-          {categories.length > 0 ? (
-            <p className={styles.categories}>
-              {categories.map((category) => (
-                <span key={category} className={styles.category}>
-                  {category}
-                </span>
-              ))}
-            </p>
-          ) : null}
+        {categories.length > 0 ? (
+          <p className={styles.categories}>
+            {categories.map((category) => (
+              <span key={category} className={styles.category}>
+                {category}
+              </span>
+            ))}
+          </p>
+        ) : null}
 
-          <h1 id="project-detail-title" className={styles.heroTitle}>
-            {project.title}
-          </h1>
+        <h1 id="project-detail-title" className={styles.heroTitle}>
+          {project.title}
+        </h1>
 
-          {project.year != null ? (
-            <p className={styles.heroYear}>{project.year}</p>
-          ) : null}
+        {project.year != null ? (
+          <p className={styles.heroYear}>{project.year}</p>
+        ) : null}
 
-          {showShortInHero ? (
-            <p className={styles.heroSummary}>{shortText}</p>
-          ) : null}
-        </div>
-
-        <div
-          className={hasThumbnail ? styles.heroVisual : styles.heroVisualPlaceholder}
-          aria-hidden
-          style={
-            hasThumbnail
-              ? { backgroundImage: `url(${project.thumbnail_url})` }
-              : undefined
-          }
-        />
+        {showShortInHero ? (
+          <p className={styles.heroSummary}>{shortText}</p>
+        ) : null}
       </header>
 
       <div className={styles.content}>

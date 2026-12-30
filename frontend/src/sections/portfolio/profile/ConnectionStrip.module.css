@@ -1,5 +1,5 @@
 .strip {
-  composes: card-dotted-hover from global;
+  composes: card-glow-hover from global;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
