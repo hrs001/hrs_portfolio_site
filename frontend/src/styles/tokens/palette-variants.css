@@ -3,11 +3,11 @@
  */
 
 :root {
-  /* Standard utility panels */
-  --palette-surface-fill-light: var(--card-nested-bg);
-  --palette-text-on-surface-light: var(--card-on-neutral-fg-body);
-  --palette-text-on-surface-muted-light: var(--card-on-neutral-fg-muted);
-  --palette-border-on-surface-light: var(--card-on-neutral-border);
+  /* Standard utility panels (cream wash) */
+  --palette-surface-fill-light: var(--primitive-cream);
+  --palette-text-on-surface-light: var(--primitive-charcoal);
+  --palette-text-on-surface-muted-light: var(--primitive-lighter-charcoal);
+  --palette-border-on-surface-light: var(--primitive-soft-border);
 
   /* Major (primary) content cards */
   --palette-major-card-fill-light: var(--card-primary-bg);
@@ -32,10 +32,10 @@
 }
 
 :root.dark {
-  --palette-surface-fill-dark: var(--card-page-bg);
-  --palette-text-on-surface-dark: var(--card-on-neutral-fg-body);
-  --palette-text-on-surface-muted-dark: var(--card-on-neutral-fg-muted);
-  --palette-border-on-surface-dark: var(--card-on-neutral-border);
+  --palette-surface-fill-dark: var(--primitive-deep-charcoal);
+  --palette-text-on-surface-dark: var(--primitive-cream);
+  --palette-text-on-surface-muted-dark: var(--primitive-darker-cream);
+  --palette-border-on-surface-dark: var(--primitive-lighter-charcoal);
 
   --palette-major-card-fill-dark: var(--card-primary-bg);
   --palette-text-on-major-card-dark: var(--card-on-primary-fg-title);

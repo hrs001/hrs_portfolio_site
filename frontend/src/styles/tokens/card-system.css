@@ -6,7 +6,7 @@
   color-scheme: light;
 
   /* Page */
-  --card-page-bg: #f8f5ee;
+  --card-page-bg: #efe7d9;
 
   /* Surfaces */
   --card-primary-bg: #292923;
@@ -97,7 +97,7 @@
 :root.dark {
   color-scheme: dark;
 
-  --card-page-bg: #1c1917;
+  --card-page-bg: #292524;
 
   --card-primary-bg: #713d30;
   --card-secondary-bg: #f97316;

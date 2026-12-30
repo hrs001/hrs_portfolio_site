@@ -6,10 +6,10 @@
 :root {
   color-scheme: light;
 
-  --color-canvas: var(--card-page-bg);
+  --color-canvas: var(--primitive-ivory);
   --color-bg-page: var(--color-canvas);
   --color-bg-surface: var(--palette-surface-fill-light);
-  --color-bg-elevated: var(--card-neutral-bg);
+  --color-bg-elevated: var(--primitive-warm-white);
   --color-bg-subtle: var(--palette-surface-fill-light);
   --color-bg-highlight: color-mix(
     in srgb,
@@ -225,10 +225,10 @@
 :root.dark {
   color-scheme: dark;
 
-  --color-canvas: var(--card-page-bg);
+  --color-canvas: var(--primitive-charcoal);
   --color-bg-page: var(--color-canvas);
   --color-bg-surface: var(--palette-surface-fill-dark);
-  --color-bg-elevated: var(--card-neutral-bg);
+  --color-bg-elevated: var(--primitive-dark-surface);
   --color-bg-subtle: var(--palette-surface-fill-dark);
   --color-bg-highlight: color-mix(
     in srgb,
