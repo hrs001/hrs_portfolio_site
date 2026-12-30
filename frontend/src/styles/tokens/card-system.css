@@ -66,14 +66,17 @@
 
   /**
    * Featured work cards — projects, achievements, certifications only.
+   * Ink surface; identical in light and dark (see .card-surface-featured-work).
    */
-  --featured-work-card-bg: #c2410c;
-  --featured-work-card-fg-primary: #fff9f0;
-  --featured-work-card-fg-secondary: #f5e6cc;
-  --featured-work-card-border: color-mix(in srgb, #f5e6cc 38%, #c2410c);
-  --featured-work-card-link: #f5e6cc;
-  --featured-work-card-link-hover: #ffffff;
-  --featured-work-card-emphasis: #fff9f0;
+  --featured-work-card-bg: #292923;
+  --featured-work-card-fg-primary: #f5e6cc;
+  --featured-work-card-fg-secondary: #dcc7a7;
+  --featured-work-card-border: #57504c;
+  --featured-work-card-link: #fdba74;
+  --featured-work-card-link-hover: #f97316;
+  --featured-work-card-emphasis: #fdba74;
+  --featured-work-card-metric: #f97316;
+  --featured-work-card-focus: #f97316;
 
   /* Geometry */
   --card-radius-outer: 16px;
@@ -147,14 +150,6 @@
   --card-on-secondary-border: color-mix(in srgb, #1c1917 18%, #f97316);
   --card-on-neutral-border: #57504c;
   --card-on-nested-border: color-mix(in srgb, #57504c 45%, #35302d);
-
-  --featured-work-card-bg: #f97316;
-  --featured-work-card-fg-primary: #292524;
-  --featured-work-card-fg-secondary: #292524;
-  --featured-work-card-border: color-mix(in srgb, #292524 26%, #f97316);
-  --featured-work-card-link: #292524;
-  --featured-work-card-link-hover: #ffffff;
-  --featured-work-card-emphasis: #292524;
 
   --card-glow-opacity-hover: 20%;
 }
@@ -262,17 +257,19 @@
   --card-role-label: var(--featured-work-card-fg-secondary);
   --card-role-category: var(--featured-work-card-fg-secondary);
   --card-role-metadata: var(--featured-work-card-fg-secondary);
-  --card-role-metric: var(--featured-work-card-emphasis);
+  --card-role-metric: var(--featured-work-card-metric);
   --card-role-link: var(--featured-work-card-link);
   --card-role-link-hover: var(--featured-work-card-link-hover);
   --card-role-status: var(--featured-work-card-fg-secondary);
-  --card-role-icon: var(--featured-work-card-emphasis);
+  --card-role-icon: var(--featured-work-card-metric);
   --color-on-major-card: var(--featured-work-card-fg-primary);
   --color-on-major-card-muted: var(--featured-work-card-fg-secondary);
   --color-link-on-major-card: var(--featured-work-card-link);
   --color-link-hover-on-major-card: var(--featured-work-card-link-hover);
   --color-emphasis-on-major-card: var(--featured-work-card-emphasis);
   --border-major-card: var(--featured-work-card-border);
+  --color-focus-ring: var(--featured-work-card-focus);
+  --color-focus: var(--featured-work-card-focus);
   background: var(--card-surface-bg);
   border-color: var(--card-surface-border);
   color: var(--card-role-body);

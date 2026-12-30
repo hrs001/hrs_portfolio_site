@@ -44,7 +44,7 @@
 }
 
 .tile[data-expanded="true"] {
-  border-color: color-mix(in srgb, var(--card-accent) 38%, var(--border-major-card));
+  border-color: color-mix(in srgb, var(--featured-work-card-focus) 45%, var(--border-major-card));
 }
 
 .trigger {

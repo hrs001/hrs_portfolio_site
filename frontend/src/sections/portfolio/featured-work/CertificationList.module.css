@@ -68,6 +68,7 @@
 
 .verify {
   composes: card-glow-hover from global;
+  background: transparent;
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
