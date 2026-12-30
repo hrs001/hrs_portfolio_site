@@ -1,5 +1,5 @@
 /**
- * Shared terracotta gradient glow behind cards — hover (fine pointer) and focus-within.
+ * Terracotta card hover: diffused outer glow + subtle inner surface and border illumination.
  * Composed via `composes: card-glow-hover from global`.
  *
  * Optional: set --card-elevation-shadow on a card to preserve its resting box-shadow on hover/focus.
@@ -10,9 +10,13 @@
   --card-glow-warm: color-mix(in srgb, var(--primitive-terracotta) 55%, var(--primitive-orange));
   --card-glow-duration: 0.28s;
   --card-glow-shadow-hover:
-    0 0 20px -3px color-mix(in srgb, var(--card-glow-warm) 26%, transparent),
-    0 0 36px -6px color-mix(in srgb, var(--card-glow-color) 14%, transparent),
-    0 12px 32px -14px color-mix(in srgb, var(--card-glow-color) 20%, transparent);
+    0 0 24px 1px color-mix(in srgb, var(--card-glow-warm) 44%, transparent),
+    0 0 44px 4px color-mix(in srgb, var(--card-glow-color) 28%, transparent),
+    0 14px 40px -6px color-mix(in srgb, var(--card-glow-color) 34%, transparent);
+  --card-glow-surface-peak: 14%;
+  --card-glow-surface-mid: 7%;
+  --card-glow-border-inset: 30%;
+  --card-glow-inner-bloom: 12%;
 }
 
 :root.dark {
@@ -20,6 +24,10 @@
     0 0 22px -3px color-mix(in srgb, var(--card-glow-warm) 20%, transparent),
     0 0 40px -6px color-mix(in srgb, var(--card-glow-color) 11%, transparent),
     0 12px 34px -14px color-mix(in srgb, var(--card-glow-color) 15%, transparent);
+  --card-glow-surface-peak: 11%;
+  --card-glow-surface-mid: 5%;
+  --card-glow-border-inset: 24%;
+  --card-glow-inner-bloom: 9%;
 }
 
 .card-glow-hover {
@@ -27,11 +35,40 @@
   transition: box-shadow var(--card-glow-duration) ease;
 }
 
+.card-glow-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity var(--card-glow-duration) ease;
+  background:
+    radial-gradient(
+      ellipse 100% 72% at 50% -6%,
+      color-mix(in srgb, var(--card-glow-warm) var(--card-glow-surface-peak), transparent) 0%,
+      transparent 62%
+    ),
+    linear-gradient(
+      168deg,
+      color-mix(in srgb, var(--card-glow-warm) var(--card-glow-surface-mid), transparent) 0%,
+      transparent 48%
+    );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--card-glow-color) var(--card-glow-border-inset), transparent),
+    inset 0 0 22px -8px color-mix(in srgb, var(--card-glow-warm) var(--card-glow-inner-bloom), transparent);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .card-glow-hover:hover {
     box-shadow:
       var(--card-elevation-shadow, 0 0 0 0 transparent),
       var(--card-glow-shadow-hover);
+  }
+
+  .card-glow-hover:hover::before {
+    opacity: 1;
   }
 }
 
@@ -42,8 +79,14 @@
     var(--card-glow-shadow-hover);
 }
 
+.card-glow-hover:focus-visible::before,
+.card-glow-hover:has(:focus-visible)::before {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .card-glow-hover {
+  .card-glow-hover,
+  .card-glow-hover::before {
     transition: none;
   }
 }
