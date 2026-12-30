@@ -17,9 +17,12 @@
   --primitive-darker-orange: #c2410c;
   --primitive-dark-surface: #35302d;
 
-  /* Editorial grid geometry — tall vertical rectangular cells (W < H), responsive */
-  --editorial-grid-cell-width: 40px;
-  --editorial-grid-cell-height: 75px;
+  /**
+   * Editorial grid geometry — tall cells (W < H).
+   * ~18 × 8 density reference at 1440×900 (80px × 112.5px); actual row/col count follows each surface size.
+   */
+  --editorial-grid-cell-width: clamp(52px, 5.556vw, 80px);
+  --editorial-grid-cell-height: calc(var(--editorial-grid-cell-width) * 1.40625);
 
   /* Spacing — 4px base */
   --space-1: 4px;
@@ -126,32 +129,14 @@
   --touch-min: 44px;
 }
 
-@media (min-width: 480px) {
-  :root {
-    --editorial-grid-cell-width: 44px;
-    --editorial-grid-cell-height: 82.5px;
-  }
-}
-
 @media (min-width: 768px) {
   :root {
     --gutter: 24px;
-    --editorial-grid-cell-width: 48px;
-    --editorial-grid-cell-height: 90px;
   }
 }
 
 @media (min-width: 1024px) {
   :root {
     --gutter: 48px;
-    --editorial-grid-cell-width: 52px;
-    --editorial-grid-cell-height: 97.5px;
-  }
-}
-
-@media (min-width: 1280px) {
-  :root {
-    --editorial-grid-cell-width: 56px;
-    --editorial-grid-cell-height: 105px;
   }
 }

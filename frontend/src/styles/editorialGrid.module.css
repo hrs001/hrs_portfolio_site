@@ -2,7 +2,7 @@
  * Reusable Tall Vertical Rectangular Editorial Grid — Radial Grid Fade Only.
  *
  * - Cell geometry: var(--editorial-grid-cell-width) × var(--editorial-grid-cell-height) (responsive tokens)
- * - Radial section fade via CSS mask-image; terracotta cursor glow on desktop (see editorialGridMagnetic.ts)
+ * - Radial section fade via CSS mask-image; terracotta grid-line highlight on desktop (editorialGridMagnetic.ts)
  * - Context-aware colour & opacity driven by section-level --editorial-grid-color and --editorial-grid-opacity
  * - Isolated z-index (-1) with pointer-events: none so cards, text, scrolling, and interactions remain unaffected
  */
@@ -46,7 +46,7 @@
 
 /**
  * Interactive cursor grid (canvas overlay). Static ::after hidden while canvas draws
- * the same geometry with terracotta glow + line illumination (editorialGridMagnetic.ts).
+ * the same geometry with terracotta line illumination only (editorialGridMagnetic.ts).
  */
 /**
  * Must not chain a local `.editorialGridSurface` hash here: composes on sections and

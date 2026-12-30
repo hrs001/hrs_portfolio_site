@@ -189,12 +189,10 @@
   --editorial-grid-color: var(--editorial-grid-color-canvas);
   --editorial-grid-opacity: var(--editorial-grid-opacity-canvas);
 
-  /* Cursor-follow terracotta glow (interactive grid, desktop) */
-  --editorial-grid-glow-color: var(--primitive-terracotta);
-  --editorial-grid-glow-radius: 240px;
-  --editorial-grid-glow-peak: 11%;
-  --editorial-grid-line-glow-radius: 200px;
-  --editorial-grid-line-glow-boost: 72%;
+  /* Cursor-follow terracotta line highlight (interactive grid, desktop) */
+  --editorial-grid-line-accent: var(--primitive-terracotta);
+  --editorial-grid-line-glow-radius: 168px;
+  --editorial-grid-line-glow-boost: 78%;
 
   --header-height: 64px;
 }
@@ -368,8 +366,7 @@
   --editorial-grid-color-footer: var(--primitive-darker-cream);
   --editorial-grid-opacity-footer: 6.5%;
 
-  --editorial-grid-glow-peak: 18%;
-  --editorial-grid-line-glow-boost: 65%;
+  --editorial-grid-line-glow-boost: 68%;
 }
 
 /* Beyond contact (Area B) — fixed dark surface; independent of Light/Dark theme */

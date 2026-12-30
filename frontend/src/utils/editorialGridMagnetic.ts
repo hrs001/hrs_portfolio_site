@@ -1,5 +1,5 @@
 /**
- * Terracotta cursor glow + line illumination for `.editorialGridSurface` decorative grids.
+ * Terracotta grid-line illumination near the cursor for `.editorialGridSurface` decorative grids.
  * Vanilla rAF driver — no React re-renders on pointer move.
  */
 
@@ -10,15 +10,12 @@ const SURFACE_SELECTOR = '[class*="editorialGridSurface"]';
 const CANVAS_CLASS = "editorialGridMagneticCanvas";
 const MAGNETIC_CLASS = "editorialGridSurface--magnetic";
 
-const CELL_W_VAR = "--editorial-grid-cell-width";
-const CELL_H_VAR = "--editorial-grid-cell-height";
 const GRID_COLOR_VAR = "--editorial-grid-color";
 const GRID_OPACITY_VAR = "--editorial-grid-opacity";
-const GLOW_COLOR_VAR = "--editorial-grid-glow-color";
-const GLOW_RADIUS_VAR = "--editorial-grid-glow-radius";
-const GLOW_PEAK_VAR = "--editorial-grid-glow-peak";
+const LINE_ACCENT_VAR = "--editorial-grid-line-accent";
 const LINE_GLOW_RADIUS_VAR = "--editorial-grid-line-glow-radius";
 const LINE_GLOW_BOOST_VAR = "--editorial-grid-line-glow-boost";
+const CELL_ASPECT = 1.40625;
 
 const MAX_INFLUENCE = 1;
 const LINE_STEP = 8;
@@ -48,9 +45,7 @@ type GridSurfaceState = {
   influence: number;
   lineColor: string;
   lineRgba: Rgba;
-  glowRgba: Rgba;
-  glowRadius: number;
-  glowPeak: number;
+  accentRgba: Rgba;
   lineGlowRadius: number;
   lineGlowBoost: number;
   cellW: number;
@@ -144,37 +139,39 @@ function resolveLineColor(el: HTMLElement): string {
   return resolved;
 }
 
-function resolveGlowColor(): string {
+function resolveLineAccentColor(): string {
   const root = getComputedStyle(document.documentElement);
-  const glowColor = root.getPropertyValue(GLOW_COLOR_VAR).trim() || "var(--primitive-terracotta)";
-  const peak = root.getPropertyValue(GLOW_PEAK_VAR).trim() || "11%";
+  const accent = root.getPropertyValue(LINE_ACCENT_VAR).trim() || "var(--primitive-terracotta)";
   const probe = ensureColorProbe();
-  probe.style.color = `color-mix(in srgb, ${glowColor} ${peak}, transparent)`;
+  probe.style.color = accent;
   return getComputedStyle(probe).color;
+}
+
+function readResolvedCellSize(): { cellW: number; cellH: number } {
+  const probe = ensureColorProbe();
+  probe.style.width = "var(--editorial-grid-cell-width)";
+  probe.style.height = "var(--editorial-grid-cell-height)";
+  const computed = getComputedStyle(probe);
+  const cellW = parseLengthPx(computed.width, 52);
+  const cellH = parseLengthPx(computed.height, cellW * CELL_ASPECT);
+  return { cellW, cellH };
 }
 
 function readGridMetrics(el: HTMLElement): {
   cellW: number;
   cellH: number;
   lineColor: string;
-  glowRadius: number;
-  glowPeak: number;
   lineGlowRadius: number;
   lineGlowBoost: number;
 } {
   const root = getComputedStyle(document.documentElement);
-  const cellW = parseLengthPx(root.getPropertyValue(CELL_W_VAR), 40);
-  const cellH = parseLengthPx(root.getPropertyValue(CELL_H_VAR), 75);
-  const glowRadius = parseLengthPx(root.getPropertyValue(GLOW_RADIUS_VAR), 240);
-  const glowPeak = parsePercent(root.getPropertyValue(GLOW_PEAK_VAR), 0.11);
-  const lineGlowRadius = parseLengthPx(root.getPropertyValue(LINE_GLOW_RADIUS_VAR), 200);
-  const lineGlowBoost = parsePercent(root.getPropertyValue(LINE_GLOW_BOOST_VAR), 0.72);
+  const { cellW, cellH } = readResolvedCellSize();
+  const lineGlowRadius = parseLengthPx(root.getPropertyValue(LINE_GLOW_RADIUS_VAR), 168);
+  const lineGlowBoost = parsePercent(root.getPropertyValue(LINE_GLOW_BOOST_VAR), 0.78);
   return {
     cellW,
     cellH,
     lineColor: resolveLineColor(el),
-    glowRadius,
-    glowPeak,
     lineGlowRadius,
     lineGlowBoost,
   };
@@ -198,23 +195,49 @@ function resizeSurface(state: GridSurfaceState): void {
   state.dirty = true;
 }
 
+function distanceToAxisSegment(
+  cx: number,
+  cy: number,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+): number {
+  if (x1 === x2) {
+    const perp = Math.abs(cx - x1);
+    const yMin = Math.min(y1, y2);
+    const yMax = Math.max(y1, y2);
+    if (cy >= yMin && cy <= yMax) return perp;
+    const along = cy < yMin ? yMin - cy : cy - yMax;
+    return Math.hypot(perp, along);
+  }
+  const perp = Math.abs(cy - y1);
+  const xMin = Math.min(x1, x2);
+  const xMax = Math.max(x1, x2);
+  if (cx >= xMin && cx <= xMax) return perp;
+  const along = cx < xMin ? xMin - cx : cx - xMax;
+  return Math.hypot(perp, along);
+}
+
 function lineGlowFalloff(
-  px: number,
-  py: number,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
   cx: number,
   cy: number,
   radius: number,
   influence: number,
 ): number {
   if (influence <= 0.001) return 0;
-  const distance = Math.hypot(cx - px, cy - py);
+  const distance = distanceToAxisSegment(cx, cy, x1, y1, x2, y2);
   if (distance >= radius) return 0;
   const t = 1 - distance / radius;
   return t * t * influence;
 }
 
 function drawBaseGrid(state: GridSurfaceState, cx: number, cy: number, influence: number): void {
-  const { ctx, width, height, cellW, cellH, lineColor, lineRgba, glowRgba, lineGlowRadius, lineGlowBoost } =
+  const { ctx, width, height, cellW, cellH, lineColor, lineRgba, accentRgba, lineGlowRadius, lineGlowBoost } =
     state;
 
   ctx.lineWidth = 1;
@@ -225,12 +248,10 @@ function drawBaseGrid(state: GridSurfaceState, cx: number, cy: number, influence
   const startX = centerX - Math.ceil(width / 2 / cellW) * cellW;
 
   const strokeSegment = (x1: number, y1: number, x2: number, y2: number): void => {
-    const midX = (x1 + x2) / 2;
-    const midY = (y1 + y2) / 2;
-    const falloff = lineGlowFalloff(midX, midY, cx, cy, lineGlowRadius, influence);
+    const falloff = lineGlowFalloff(x1, y1, x2, y2, cx, cy, lineGlowRadius, influence);
     const boost = falloff * lineGlowBoost;
     if (boost > 0.004) {
-      const mixed = mixRgba(lineRgba, glowRgba, boost);
+      const mixed = mixRgba(lineRgba, accentRgba, boost);
       ctx.strokeStyle = rgbaToCss(mixed);
     } else {
       ctx.strokeStyle = lineColor;
@@ -262,26 +283,6 @@ function drawBaseGrid(state: GridSurfaceState, cx: number, cy: number, influence
   }
 }
 
-function drawTerracottaGlow(state: GridSurfaceState): void {
-  const { ctx, width, height, smoothX: cx, smoothY: cy, influence, glowRgba, glowRadius, glowPeak } =
-    state;
-  if (influence <= 0.02) return;
-
-  const peakAlpha = glowRgba.a > 0 ? glowRgba.a : glowPeak;
-  const { r, g, b } = glowRgba;
-
-  const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, glowRadius);
-  gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${peakAlpha * 0.95 * influence})`);
-  gradient.addColorStop(0.28, `rgba(${r}, ${g}, ${b}, ${peakAlpha * 0.42 * influence})`);
-  gradient.addColorStop(0.58, `rgba(${r}, ${g}, ${b}, ${peakAlpha * 0.12 * influence})`);
-  gradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
-
-  ctx.save();
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, width, height);
-  ctx.restore();
-}
-
 function drawGrid(state: GridSurfaceState): void {
   const { ctx, width, height } = state;
   const cx = state.smoothX;
@@ -289,11 +290,6 @@ function drawGrid(state: GridSurfaceState): void {
   const influence = state.influence;
 
   ctx.clearRect(0, 0, width, height);
-
-  if (influence > 0.02 && state.pointer.active) {
-    drawTerracottaGlow(state);
-  }
-
   drawBaseGrid(state, cx, cy, influence);
 }
 
@@ -389,9 +385,7 @@ function syncThemeMetrics(state: GridSurfaceState): void {
   state.cellH = metrics.cellH;
   state.lineColor = metrics.lineColor;
   state.lineRgba = parseCssColor(metrics.lineColor);
-  state.glowRgba = parseCssColor(resolveGlowColor());
-  state.glowRadius = metrics.glowRadius;
-  state.glowPeak = metrics.glowPeak;
+  state.accentRgba = parseCssColor(resolveLineAccentColor());
   state.lineGlowRadius = metrics.lineGlowRadius;
   state.lineGlowBoost = metrics.lineGlowBoost;
   state.dirty = true;
@@ -430,9 +424,7 @@ function attachSurface(el: HTMLElement): void {
     influence: 0,
     lineColor: metrics.lineColor,
     lineRgba: parseCssColor(metrics.lineColor),
-    glowRgba: parseCssColor(resolveGlowColor()),
-    glowRadius: metrics.glowRadius,
-    glowPeak: metrics.glowPeak,
+    accentRgba: parseCssColor(resolveLineAccentColor()),
     lineGlowRadius: metrics.lineGlowRadius,
     lineGlowBoost: metrics.lineGlowBoost,
     cellW: metrics.cellW,
