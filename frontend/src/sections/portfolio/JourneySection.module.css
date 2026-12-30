@@ -26,6 +26,7 @@
 }
 
 .technicalBlock {
+  composes: card-dotted-hover from global;
   display: flex;
   flex-direction: column;
   gap: var(--gap-related);

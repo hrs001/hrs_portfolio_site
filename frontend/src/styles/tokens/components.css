@@ -10,6 +10,8 @@
   --card-bg: var(--surface-major-card);
   --card-border: var(--border-major-card);
 
+  --card-dotted-hover-color: var(--primitive-terracotta);
+
   --input-bg: var(--color-bg-elevated);
   --input-text: var(--color-text-primary);
   --input-border: var(--color-border-default);

@@ -1,4 +1,5 @@
 .section {
+  flex: 1;
   margin-inline: calc(-1 * var(--gutter));
   background: var(--surface-beyond-contact);
   color: var(--color-on-beyond-contact);

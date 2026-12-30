@@ -1,4 +1,5 @@
 .card {
+  composes: card-dotted-hover from global;
   display: flex;
   flex-direction: column;
   align-self: stretch;

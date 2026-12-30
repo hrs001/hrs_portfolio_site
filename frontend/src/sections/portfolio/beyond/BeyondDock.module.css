@@ -1,4 +1,5 @@
 .dock {
+  composes: card-dotted-hover from global;
   --dock-width: fit-content;
   --dock-padding-y: 12px;
   --dock-padding-x: 12px;
@@ -172,6 +173,7 @@
 }
 
 .control {
+  composes: card-dotted-hover from global;
   width: 100%;
   border-radius: var(--radius-sm);
   text-decoration: none;

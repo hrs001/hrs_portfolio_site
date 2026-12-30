@@ -2,13 +2,18 @@
   composes: editorialGridSurface from "../styles/editorialGrid.module.css";
   --editorial-grid-color: var(--editorial-grid-color-warm);
   --editorial-grid-opacity: var(--editorial-grid-opacity-warm);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
   background: var(--color-bg-page);
 }
 
 .page {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  min-height: calc(100dvh - var(--header-height) - var(--space-5));
+  min-height: 0;
   padding-block: var(--space-6);
   box-sizing: border-box;
 }
@@ -142,10 +147,6 @@
 }
 
 @media (max-width: 767px) {
-  .page {
-    min-height: calc(100dvh - var(--header-height) - var(--space-5));
-  }
-
   .workspace {
     flex: none;
     min-height: auto;

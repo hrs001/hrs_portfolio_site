@@ -24,6 +24,7 @@
 }
 
 .activityPanel {
+  composes: card-dotted-hover from global;
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--gap-related);

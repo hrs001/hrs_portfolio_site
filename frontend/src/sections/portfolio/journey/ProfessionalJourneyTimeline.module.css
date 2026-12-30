@@ -118,6 +118,7 @@
 }
 
 .projectBody {
+  composes: card-dotted-hover from global;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);

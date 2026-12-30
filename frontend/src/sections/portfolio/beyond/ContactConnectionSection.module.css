@@ -51,6 +51,7 @@
 
 .methodList,
 .resumeList {
+  composes: card-dotted-hover from global;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -122,6 +123,7 @@
 }
 
 .profileLink {
+  composes: card-dotted-hover from global;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -174,6 +176,7 @@
 }
 
 .resumeAction {
+  composes: card-dotted-hover from global;
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;

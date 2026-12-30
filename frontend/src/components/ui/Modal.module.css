@@ -10,7 +10,7 @@
 }
 
 .dialog {
-  position: relative;
+  composes: card-dotted-hover from global;
   width: min(100%, 640px);
   max-height: min(90vh, 900px);
   overflow: auto;

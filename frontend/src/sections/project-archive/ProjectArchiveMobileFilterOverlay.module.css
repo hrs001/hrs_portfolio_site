@@ -1,4 +1,5 @@
 .panel {
+  composes: card-dotted-hover from global;
   flex-shrink: 0;
   width: 100%;
   max-height: min(70dvh, 100%);

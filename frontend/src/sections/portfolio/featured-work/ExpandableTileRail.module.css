@@ -30,7 +30,7 @@
 }
 
 .tile {
-  position: relative;
+  composes: card-dotted-hover from global;
   min-width: 0;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-major-card);
@@ -72,16 +72,6 @@
 /* Focus ring drawn above the clipped tile content. */
 .trigger:focus-visible {
   outline: none;
-}
-
-.tile:has(> .trigger:focus-visible)::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  z-index: 2;
-  border: 2px solid var(--color-focus-ring);
-  border-radius: calc(var(--radius-lg) - 4px);
-  pointer-events: none;
 }
 
 .lead,

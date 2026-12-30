@@ -55,6 +55,7 @@
 }
 
 .tab {
+  composes: card-dotted-hover from global;
   flex: 1 1 calc(50% - var(--space-2));
   min-width: 9.5rem;
   margin: 0;
@@ -80,12 +81,8 @@
   padding: calc(var(--space-2) - 1px) calc(var(--space-3) - 1px);
 }
 
-.tab:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
 .mobilePanel {
+  composes: card-dotted-hover from global;
   height: var(--skills-panel-height);
   min-height: var(--skills-panel-height);
   max-height: var(--skills-panel-height);
@@ -135,6 +132,7 @@
   }
 
   .desktopStrip {
+    composes: card-dotted-hover from global;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     height: var(--skills-panel-height);
