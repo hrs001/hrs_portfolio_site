@@ -34,11 +34,11 @@
 }
 
 :root.dark .root {
-  --detail-bg: var(--primitive-charcoal);
+  --detail-bg: var(--primitive-dark-surface);
   --detail-hero-bg: var(--primitive-deep-charcoal);
-  --detail-fg-muted: color-mix(in srgb, var(--primitive-darker-cream) 88%, var(--primitive-charcoal));
+  --detail-fg-muted: color-mix(in srgb, var(--primitive-darker-cream) 88%, var(--primitive-dark-surface));
   --detail-border: color-mix(in srgb, var(--primitive-darker-cream) 18%, transparent);
-  --detail-surface: color-mix(in srgb, var(--primitive-cream) 5%, var(--primitive-deep-charcoal));
+  --detail-surface: color-mix(in srgb, var(--primitive-cream) 6%, var(--primitive-dark-surface));
 }
 
 /* —— Hero —— */
@@ -372,8 +372,6 @@
 
 .metricCardHighlight {
   grid-column: 1 / -1;
-  border-color: color-mix(in srgb, var(--detail-accent) 55%, var(--detail-border));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--detail-accent) 22%, transparent);
 }
 
 @media (min-width: 768px) {
