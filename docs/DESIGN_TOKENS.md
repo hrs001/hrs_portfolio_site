@@ -77,7 +77,11 @@ Dark theme redefines the same tokens via `color-mix` against `--color-bg-page`.
 | Small desktop | 1024–1279px |
 | Large desktop | ≥ 1280px |
 
-## Typography (Phase 4.8.2 — six styles)
+## Typography
+
+**Families:** `--font-family-display` (Playfair Display) for headings, titles, and metrics; `--font-family-body` / `--font-family-mono` (JetBrains Mono) for body, UI, labels, and forms.
+
+### Type scale (six styles)
 
 | Token | Utility | Role |
 | --- | --- | --- |

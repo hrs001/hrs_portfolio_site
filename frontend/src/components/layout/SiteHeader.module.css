@@ -43,6 +43,7 @@
 }
 
 .navLink {
+  font-family: var(--font-family-mono);
   font-size: var(--type-interactive);
   font-weight: 500;
   color: var(--color-text-primary);
@@ -83,6 +84,7 @@
   min-height: var(--touch-min);
   display: flex;
   align-items: center;
+  font-family: var(--font-family-mono);
   font-size: var(--type-body);
   color: var(--color-text-primary);
   text-decoration: none;

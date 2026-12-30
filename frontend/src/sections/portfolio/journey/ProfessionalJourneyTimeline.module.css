@@ -140,6 +140,7 @@
 
 .projectTitle {
   margin: 0;
+  font-family: var(--font-family-display);
   font-size: var(--type-heading-sm, var(--type-heading));
   line-height: var(--leading-heading);
   font-weight: var(--font-weight-semibold);

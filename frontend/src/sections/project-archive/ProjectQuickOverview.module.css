@@ -386,6 +386,7 @@
 
 .metricLabel {
   margin: 0;
+  font-family: var(--font-family-mono);
   font-size: var(--type-secondary);
   line-height: var(--leading-secondary);
   color: var(--detail-fg);

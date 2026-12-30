@@ -28,9 +28,8 @@ Implementation: `html.dark` class + `data-theme` on `document.documentElement`.
 
 | Role | Family |
 | --- | --- |
-| Editorial headings | Playfair Display (600, 700) |
-| Body & UI | Inter (400, 500, 600) |
-| Technical / metadata | JetBrains Mono (400, 500) |
+| Editorial (headings, titles, metrics, quotes) | Playfair Display (500–700) |
+| Technical (body, UI, nav, labels, forms) | JetBrains Mono (400–600) |
 
 Self-hosted WOFF2 under `frontend/src/assets/fonts/`, `font-display: swap`, system fallbacks in `--font-family-*`.
 

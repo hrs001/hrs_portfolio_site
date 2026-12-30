@@ -90,7 +90,7 @@ Two `ProjectExplorer` instances (desktop/mobile layouts) — one hidden via CSS 
 
 ## Theme & typography
 
-Warm Botanical Studio tokens (`frontend/src/styles/tokens/`). Playfair Display, Inter, JetBrains Mono (self-hosted).
+Warm Botanical Studio tokens (`frontend/src/styles/tokens/`). Playfair Display + JetBrains Mono only (self-hosted).
 
 ## Cross-references
 

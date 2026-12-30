@@ -129,6 +129,7 @@
 }
 
 .rowCategory {
+  font-family: var(--font-family-mono);
   font-size: var(--type-metadata);
   font-weight: 500;
   line-height: 1.25;
@@ -142,16 +143,16 @@
 }
 
 .rowTitle {
-  font-family: var(--font-family-body);
+  font-family: var(--font-family-display);
   font-size: var(--type-secondary);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   line-height: 1.35;
   color: var(--color-text-primary);
   transition: color 160ms ease, font-weight 160ms ease;
 }
 
 .rowActive .rowTitle {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
 }
 

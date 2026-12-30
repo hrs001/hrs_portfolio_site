@@ -61,7 +61,7 @@ function isFocusVisible(element: Element): boolean {
 function createMeasurer(): MeasureEm {
   const context = document.createElement("canvas").getContext("2d");
   if (!context) return estimateEm;
-  context.font = '600 100px "Playfair Display", Georgia, serif';
+  context.font = '600 100px "Playfair Display", ui-serif, serif';
   const cache = new Map<string, number>();
   return (text) => {
     let em = cache.get(text);
