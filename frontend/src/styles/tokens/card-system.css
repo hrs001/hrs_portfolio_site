@@ -67,13 +67,13 @@
   /**
    * Featured work cards — projects, achievements, certifications only.
    */
-  --featured-work-card-bg: #faf8f4;
-  --featured-work-card-fg-primary: #292923;
-  --featured-work-card-fg-secondary: #716b62;
-  --featured-work-card-border: color-mix(in srgb, #716b62 32%, #e8e0d4);
-  --featured-work-card-link: #c2410c;
-  --featured-work-card-link-hover: #f97316;
-  --featured-work-card-emphasis: #f97316;
+  --featured-work-card-bg: #c2410c;
+  --featured-work-card-fg-primary: #fff9f0;
+  --featured-work-card-fg-secondary: #f5e6cc;
+  --featured-work-card-border: color-mix(in srgb, #f5e6cc 38%, #c2410c);
+  --featured-work-card-link: #f5e6cc;
+  --featured-work-card-link-hover: #ffffff;
+  --featured-work-card-emphasis: #fff9f0;
 
   /* Geometry */
   --card-radius-outer: 16px;
@@ -148,13 +148,13 @@
   --card-on-neutral-border: #57504c;
   --card-on-nested-border: color-mix(in srgb, #57504c 45%, #35302d);
 
-  --featured-work-card-bg: #302d2a;
-  --featured-work-card-fg-primary: #f5f0e8;
-  --featured-work-card-fg-secondary: #c9bfb3;
-  --featured-work-card-border: color-mix(in srgb, #c9bfb3 24%, #3d3935);
-  --featured-work-card-link: #fdba74;
-  --featured-work-card-link-hover: #f97316;
-  --featured-work-card-emphasis: #f97316;
+  --featured-work-card-bg: #f97316;
+  --featured-work-card-fg-primary: #292524;
+  --featured-work-card-fg-secondary: #292524;
+  --featured-work-card-border: color-mix(in srgb, #292524 26%, #f97316);
+  --featured-work-card-link: #292524;
+  --featured-work-card-link-hover: #ffffff;
+  --featured-work-card-emphasis: #292524;
 
   --card-glow-opacity-hover: 20%;
 }
