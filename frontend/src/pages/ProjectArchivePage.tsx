@@ -83,7 +83,7 @@ export function ProjectArchivePage() {
   };
 
   return (
-    <div className={styles.archiveSurface}>
+    <div id="projects" className={styles.archiveSurface}>
       <Container width="wide" className={styles.page}>
       <header className={styles.intro}>
         <p className="type-section-eyebrow type-section-eyebrow--work">Projects</p>

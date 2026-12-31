@@ -214,14 +214,19 @@
   --editorial-grid-color: var(--editorial-grid-color-canvas);
   --editorial-grid-opacity: var(--editorial-grid-opacity-canvas);
 
-  /* Cursor-revealed continuous grid (desktop, fine pointer) */
-  --editorial-grid-line-accent: var(--primitive-terracotta);
+  /* Cursor-revealed continuous grid (desktop, fine pointer).
+     Light theme uses a deeper terracotta mix so 1px lines hold contrast on cream. */
+  --editorial-grid-line-accent: color-mix(
+    in srgb,
+    var(--primitive-terracotta) 38%,
+    var(--primitive-darker-orange)
+  );
   --editorial-grid-reveal-radius: 220px;
-  --editorial-grid-reveal-opacity-peak: 44%;
+  --editorial-grid-reveal-opacity-peak: 78%;
 
-  /* Diagonal grid-line illumination (per-section, cursor-independent) */
+  /* Diagonal grid-line illumination uses the cursor-reveal peak and radius. */
   --editorial-grid-sweep-band: 108px;
-  --editorial-grid-sweep-opacity-peak: 22%;
+  --editorial-grid-sweep-opacity-peak: var(--editorial-grid-reveal-opacity-peak);
 
   --header-height: 64px;
 }
@@ -420,6 +425,7 @@
   --editorial-grid-color-footer: var(--primitive-darker-cream);
   --editorial-grid-opacity-footer: 6.5%;
 
+  --editorial-grid-line-accent: var(--primitive-terracotta);
   --editorial-grid-reveal-opacity-peak: 58%;
 }
 

@@ -7,15 +7,11 @@ import "@/styles/editorialGrid.module.css";
 import {
   attenuateSweepForCursor,
   combineRevealAlphas,
-  createSweepSurfaceState,
-  disconnectSweepVisibilityObserver,
-  observeSweepSurface,
+  pageSweepHasVisiblePass,
+  resetPageSweep,
   segmentSweepAlpha,
-  setSweepWakeHandler,
-  sweepHasVisiblePass,
-  tickSweepSurface,
-  unobserveSweepSurface,
-  type SweepSurfaceState,
+  surfaceUsesPageSweep,
+  tickPageSweep,
 } from "@/utils/editorialGridSweep";
 
 const SURFACE_SELECTOR = '[class*="editorialGridSurface"]';
@@ -59,7 +55,7 @@ type GridSurfaceState = {
   dirty: boolean;
   painted: boolean;
   rect: DOMRect;
-  sweep: SweepSurfaceState | null;
+  sweepEnabled: boolean;
 };
 
 const globalPointer = {
@@ -125,17 +121,62 @@ function parseCssColor(cssColor: string): Rgba {
   const probe = ensureColorProbe();
   probe.style.color = cssColor;
   const computed = getComputedStyle(probe).color;
-  const match = computed.match(
-    /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/,
+
+  const rgb = computed.match(
+    /rgba?\(\s*([\d.]+)(?:\s*,\s*|\s+)([\d.]+)(?:\s*,\s*|\s+)([\d.]+)(?:\s*[/,]\s*([\d.]+%?))?\s*\)/i,
   );
-  if (!match) {
-    return { r: 217, g: 119, b: 87, a: 1 };
+  if (rgb) {
+    return {
+      r: Number(rgb[1]),
+      g: Number(rgb[2]),
+      b: Number(rgb[3]),
+      a: parseCssAlpha(rgb[4]),
+    };
   }
+
+  const srgb = computed.match(
+    /color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+%?))?\s*\)/i,
+  );
+  if (srgb) {
+    return {
+      r: Number(srgb[1]) * 255,
+      g: Number(srgb[2]) * 255,
+      b: Number(srgb[3]) * 255,
+      a: parseCssAlpha(srgb[4]),
+    };
+  }
+
+  const sampled = sampleCssColor(computed);
+  if (sampled) return sampled;
+
+  return { r: 217, g: 119, b: 87, a: 1 };
+}
+
+function parseCssAlpha(value: string | undefined): number {
+  if (value === undefined) return 1;
+  if (value.endsWith("%")) return Number.parseFloat(value) / 100;
+  const n = Number.parseFloat(value);
+  return Number.isFinite(n) ? n : 1;
+}
+
+function sampleCssColor(cssColor: string): Rgba | null {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1;
+  canvas.height = 1;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return null;
+  ctx.clearRect(0, 0, 1, 1);
+  ctx.fillStyle = "#000";
+  ctx.fillStyle = cssColor;
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+  if (a === 0) return null;
+  const unpremultiply = a === 255 ? 1 : 255 / a;
   return {
-    r: Number(match[1]),
-    g: Number(match[2]),
-    b: Number(match[3]),
-    a: match[4] !== undefined ? Number(match[4]) : 1,
+    r: Math.min(255, r * unpremultiply),
+    g: Math.min(255, g * unpremultiply),
+    b: Math.min(255, b * unpremultiply),
+    a: a / 255,
   };
 }
 
@@ -288,7 +329,7 @@ function segmentCombinedAlpha(
   influence: number,
   now: number,
 ): number {
-  const { revealRadius, revealPeak, accentRgba, sweep } = state;
+  const { revealRadius, revealPeak, accentRgba, sweepEnabled } = state;
   const pointerAlpha = segmentRevealAlpha(
     x1,
     y1,
@@ -302,19 +343,19 @@ function segmentCombinedAlpha(
     accentRgba.a,
   );
 
-  if (!sweep) {
+  if (!sweepEnabled) {
     return pointerAlpha;
   }
 
   const midX = (x1 + x2) * 0.5;
   const midY = (y1 + y2) * 0.5;
+  const pageX = midX + state.rect.left + window.scrollX;
+  const pageY = midY + state.rect.top + window.scrollY;
   let sweepAlpha = segmentSweepAlpha(
-    x1,
-    y1,
-    x2,
-    y2,
-    sweep,
+    pageX,
+    pageY,
     now,
+    revealRadius,
     revealPeak,
     accentRgba.a,
   );
@@ -351,13 +392,13 @@ function strokeIfVisible(
 }
 
 function drawSurfaceGrid(state: GridSurfaceState, now: number): void {
-  const { ctx, width, height, cellW, cellH, sweep } = state;
+  const { ctx, width, height, cellW, cellH, sweepEnabled } = state;
   const rect = state.rect;
   const pointerX = globalPointer.smoothX - rect.left;
   const pointerY = globalPointer.smoothY - rect.top;
   const influence = pointerEnabled ? globalPointer.influence : 0;
 
-  const sweepLive = sweep ? sweepHasVisiblePass(sweep, now) : false;
+  const sweepLive = sweepEnabled && pageSweepHasVisiblePass(now);
   const pointerLive = influence > 0.001;
   const visible = isRectVisible(rect);
 
@@ -454,15 +495,16 @@ function stepGlobalPointer(): boolean {
   return moved || globalPointer.active || globalPointer.influence > 0.008;
 }
 
-function stepSweepSurfaces(now: number): boolean {
-  let animating = false;
+function hasPageSweepSurface(): boolean {
   for (const state of surfaces) {
-    if (!state.sweep) continue;
-    if (tickSweepSurface(state.sweep, state.el, state.width, state.height, now)) {
-      animating = true;
-    }
+    if (state.sweepEnabled) return true;
   }
-  return animating;
+  return false;
+}
+
+function stepSweepSurfaces(now: number): boolean {
+  if (!hasPageSweepSurface()) return false;
+  return tickPageSweep(now);
 }
 
 function frame(): void {
@@ -480,7 +522,7 @@ function frame(): void {
   for (const state of surfaces) {
     refreshSurfaceRect(state);
     const visible = isRectVisible(state.rect);
-    const sweepLive = state.sweep ? sweepHasVisiblePass(state.sweep, now) : false;
+    const sweepLive = state.sweepEnabled && pageSweepHasVisiblePass(now);
     const idleClear = visible && state.painted && !pointerAnimating && !sweepLive;
     const needsDraw =
       state.dirty ||
@@ -546,6 +588,30 @@ function onPointerLeave(): void {
   markVisibleDirty();
 }
 
+function readOpaqueBackground(el: HTMLElement): Rgba | null {
+  let node: HTMLElement | null = el;
+  while (node) {
+    const bg = parseCssColor(getComputedStyle(node).backgroundColor);
+    if (bg.a >= 0.6) return bg;
+    node = node.parentElement;
+  }
+  return parseCssColor(getComputedStyle(document.body).backgroundColor);
+}
+
+function surfaceUsesMultiplyBlend(el: HTMLElement): boolean {
+  if (document.documentElement.classList.contains("dark")) return false;
+  const bg = readOpaqueBackground(el);
+  if (!bg) return false;
+  const luminance = (0.2126 * bg.r + 0.7152 * bg.g + 0.0722 * bg.b) / 255;
+  return luminance >= 0.55;
+}
+
+function syncCanvasBlend(state: GridSurfaceState): void {
+  state.canvas.style.mixBlendMode = surfaceUsesMultiplyBlend(state.el)
+    ? "multiply"
+    : "normal";
+}
+
 function syncThemeMetrics(state: GridSurfaceState): void {
   const metrics = readRevealMetrics();
   state.cellW = metrics.cellW;
@@ -553,6 +619,7 @@ function syncThemeMetrics(state: GridSurfaceState): void {
   state.accentRgba = metrics.accentRgba;
   state.revealRadius = metrics.revealRadius;
   state.revealPeak = metrics.revealPeak;
+  syncCanvasBlend(state);
   state.dirty = true;
 }
 
@@ -570,10 +637,8 @@ function attachSurface(el: HTMLElement): void {
 
   el.classList.add(ACTIVE_CLASS);
 
-  const sweep = createSweepSurfaceState(el);
-  if (sweep) {
-    observeSweepSurface(el, sweep);
-  }
+  const sweepEnabled = surfaceUsesPageSweep(el);
+  canvas.style.mixBlendMode = surfaceUsesMultiplyBlend(el) ? "multiply" : "normal";
 
   const state: GridSurfaceState = {
     el,
@@ -590,7 +655,7 @@ function attachSurface(el: HTMLElement): void {
     dirty: true,
     painted: false,
     rect: el.getBoundingClientRect(),
-    sweep,
+    sweepEnabled,
   };
 
   surfaces.add(state);
@@ -607,7 +672,7 @@ function attachSurface(el: HTMLElement): void {
   }
   resizeObserver.observe(el);
 
-  if (sweep) {
+  if (sweepEnabled) {
     ensureRunning();
   }
 }
@@ -615,9 +680,6 @@ function attachSurface(el: HTMLElement): void {
 function detachSurface(el: HTMLElement): void {
   for (const state of surfaces) {
     if (state.el !== el) continue;
-    if (state.sweep) {
-      unobserveSweepSurface(el);
-    }
     surfaces.delete(state);
     resizeObserver?.unobserve(el);
     state.canvas.remove();
@@ -657,7 +719,7 @@ function onScrollOrResize(): void {
     const now = performance.now();
     for (const state of surfaces) {
       refreshSurfaceRect(state);
-      if (state.sweep && sweepHasVisiblePass(state.sweep, now) && isRectVisible(state.rect)) {
+      if (state.sweepEnabled && pageSweepHasVisiblePass(now) && isRectVisible(state.rect)) {
         sweepLive = true;
         state.dirty = true;
       } else if (!isRectVisible(state.rect) && state.painted) {
@@ -705,7 +767,7 @@ function disableInteractiveGrid(): void {
   for (const state of [...surfaces]) {
     detachSurface(state.el);
   }
-  disconnectSweepVisibilityObserver();
+  resetPageSweep();
   running = false;
   if (rafId) {
     cancelAnimationFrame(rafId);
@@ -741,9 +803,6 @@ export function initEditorialGridMagnetic(): () => void {
 
   disabled = false;
   pointerEnabled = !isPointerInteractionDisabled();
-  setSweepWakeHandler(() => {
-    markVisibleDirty();
-  });
 
   enableInteractiveGrid();
   requestAnimationFrame(syncSurfaces);
@@ -788,7 +847,6 @@ export function initEditorialGridMagnetic(): () => void {
     fineHoverMq.removeEventListener("change", onMqChange);
     resizeObserver?.disconnect();
     resizeObserver = null;
-    setSweepWakeHandler(null);
     disableInteractiveGrid();
     colorProbe?.remove();
     colorProbe = null;

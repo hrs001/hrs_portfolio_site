@@ -1,6 +1,6 @@
 /**
  * Editorial grid surface marker — geometry from design tokens; lines drawn only by
- * editorialGridMagnetic.ts (invisible by default; cursor-reveal on desktop; diagonal illumination on portfolio sections).
+ * editorialGridMagnetic.ts (invisible by default; cursor-reveal on desktop; one page-wide diagonal illumination).
  */
 
 .editorialGridSurface {
