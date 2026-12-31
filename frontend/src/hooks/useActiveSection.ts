@@ -1,4 +1,8 @@
 import { useEffect, useState } from "react";
+import {
+  getProgrammaticScrollAnchor,
+  subscribeProgrammaticScroll,
+} from "@/utils/scrollToSection";
 
 /**
  * Tracks which portfolio section anchor is currently dominant in the viewport
@@ -10,12 +14,19 @@ export function useActiveSection(anchors: string[], enabled: boolean): string {
 
   useEffect(() => {
     if (!enabled || typeof window === "undefined") {
+      setActiveAnchor("hero");
       return;
     }
 
     const orderedIds = ["hero", ...anchors.filter((a) => a && a !== "hero")];
 
     const computeActive = () => {
+      const locked = getProgrammaticScrollAnchor();
+      if (locked) {
+        setActiveAnchor(locked);
+        return;
+      }
+
       if (window.scrollY < 120) {
         setActiveAnchor("hero");
         return;
@@ -61,6 +72,7 @@ export function useActiveSection(anchors: string[], enabled: boolean): string {
 
     window.addEventListener("scroll", onScrollOrResize, { passive: true });
     window.addEventListener("resize", onScrollOrResize, { passive: true });
+    const unsubscribeProgrammatic = subscribeProgrammaticScroll(computeActive);
 
     // Re-evaluate once async CMS sections mount
     const observer =
@@ -69,12 +81,13 @@ export function useActiveSection(anchors: string[], enabled: boolean): string {
         : null;
     const mainEl = document.getElementById("main-content");
     if (observer && mainEl) {
-      observer.observe(mainEl, { childList: true, subtree: false });
+      observer.observe(mainEl, { childList: true, subtree: true });
     }
 
     return () => {
       window.removeEventListener("scroll", onScrollOrResize);
       window.removeEventListener("resize", onScrollOrResize);
+      unsubscribeProgrammatic();
       observer?.disconnect();
     };
   }, [anchors, enabled]);

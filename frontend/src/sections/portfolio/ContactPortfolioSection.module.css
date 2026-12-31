@@ -1,4 +1,7 @@
 .section {
+  composes: editorialGridSurface from "../../styles/editorialGrid.module.css";
+  --editorial-grid-color: var(--editorial-grid-color-dark-ink);
+  --editorial-grid-opacity: var(--editorial-grid-opacity-dark-ink);
   flex: 1;
   margin-inline: calc(-1 * var(--gutter));
   background: var(--surface-beyond-contact);

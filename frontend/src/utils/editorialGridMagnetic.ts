@@ -1,9 +1,23 @@
 /**
  * Continuous page-aligned editorial grid — invisible by default, terracotta lines revealed
  * near the cursor. One global coordinate system; per-section canvases clip to grid surfaces.
+ * Portfolio sections add independent ambient breathing glow on grid segments (see editorialGridAmbient).
  */
 
 import "@/styles/editorialGrid.module.css";
+import {
+  ambientHasVisibleGlow,
+  attenuateAmbientForCursor,
+  combineRevealAlphas,
+  createAmbientSurfaceState,
+  disconnectAmbientVisibilityObserver,
+  observeAmbientSurface,
+  segmentAmbientAlpha,
+  setAmbientWakeHandler,
+  tickAmbientSurface,
+  unobserveAmbientSurface,
+  type AmbientSurfaceState,
+} from "@/utils/editorialGridAmbient";
 
 const SURFACE_SELECTOR = '[class*="editorialGridSurface"]';
 const CANVAS_CLASS = "editorialGridMagneticCanvas";
@@ -19,9 +33,11 @@ const LINE_STEP = 10;
 const POINTER_SMOOTH = 0.28;
 const INFLUENCE_SMOOTH = 0.14;
 const ALPHA_CUTOFF = 0.006;
+const AMBIENT_SHADOW_BLUR = 9;
 
 let running = false;
 let disabled = false;
+let pointerEnabled = true;
 let rafId = 0;
 let colorProbe: HTMLDivElement | null = null;
 let sizeProbe: HTMLSpanElement | null = null;
@@ -41,6 +57,7 @@ type GridSurfaceState = {
   height: number;
   dpr: number;
   dirty: boolean;
+  ambient: AmbientSurfaceState | null;
 };
 
 const globalPointer = {
@@ -57,9 +74,13 @@ let resizeObserver: ResizeObserver | null = null;
 let mutationObserver: MutationObserver | null = null;
 let scrollHandler: (() => void) | null = null;
 
-function isInteractionDisabled(): boolean {
+function isReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function isPointerInteractionDisabled(): boolean {
   return (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    isReducedMotion() ||
     window.matchMedia("(pointer: coarse)").matches ||
     !window.matchMedia("(hover: hover) and (pointer: fine)").matches
   );
@@ -241,6 +262,62 @@ function segmentRevealAlpha(
   return falloff * influence * peak * accentA;
 }
 
+function segmentCombinedAlpha(
+  state: GridSurfaceState,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  pointerX: number,
+  pointerY: number,
+  influence: number,
+  now: number,
+): number {
+  const { revealRadius, revealPeak, accentRgba, ambient } = state;
+  const pointerAlpha = segmentRevealAlpha(
+    x1,
+    y1,
+    x2,
+    y2,
+    pointerX,
+    pointerY,
+    revealRadius,
+    revealPeak,
+    influence,
+    accentRgba.a,
+  );
+
+  if (!ambient) {
+    return pointerAlpha;
+  }
+
+  const midX = (x1 + x2) * 0.5;
+  const midY = (y1 + y2) * 0.5;
+  let ambientAlpha = segmentAmbientAlpha(
+    x1,
+    y1,
+    x2,
+    y2,
+    ambient,
+    now,
+    revealPeak,
+    accentRgba.a,
+  );
+  ambientAlpha = attenuateAmbientForCursor(
+    ambientAlpha,
+    midX,
+    midY,
+    pointerX,
+    pointerY,
+    pointerAlpha,
+    revealRadius,
+    revealPeak,
+    accentRgba.a,
+  );
+
+  return combineRevealAlphas(pointerAlpha, ambientAlpha, revealPeak, accentRgba.a);
+}
+
 function strokeIfVisible(
   ctx: CanvasRenderingContext2D,
   accentRgba: Rgba,
@@ -258,20 +335,33 @@ function strokeIfVisible(
   ctx.stroke();
 }
 
-function drawSurfaceGrid(state: GridSurfaceState): void {
-  const { ctx, width, height, cellW, cellH, accentRgba, revealRadius, revealPeak } = state;
+function drawSurfaceGrid(state: GridSurfaceState, now: number): void {
+  const { ctx, width, height, cellW, cellH, accentRgba, ambient } = state;
   const rect = state.el.getBoundingClientRect();
   const pointerX = globalPointer.smoothX - rect.left;
   const pointerY = globalPointer.smoothY - rect.top;
-  const influence = globalPointer.influence;
+  const influence = pointerEnabled ? globalPointer.influence : 0;
+
+  const ambientLive = ambient ? ambientHasVisibleGlow(ambient, now) : false;
+  const pointerLive = influence > 0.001;
 
   ctx.clearRect(0, 0, width, height);
 
-  if (influence <= 0.001) return;
+  if (!pointerLive && !ambientLive) return;
 
   ctx.lineWidth = 1;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
+
+  if (ambientLive && !pointerLive) {
+    ctx.shadowBlur = AMBIENT_SHADOW_BLUR;
+    ctx.shadowColor = rgbaToCss({ ...accentRgba, a: 0.22 });
+  } else if (ambientLive && pointerLive) {
+    ctx.shadowBlur = 6;
+    ctx.shadowColor = rgbaToCss({ ...accentRgba, a: 0.14 });
+  } else {
+    ctx.shadowBlur = 0;
+  }
 
   const centerX = layoutCenterX();
   const docTop = rect.top + window.scrollY;
@@ -285,18 +375,7 @@ function drawSurfaceGrid(state: GridSurfaceState): void {
     if (x < -1 || x > width + 1) continue;
     for (let y = 0; y < height; y += LINE_STEP) {
       const y2 = Math.min(y + LINE_STEP, height);
-      const alpha = segmentRevealAlpha(
-        x,
-        y,
-        x,
-        y2,
-        pointerX,
-        pointerY,
-        revealRadius,
-        revealPeak,
-        influence,
-        accentRgba.a,
-      );
+      const alpha = segmentCombinedAlpha(state, x, y, x, y2, pointerX, pointerY, influence, now);
       strokeIfVisible(ctx, accentRgba, alpha, x, y, x, y2);
     }
   }
@@ -309,24 +388,20 @@ function drawSurfaceGrid(state: GridSurfaceState): void {
     if (y < -1 || y > height + 1) continue;
     for (let x = 0; x < width; x += LINE_STEP) {
       const x2 = Math.min(x + LINE_STEP, width);
-      const alpha = segmentRevealAlpha(
-        x,
-        y,
-        x2,
-        y,
-        pointerX,
-        pointerY,
-        revealRadius,
-        revealPeak,
-        influence,
-        accentRgba.a,
-      );
+      const alpha = segmentCombinedAlpha(state, x, y, x2, y, pointerX, pointerY, influence, now);
       strokeIfVisible(ctx, accentRgba, alpha, x, y, x2, y);
     }
   }
+
+  ctx.shadowBlur = 0;
 }
 
 function stepGlobalPointer(): boolean {
+  if (!pointerEnabled) {
+    globalPointer.influence = 0;
+    return false;
+  }
+
   const targetActive = globalPointer.active ? MAX_INFLUENCE : 0;
   globalPointer.influence += (targetActive - globalPointer.influence) * INFLUENCE_SMOOTH;
 
@@ -347,6 +422,17 @@ function stepGlobalPointer(): boolean {
   return moved || globalPointer.active || globalPointer.influence > 0.008;
 }
 
+function stepAmbientSurfaces(now: number): boolean {
+  let animating = false;
+  for (const state of surfaces) {
+    if (!state.ambient) continue;
+    if (tickAmbientSurface(state.ambient, state.width, state.height, now, state.el)) {
+      animating = true;
+    }
+  }
+  return animating;
+}
+
 function frame(): void {
   rafId = 0;
   if (disabled || surfaces.size === 0) {
@@ -354,11 +440,14 @@ function frame(): void {
     return;
   }
 
-  const animating = stepGlobalPointer();
+  const now = performance.now();
+  const pointerAnimating = stepGlobalPointer();
+  const ambientAnimating = stepAmbientSurfaces(now);
+  const animating = pointerAnimating || ambientAnimating;
 
   for (const state of surfaces) {
     if (state.dirty || animating) {
-      drawSurfaceGrid(state);
+      drawSurfaceGrid(state, now);
       state.dirty = false;
     }
   }
@@ -397,7 +486,7 @@ function isPointOverAnySurface(clientX: number, clientY: number): boolean {
 }
 
 function onPointerMove(event: PointerEvent): void {
-  if (disabled || surfaces.size === 0) return;
+  if (disabled || surfaces.size === 0 || !pointerEnabled) return;
   globalPointer.clientX = event.clientX;
   globalPointer.clientY = event.clientY;
   const wasActive = globalPointer.active;
@@ -411,6 +500,7 @@ function onPointerMove(event: PointerEvent): void {
 }
 
 function onPointerLeave(): void {
+  if (!pointerEnabled) return;
   globalPointer.active = false;
   markAllDirty();
   ensureRunning();
@@ -440,6 +530,11 @@ function attachSurface(el: HTMLElement): void {
 
   el.classList.add(ACTIVE_CLASS);
 
+  const ambient = createAmbientSurfaceState(el);
+  if (ambient) {
+    observeAmbientSurface(el, ambient);
+  }
+
   const state: GridSurfaceState = {
     el,
     canvas,
@@ -453,11 +548,12 @@ function attachSurface(el: HTMLElement): void {
     height: 0,
     dpr: 1,
     dirty: true,
+    ambient,
   };
 
   surfaces.add(state);
   resizeSurface(state);
-  drawSurfaceGrid(state);
+  drawSurfaceGrid(state, performance.now());
 
   if (!resizeObserver) {
     resizeObserver = new ResizeObserver(() => {
@@ -468,11 +564,18 @@ function attachSurface(el: HTMLElement): void {
     });
   }
   resizeObserver.observe(el);
+
+  if (ambient) {
+    ensureRunning();
+  }
 }
 
 function detachSurface(el: HTMLElement): void {
   for (const state of surfaces) {
     if (state.el !== el) continue;
+    if (state.ambient) {
+      unobserveAmbientSurface(el);
+    }
     surfaces.delete(state);
     resizeObserver?.unobserve(el);
     state.canvas.remove();
@@ -492,12 +595,23 @@ function syncSurfaces(): void {
   }
 }
 
-function enableInteractiveGrid(): void {
-  if (disabled) return;
-  if (isInteractionDisabled()) return;
-  syncSurfaces();
+function enablePointerListeners(): void {
   document.addEventListener("pointermove", onPointerMove, { passive: true });
   document.addEventListener("pointerleave", onPointerLeave);
+}
+
+function disablePointerListeners(): void {
+  document.removeEventListener("pointermove", onPointerMove);
+  document.removeEventListener("pointerleave", onPointerLeave);
+  globalPointer.active = false;
+}
+
+function enableInteractiveGrid(): void {
+  if (disabled) return;
+  syncSurfaces();
+  if (pointerEnabled) {
+    enablePointerListeners();
+  }
   scrollHandler = () => markAllDirty();
   window.addEventListener("scroll", scrollHandler, { passive: true });
   window.addEventListener("resize", scrollHandler, { passive: true });
@@ -505,8 +619,7 @@ function enableInteractiveGrid(): void {
 
 function disableInteractiveGrid(): void {
   disabled = true;
-  document.removeEventListener("pointermove", onPointerMove);
-  document.removeEventListener("pointerleave", onPointerLeave);
+  disablePointerListeners();
   if (scrollHandler) {
     window.removeEventListener("scroll", scrollHandler);
     window.removeEventListener("resize", scrollHandler);
@@ -515,6 +628,7 @@ function disableInteractiveGrid(): void {
   for (const state of [...surfaces]) {
     detachSurface(state.el);
   }
+  disconnectAmbientVisibilityObserver();
   running = false;
   if (rafId) {
     cancelAnimationFrame(rafId);
@@ -529,14 +643,32 @@ function refreshThemeColors(): void {
   ensureRunning();
 }
 
+function updatePointerCapability(): void {
+  const next = !isPointerInteractionDisabled();
+  if (next === pointerEnabled) return;
+  pointerEnabled = next;
+  if (pointerEnabled) {
+    enablePointerListeners();
+  } else {
+    disablePointerListeners();
+  }
+  markAllDirty();
+  ensureRunning();
+}
+
 export function initEditorialGridMagnetic(): () => void {
   if (typeof window === "undefined") return () => {};
 
-  disabled = false;
-
-  if (isInteractionDisabled()) {
+  if (isReducedMotion()) {
     return () => {};
   }
+
+  disabled = false;
+  pointerEnabled = !isPointerInteractionDisabled();
+  setAmbientWakeHandler(() => {
+    markAllDirty();
+    ensureRunning();
+  });
 
   enableInteractiveGrid();
   requestAnimationFrame(syncSurfaces);
@@ -551,11 +683,14 @@ export function initEditorialGridMagnetic(): () => void {
   const fineHoverMq = window.matchMedia("(hover: hover) and (pointer: fine)");
 
   const onMqChange = (): void => {
-    if (isInteractionDisabled()) {
+    if (isReducedMotion()) {
       disableInteractiveGrid();
     } else if (disabled) {
       disabled = false;
+      pointerEnabled = !isPointerInteractionDisabled();
       enableInteractiveGrid();
+    } else {
+      updatePointerCapability();
     }
   };
 
@@ -578,6 +713,7 @@ export function initEditorialGridMagnetic(): () => void {
     fineHoverMq.removeEventListener("change", onMqChange);
     resizeObserver?.disconnect();
     resizeObserver = null;
+    setAmbientWakeHandler(null);
     disableInteractiveGrid();
     colorProbe?.remove();
     colorProbe = null;

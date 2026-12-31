@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { useNavigation } from "@/hooks/useNavigation";
@@ -7,6 +7,7 @@ import styles from "./SiteFooter.module.css";
 
 export function SiteFooter() {
   const location = useLocation();
+  const navigate = useNavigate();
   const navigation = useNavigation();
   const brandName = navigation.data?.brand_name?.trim() || "Harsh Srivastava";
   const hasProjectsRoute = (navigation.data?.routes ?? []).some((r) => r.path === "/projects");
@@ -44,7 +45,13 @@ export function SiteFooter() {
           <button
             type="button"
             className={styles.backToTop}
-            onClick={() => scrollToTop(false)}
+            onClick={() => {
+              if (location.pathname === "/" && location.hash) {
+                navigate("/");
+                return;
+              }
+              void scrollToTop(false);
+            }}
           >
             <span>Back to top</span>
             <ArrowUp size={14} aria-hidden />

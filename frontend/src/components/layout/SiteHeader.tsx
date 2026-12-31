@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type MouseEvent } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { scrollToSection, scrollToTop } from "@/utils/scrollToSection";
+import { portfolioSectionHref, scrollToSection, scrollToTop } from "@/utils/scrollToSection";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useNavigation } from "@/hooks/useNavigation";
 import { Menu, X } from "lucide-react";
@@ -8,6 +8,10 @@ import { IconButton } from "@/components/ui/IconButton";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Container } from "@/components/layout/Container";
 import styles from "./SiteHeader.module.css";
+
+function isModifiedClick(event: MouseEvent<HTMLAnchorElement>): boolean {
+  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
+}
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,23 +29,41 @@ export function SiteHeader() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const handleHomeTopClick = (event: { preventDefault: () => void }) => {
-    if (isHome) {
-      event.preventDefault();
-      if (location.hash) {
-        navigate("/", { replace: true });
-      }
-      scrollToTop(false);
+  const handleHomeTopClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (isModifiedClick(event)) {
+      closeMenu();
+      return;
     }
+
     closeMenu();
+
+    if (!isHome) {
+      return;
+    }
+
+    event.preventDefault();
+    if (location.hash) {
+      navigate("/");
+      return;
+    }
+    void scrollToTop(false);
   };
 
-  const goToSection = (anchor: string) => (event: { preventDefault: () => void }) => {
-    if (isHome) {
-      event.preventDefault();
-      scrollToSection(anchor);
+  const goToSection = (anchor: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+    if (isModifiedClick(event)) {
+      closeMenu();
+      return;
     }
+
+    event.preventDefault();
     closeMenu();
+
+    if (isHome && location.hash === `#${anchor}`) {
+      void scrollToSection(anchor);
+      return;
+    }
+
+    navigate(portfolioSectionHref(anchor));
   };
 
   const portfolioIsActive = isHome && activeAnchor === "hero";
@@ -49,15 +71,15 @@ export function SiteHeader() {
   const sectionLinks = sections.map((section) => {
     const isActive = isHome && activeAnchor === section.anchor;
     return (
-      <a
+      <Link
         key={section.id}
-        href={`/#${section.anchor}`}
+        to={portfolioSectionHref(section.anchor)}
         className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
         aria-current={isActive ? "location" : undefined}
         onClick={goToSection(section.anchor)}
       >
         {section.label}
-      </a>
+      </Link>
     );
   });
 
@@ -121,14 +143,14 @@ export function SiteHeader() {
           {sections.map((section) => {
             const isActive = isHome && activeAnchor === section.anchor;
             return (
-              <a
+              <Link
                 key={section.id}
-                href={`/#${section.anchor}`}
+                to={portfolioSectionHref(section.anchor)}
                 className={`${styles.mobileLink} ${isActive ? styles.mobileLinkActive : ""}`}
                 onClick={goToSection(section.anchor)}
               >
                 {section.label}
-              </a>
+              </Link>
             );
           })}
           {routes.map((route) => (

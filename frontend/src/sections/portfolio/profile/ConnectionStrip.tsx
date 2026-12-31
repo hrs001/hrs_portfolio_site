@@ -1,10 +1,10 @@
 import type { MouseEvent } from "react";
 import buttonStyles from "@/components/ui/Button.module.css";
+import { usePortfolioSectionNav } from "@/hooks/usePortfolioSectionNav";
 import { ProfileLinkIcon } from "@/sections/portfolio/beyond/ProfileLinkIcon";
 import type { ProfileConnectionsContent } from "@/types/profile";
 import { cn } from "@/utils/cn";
 import { inPageSectionIdFromHref } from "@/utils/inPageSectionLink";
-import { scrollToSection } from "@/utils/scrollToSection";
 import styles from "./ConnectionStrip.module.css";
 
 type ConnectionStripProps = {
@@ -12,6 +12,7 @@ type ConnectionStripProps = {
 };
 
 export function ConnectionStrip({ connections }: ConnectionStripProps) {
+  const goToSection = usePortfolioSectionNav();
   const hasResume = Boolean(connections.resume?.fileUrl);
   const visibleSocial = connections.socialLinks;
   const hasContact = Boolean(connections.contactCta?.href);
@@ -26,7 +27,7 @@ export function ConnectionStrip({ connections }: ConnectionStripProps) {
       const sectionId = inPageSectionIdFromHref(href);
       if (!sectionId) return;
       event.preventDefault();
-      scrollToSection(sectionId);
+      goToSection(sectionId);
     };
 
   return (

@@ -219,6 +219,10 @@
   --editorial-grid-reveal-radius: 220px;
   --editorial-grid-reveal-opacity-peak: 44%;
 
+  /* Ambient breathing glow on grid lines (per-section, cursor-independent) */
+  --editorial-grid-ambient-radius: 108px;
+  --editorial-grid-ambient-opacity-peak: 20%;
+
   --header-height: 64px;
 }
 

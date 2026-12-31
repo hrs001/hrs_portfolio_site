@@ -2,8 +2,8 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/layout/Container";
 import { CONTACT_SECTION_ID } from "@/config/contactSection";
 import { FEATURED_WORK_SECTION_ID } from "@/config/hero";
+import { usePortfolioSectionNav } from "@/hooks/usePortfolioSectionNav";
 import type { HeroContent, HeroImageConfig } from "@/types/hero";
-import { scrollToSection } from "@/utils/scrollToSection";
 import styles from "./HeroSection.module.css";
 
 export type HeroSectionProps = {
@@ -19,8 +19,9 @@ export function HeroSection({
   featuredWorkSectionId = FEATURED_WORK_SECTION_ID,
   contactSectionId = CONTACT_SECTION_ID,
 }: HeroSectionProps) {
-  const handleExplore = () => scrollToSection(featuredWorkSectionId);
-  const handleContact = () => scrollToSection(contactSectionId);
+  const goToSection = usePortfolioSectionNav();
+  const handleExplore = () => goToSection(featuredWorkSectionId);
+  const handleContact = () => goToSection(contactSectionId);
 
   return (
     <section id="hero" className={styles.hero} aria-labelledby="hero-name">
