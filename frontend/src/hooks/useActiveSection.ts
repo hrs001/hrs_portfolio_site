@@ -23,12 +23,12 @@ export function useActiveSection(anchors: string[], enabled: boolean): string {
     const computeActive = () => {
       const locked = getProgrammaticScrollAnchor();
       if (locked) {
-        setActiveAnchor(locked);
+        setActiveAnchor((prev) => (prev === locked ? prev : locked));
         return;
       }
 
       if (window.scrollY < 120) {
-        setActiveAnchor("hero");
+        setActiveAnchor((prev) => (prev === "hero" ? prev : "hero"));
         return;
       }
 
@@ -38,7 +38,8 @@ export function useActiveSection(anchors: string[], enabled: boolean): string {
       if (window.scrollY + viewportHeight >= docHeight - 32 && orderedIds.length > 0) {
         for (let i = orderedIds.length - 1; i >= 0; i -= 1) {
           if (document.getElementById(orderedIds[i])) {
-            setActiveAnchor(orderedIds[i]);
+            const lastId = orderedIds[i];
+            setActiveAnchor((prev) => (prev === lastId ? prev : lastId));
             return;
           }
         }
@@ -54,7 +55,7 @@ export function useActiveSection(anchors: string[], enabled: boolean): string {
           current = id;
         }
       }
-      setActiveAnchor(current);
+      setActiveAnchor((prev) => (prev === current ? prev : current));
     };
 
     computeActive();
