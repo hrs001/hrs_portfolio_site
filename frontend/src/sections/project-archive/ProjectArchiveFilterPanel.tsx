@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { FilterChip } from "@/components/ui/FilterChip";
+import { FilterChipGrid } from "@/sections/project-archive/FilterChipGrid";
 import type { ProjectArchiveFilterState } from "@/utils/projectArchiveFilters";
 import {
   countActiveProjectArchiveFilters,
@@ -81,15 +82,14 @@ export function ProjectArchiveFilterPanel({
         <h3 className={styles.filterHeading} id={`${id}-categories-heading`}>
           Categories
         </h3>
-        <div
-          className={styles.chipRow}
-          role="group"
-          aria-labelledby={`${id}-categories-heading`}
-        >
-          {categoryOptions.length === 0 ? (
-            <p className={styles.filterEmptyOptions}>No categories in published projects.</p>
-          ) : (
-            categoryOptions.map((category) => (
+        {categoryOptions.length === 0 ? (
+          <p className={styles.filterEmptyOptions}>No categories in published projects.</p>
+        ) : (
+          <FilterChipGrid
+            labelledBy={`${id}-categories-heading`}
+            itemCount={categoryOptions.length}
+          >
+            {categoryOptions.map((category) => (
               <FilterChip
                 key={category}
                 className={styles.filterChip}
@@ -103,9 +103,9 @@ export function ProjectArchiveFilterPanel({
               >
                 {category}
               </FilterChip>
-            ))
-          )}
-        </div>
+            ))}
+          </FilterChipGrid>
+        )}
       </div>
 
       <div className={styles.filterGroup}>
@@ -144,17 +144,17 @@ export function ProjectArchiveFilterPanel({
           </div>
         ) : null}
 
-        <div
-          className={`${styles.chipRow} ${styles.chipRowScrollable}`}
-          role="group"
-          aria-labelledby={`${id}-technologies-heading`}
-        >
-          {technologyOptions.length === 0 ? (
-            <p className={styles.filterEmptyOptions}>No technologies in published projects.</p>
-          ) : visibleTechOptions.length === 0 ? (
-            <p className={styles.filterEmptyOptions}>No technologies match &ldquo;{techQuery}&rdquo;.</p>
-          ) : (
-            visibleTechOptions.map((tech) => (
+        {technologyOptions.length === 0 ? (
+          <p className={styles.filterEmptyOptions}>No technologies in published projects.</p>
+        ) : visibleTechOptions.length === 0 ? (
+          <p className={styles.filterEmptyOptions}>No technologies match &ldquo;{techQuery}&rdquo;.</p>
+        ) : (
+          <FilterChipGrid
+            labelledBy={`${id}-technologies-heading`}
+            itemCount={visibleTechOptions.length}
+            desktopScrollable
+          >
+            {visibleTechOptions.map((tech) => (
               <FilterChip
                 key={tech}
                 className={styles.filterChip}
@@ -168,9 +168,9 @@ export function ProjectArchiveFilterPanel({
               >
                 {tech}
               </FilterChip>
-            ))
-          )}
-        </div>
+            ))}
+          </FilterChipGrid>
+        )}
       </div>
     </div>
   );

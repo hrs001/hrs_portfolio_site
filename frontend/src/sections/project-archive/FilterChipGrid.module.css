@@ -1,0 +1,116 @@
+.frame {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.scroller {
+  min-width: 0;
+  max-width: 100%;
+  max-height: calc(3 * 2.25rem + 8px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+  padding: 3px;
+  margin: -3px;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.grid {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-rows: repeat(var(--chip-grid-rows, 3), auto);
+  grid-template-columns: repeat(var(--chip-grid-columns, 1), max-content);
+  align-items: stretch;
+  justify-items: stretch;
+  gap: 0;
+  column-gap: 0;
+  row-gap: 0;
+  width: max-content;
+  max-width: none;
+}
+
+.grid > * {
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin: 0;
+  width: 100%;
+  border-radius: 0;
+}
+
+.frameOverflowEnd .scroller {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+}
+
+.frameOverflowStart .scroller {
+  -webkit-mask-image: linear-gradient(to left, #000 0, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to left, #000 0, #000 calc(100% - 28px), transparent 100%);
+}
+
+.frameOverflowStart.frameOverflowEnd .scroller {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .frameOverflowEnd .scroller,
+  .frameOverflowStart .scroller,
+  .frameOverflowStart.frameOverflowEnd .scroller {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .scroller {
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+    touch-action: auto;
+  }
+
+  .scrollerDesktopScroll {
+    max-height: 184px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-right: var(--space-1);
+  }
+
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-items: start;
+    gap: var(--space-2);
+    column-gap: var(--space-2);
+    row-gap: var(--space-2);
+    width: auto;
+    max-width: 100%;
+  }
+
+  .grid > * {
+    white-space: normal;
+    width: auto;
+    border-radius: var(--radius-sm);
+  }
+}
