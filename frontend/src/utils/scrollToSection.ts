@@ -1,8 +1,10 @@
 const DEFAULT_HEADER_HEIGHT_PX = 64;
 const DEFAULT_SCROLL_GAP_PX = 8;
 const WAIT_FOR_SECTION_TIMEOUT_MS = 10_000;
-const SCROLL_SETTLE_TIMEOUT_MS = 1_200;
-const SCROLL_SETTLE_POLL_MS = 32;
+const SCROLL_ANIMATION_MIN_MS = 650;
+const SCROLL_ANIMATION_MAX_MS = 1_400;
+const SCROLL_ANIMATION_MS_PER_PX = 0.85;
+const USER_INTERRUPT_ATTACH_DELAY_MS = 80;
 const ALIGN_TOLERANCE_PX = 2;
 const SCROLL_KEYS = new Set([
   "ArrowUp",
@@ -123,69 +125,25 @@ function waitForElementById(
   });
 }
 
-function delay(ms: number): Promise<void> {
-  return new Promise((resolve) => {
-    window.setTimeout(resolve, ms);
-  });
-}
-
-async function waitForScrollSettle(
-  generation: number,
-  getTargetTop: () => number,
-  signal?: AbortSignal,
-): Promise<"settled" | "interrupted" | "timeout"> {
-  const started = performance.now();
-  let stableFrames = 0;
-  let interrupted = false;
-
-  const onUserInterrupt = (event: Event) => {
-    if (event instanceof KeyboardEvent && !SCROLL_KEYS.has(event.key)) {
-      return;
-    }
-    interrupted = true;
-  };
-
-  const attachId = window.setTimeout(() => {
-    window.addEventListener("wheel", onUserInterrupt, { passive: true });
-    window.addEventListener("touchstart", onUserInterrupt, { passive: true });
-    window.addEventListener("keydown", onUserInterrupt);
-  }, 80);
-
-  try {
-    while (
-      generation === scrollGeneration &&
-      !signal?.aborted &&
-      !interrupted &&
-      performance.now() - started < SCROLL_SETTLE_TIMEOUT_MS
-    ) {
-      await delay(SCROLL_SETTLE_POLL_MS);
-      const currentY = window.scrollY;
-      const target = getTargetTop();
-      if (Math.abs(currentY - target) <= ALIGN_TOLERANCE_PX) {
-        stableFrames += 1;
-        if (stableFrames >= 2) return "settled";
-      } else {
-        stableFrames = 0;
-      }
-    }
-  } finally {
-    window.clearTimeout(attachId);
-    window.removeEventListener("wheel", onUserInterrupt);
-    window.removeEventListener("touchstart", onUserInterrupt);
-    window.removeEventListener("keydown", onUserInterrupt);
-  }
-
-  if (interrupted || generation !== scrollGeneration || signal?.aborted) {
-    return "interrupted";
-  }
-  return "timeout";
-}
-
 function jumpWindowScroll(top: number): void {
   window.scrollTo({ top, left: 0, behavior: "auto" });
 }
 
-async function animateWindowScroll(
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+}
+
+function scrollAnimationDurationMs(distancePx: number): number {
+  const distance = Math.abs(distancePx);
+  return Math.round(
+    Math.min(
+      SCROLL_ANIMATION_MAX_MS,
+      Math.max(SCROLL_ANIMATION_MIN_MS, distance * SCROLL_ANIMATION_MS_PER_PX),
+    ),
+  );
+}
+
+function animateWindowScroll(
   generation: number,
   getTargetTop: () => number,
   instant: boolean,
@@ -196,28 +154,78 @@ async function animateWindowScroll(
 
   if (Math.abs(window.scrollY - target) <= ALIGN_TOLERANCE_PX) {
     jumpWindowScroll(target);
-    return;
+    return Promise.resolve();
   }
 
-  window.scrollTo({
-    top: target,
-    left: 0,
-    behavior: reduceMotion ? "auto" : "smooth",
+  if (reduceMotion) {
+    jumpWindowScroll(target);
+    return Promise.resolve();
+  }
+
+  const startY = window.scrollY;
+  const durationMs = scrollAnimationDurationMs(target - startY);
+  const startTime = performance.now();
+  let interrupted = false;
+  let attachId = 0;
+  let frameId = 0;
+
+  const onUserInterrupt = (event: Event) => {
+    if (event instanceof KeyboardEvent && !SCROLL_KEYS.has(event.key)) {
+      return;
+    }
+    interrupted = true;
+  };
+
+  const detachInterruptListeners = () => {
+    window.clearTimeout(attachId);
+    window.removeEventListener("wheel", onUserInterrupt);
+    window.removeEventListener("touchstart", onUserInterrupt);
+    window.removeEventListener("keydown", onUserInterrupt);
+  };
+
+  return new Promise((resolve) => {
+    attachId = window.setTimeout(() => {
+      window.addEventListener("wheel", onUserInterrupt, { passive: true });
+      window.addEventListener("touchstart", onUserInterrupt, { passive: true });
+      window.addEventListener("keydown", onUserInterrupt);
+    }, USER_INTERRUPT_ATTACH_DELAY_MS);
+
+    const finish = () => {
+      window.cancelAnimationFrame(frameId);
+      detachInterruptListeners();
+      resolve();
+    };
+
+    const step = (now: number) => {
+      if (
+        generation !== scrollGeneration ||
+        signal?.aborted ||
+        interrupted
+      ) {
+        finish();
+        return;
+      }
+
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / durationMs);
+      const eased = easeInOutCubic(progress);
+      const targetTop = getTargetTop();
+      const nextY = Math.round(startY + (targetTop - startY) * eased);
+      jumpWindowScroll(nextY);
+
+      if (progress < 1) {
+        frameId = window.requestAnimationFrame(step);
+        return;
+      }
+
+      if (Math.abs(window.scrollY - targetTop) > ALIGN_TOLERANCE_PX) {
+        jumpWindowScroll(targetTop);
+      }
+      finish();
+    };
+
+    frameId = window.requestAnimationFrame(step);
   });
-
-  let settleResult: "settled" | "interrupted" | "timeout" = "settled";
-  if (!reduceMotion) {
-    settleResult = await waitForScrollSettle(generation, getTargetTop, signal);
-  }
-
-  if (generation !== scrollGeneration || signal?.aborted || settleResult === "interrupted") {
-    return;
-  }
-
-  const settledTarget = getTargetTop();
-  if (Math.abs(window.scrollY - settledTarget) > ALIGN_TOLERANCE_PX) {
-    jumpWindowScroll(settledTarget);
-  }
 }
 
 export async function scrollToSection(
